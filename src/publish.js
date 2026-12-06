@@ -1,0 +1,122 @@
+import { checkContent, publicItems } from './shared.js';
+
+const database = () => new Promise((resolve, reject) => {
+  const request = indexedDB.open('lbw-portfolio-editor', 1);
+  request.onupgradeneeded = () => request.result.createObjectStore('drafts');
+  request.onsuccess = () => resolve(request.result);
+  request.onerror = () => reject(request.error);
+});
+
+export async function draftStorage(mode, value) {
+  const db = await database();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction('drafts', mode === 'read' ? 'readonly' : 'readwrite');
+    const store = transaction.objectStore('drafts');
+    const key = location.pathname;
+    const request = mode === 'read' ? store.get(key) : mode === 'clear' ? store.delete(key) : store.put(value, key);
+    transaction.oncomplete = () => { db.close(); resolve(request.result); };
+    transaction.onabort = transaction.onerror = () => { db.close(); reject(transaction.error); };
+  });
+}
+
+const repo = 'looher/lbw_portfolio';
+const branch = 'main';
+const paths = ['public', 'docs'];
+const mediaPattern = /^data:(image\/(?:jpeg|png|webp|avif|gif)|application\/pdf);base64,([a-z0-9+/=]+)$/i;
+const extensions = { 'image/jpeg':'jpg', 'image/png':'png', 'image/webp':'webp', 'image/avif':'avif', 'image/gif':'gif', 'application/pdf':'pdf' };
+
+export async function uploadToDraft(file, document = false) {
+  if (!file || !(file.type in extensions) || document !== (file.type === 'application/pdf')) throw new Error('請選擇支援的圖片或 PDF 檔案。');
+  const limit = document ? 25 : 12;
+  if (file.size > limit * 1024 * 1024) throw new Error(`每個檔案最多 ${limit} MB。`);
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error('無法讀取檔案。'));
+    reader.readAsDataURL(file);
+  });
+}
+
+function github(token) {
+  return async (path, method = 'GET', body) => {
+    const res = await fetch(`https://api.github.com/repos/${repo}/${path}`, {
+      method,
+      cache: 'no-store',
+      headers: {
+        Accept:'application/vnd.github+json', Authorization:`Bearer ${token}`, 'X-GitHub-Api-Version':'2022-11-28',
+        'Content-Type':'application/json',
+      },
+      body: body && JSON.stringify(body),
+    });
+    const result = await res.json();
+    if (!res.ok) throw new Error(`GitHub ${res.status} · ${result.message ?? '請求失敗'}`);
+    return result;
+  };
+}
+
+const utf8 = (base64) => new TextDecoder().decode(Uint8Array.from(atob(base64.replace(/\s/g,'')), (c) => c.charCodeAt(0)));
+const allGroups = ['projects','timeline','credits','archive'];
+
+async function contentAt(request, ref) {
+  const json = await request(`contents/docs/content/site.json?ref=${encodeURIComponent(ref)}`);
+  if (json.encoding !== 'base64') throw new Error('GitHub 上的內容檔案無法解讀。');
+  return checkContent(JSON.parse(utf8(json.content)));
+}
+
+export async function remoteContent(token) {
+  return contentAt(github(token), branch);
+}
+
+export async function preparePublishing(draft) {
+  const content = structuredClone(checkContent(draft));
+  allGroups.forEach((group) => { content[group] = publicItems(content[group]); });
+  const validTags = new Set((content.tags ?? []).map(({ id }) => id));
+  allGroups.forEach((group) => {
+    content[group].forEach((item) => {
+      if (item.tagIds) item.tagIds = item.tagIds.filter((id) => validTags.has(id));
+    });
+  });
+  const used = new Set(allGroups.flatMap((group) => content[group].flatMap((item) => item.tagIds ?? [])));
+  if (content.tags) content.tags = content.tags.filter(({ id }) => used.has(id));
+  const publishedIds = new Map(allGroups.map((group) => [group, new Set(content[group].map(({ id }) => id))]));
+  for (const key of Object.keys(content.elements)) {
+    const [group, id] = key.split('.');
+    if (publishedIds.has(group) && !publishedIds.get(group).has(id)) delete content.elements[key];
+  }
+  const files = new Map();
+  const convert = async (value) => {
+    const matched = typeof value === 'string' && value.match(mediaPattern);
+    if (!matched) return value;
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(matched[2]));
+    const hash = [...new Uint8Array(digest)].slice(0,16).map((byte) => byte.toString(16).padStart(2,'0')).join('');
+    const name = `media/uploads/${hash}.${extensions[matched[1].toLowerCase()]}`;
+    files.set(name, matched[2]);
+    return name;
+  };
+  for (const project of content.projects) {
+    project.image = await convert(project.image);
+    project.gallery = await Promise.all((project.gallery ?? []).map(convert));
+  }
+  for (const key of ['cvPdf','portfolioPdf']) content.links[key] = await convert(content.links[key]);
+  return { content, files };
+}
+
+export async function publish(token, draft, baseline) {
+  const request = github(token);
+  const head = (await request(`git/ref/heads/${branch}`)).object.sha;
+  const latest = await contentAt(request, head);
+  if (JSON.stringify(latest) !== JSON.stringify(baseline)) throw new Error('GitHub 內容已有新版本。請先匯出目前草稿，再同步 GitHub，以免覆蓋其他修改。');
+  const parent = await request(`git/commits/${head}`);
+  const { content, files } = await preparePublishing(draft);
+  const blob = (content, encoding = 'utf-8') => request('git/blobs', 'POST', { content, encoding });
+  const json = await blob(JSON.stringify(content, null, 2) + '\n');
+  const tree = paths.map((path) => ({ path:`${path}/content/site.json`, sha:json.sha, mode:'100644', type:'blob' }));
+  for (const [name, base64] of files) {
+    const media = await blob(base64,'base64');
+    paths.forEach((path) => tree.push({ path:`${path}/${name}`, sha:media.sha, mode:'100644', type:'blob' }));
+  }
+  const nextTree = await request('git/trees','POST',{ base_tree:parent.tree.sha, tree });
+  const commit = await request('git/commits','POST',{ message:'Update portfolio content', tree:nextTree.sha, parents:[head] });
+  await request(`git/refs/heads/${branch}`, 'PATCH', { sha:commit.sha, force:false });
+  return { content, url:`https://github.com/${repo}/commit/${commit.sha}` };
+}

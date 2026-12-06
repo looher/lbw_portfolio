@@ -1,0 +1,454 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, ChevronDown, ChevronUp, Download, Monitor, Plus, Save, Smartphone, Tablet, Upload } from 'lucide-react';
+import { Button, Input, Switch, Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui.jsx';
+import { baseURL, bilingual, checkContent, elementNames, localized, nameForElement, newProjectLayout, safeURL } from './shared.js';
+import { draftStorage, publish, remoteContent, uploadToDraft } from './publish.js';
+import { loadContent } from './shared.js';
+import './fonts.js';
+import './admin.css';
+
+const textLabels = {
+  name:'姓名', descriptor:'身份', intro:'首屏簡介', work:'作品區標題', cv:'履歷區標題', credits:'成果區標題',
+  archive:'城大檔案標題', archiveIntro:'城大檔案簡介', navWork:'作品導覽', navCv:'履歷導覽', navCredits:'成果導覽',
+  navArchive:'城大導覽', footer:'頁尾姓名',
+};
+const categoryNames = { publication:'論文', exhibition:'展覽', talk:'講座', workshop:'工作坊', award:'獎項', other:'其他' };
+const groups = { projects:'作品', timeline:'履歷', credits:'成果', archive:'城大檔案' };
+const colors = { paper:'頁面底色', ink:'主要文字', muted:'次要文字', line:'分隔線', accent:'主題紅', panel:'區塊底色' };
+const fonts = { serif:'襯線', sans:'無襯線', mono:'等寬' };
+const publicHome = baseURL.href;
+const eligibleImages = 'image/jpeg,image/png,image/webp,image/avif,image/gif';
+
+function Field({ label, value, change, type = 'text', options, multiline = false, placeholder, min, max }) {
+  return <label className="field">
+    <span>{label}</span>
+    {options ? <select value={value ?? ''} onChange={(event) => change(event.target.value)}>{options.map(([id,name]) => <option key={id} value={id}>{name}</option>)}</select>
+      : multiline ? <textarea rows={3} value={value ?? ''} placeholder={placeholder} onChange={(event) => change(event.target.value)} />
+      : <Input type={type} value={value ?? ''} placeholder={placeholder} min={min} max={max} onChange={(event) => change(event.target.value)} />}
+  </label>;
+}
+
+function BilingualField({ label, value, change, multiline = false }) {
+  return <fieldset className="bilingual"><legend>{label}</legend>
+    <Field label="English" value={value?.en} change={(en) => change({ ...value,en })} multiline={multiline} />
+    <Field label="繁體中文" value={value?.zh} change={(zh) => change({ ...value,zh })} multiline={multiline} />
+  </fieldset>;
+}
+
+function Check({ label, checked, change }) {
+  return <label className="check"><Switch checked={Boolean(checked)} onCheckedChange={change} aria-label={label} />{label}</label>;
+}
+
+function FileField({ value, change, append, label, document = false, status }) {
+  const [busy, setBusy] = useState(false);
+  const upload = async (event) => {
+    const input = event.currentTarget;
+    const files = [...input.files];
+    if (!files.length) return;
+    setBusy(true);
+    try {
+      const data = await Promise.all(files.map((file) => uploadToDraft(file,document)));
+      if (append) append(data);
+      else change(data[0]);
+    } catch (error) { status(error.message); }
+    finally { setBusy(false); input.value = ''; }
+  };
+  const inline = value?.startsWith('data:');
+  return <div className="file-field">
+    <label className="file-pick">
+      <Upload size={15} />{busy ? '讀取中' : label}
+      <input type="file" multiple={Boolean(append)} accept={document ? 'application/pdf' : eligibleImages} disabled={busy} onChange={upload} />
+    </label>
+    {!append && <Field label={document ? 'PDF 網址或站內路徑' : '圖片網址或站內路徑'} value={inline ? '' : value} placeholder={inline ? '已上傳本地檔案' : 'https://…'} change={change} />}
+    {value && <button type="button" className="text-button" onClick={() => change('')}>移除檔案</button>}
+  </div>;
+}
+
+function Colors({ label, value, change }) {
+  return <label className="field color-field"><span>{label}</span><div>
+    <input type="color" aria-label={label + '選色'} value={/^#[\da-f]{6}$/i.test(value ?? '') ? value : '#a51e38'} onChange={(event) => change(event.target.value)} />
+    <Input type="text" value={value ?? ''} placeholder="繼承" onChange={(event) => change(event.target.value)} />
+  </div></label>;
+}
+
+function Identity({ data, set, status }) {
+  return <>
+    {Object.entries(textLabels).map(([key,label]) => <BilingualField key={key} label={label} value={data.text[key]} change={(value) => set(['text',key],value)} multiline={key.includes('ntro')} />)}
+    <Field label="ORCID 公開網址" value={data.links.orcid} change={(value) => set(['links','orcid'],value)} />
+    <Field label="聯絡網址或 mailto:" value={data.links.contact} change={(value) => set(['links','contact'],value)} />
+    <h3>履歷 PDF</h3><FileField document value={data.links.cvPdf} change={(value) => set(['links','cvPdf'],value)} label="上傳履歷 PDF" status={status} />
+    <h3>作品集 PDF</h3><FileField document value={data.links.portfolioPdf} change={(value) => set(['links','portfolioPdf'],value)} label="上傳作品集 PDF" status={status} />
+  </>;
+}
+
+function editKeys(data) {
+  return [
+    ...Object.keys(elementNames),
+    ...Object.keys(groups).flatMap((group) => data[group].flatMap((item) =>
+      (group === 'projects' ? ['row','image','title','meta'] : ['row','title']).map((field) => `${group}.${item.id}.${field}`))),
+  ];
+}
+
+function Appearance({ data, set, selection, choose, move, status }) {
+  const keys = editKeys(data);
+  const key = keys.includes(selection) ? selection : 'heroName';
+  const element = data.elements[key] ?? {};
+  const e = (field,value) => set(['elements',key,field],value);
+  return <>
+    <h3>全站外觀</h3>
+    <div className="field-grid">{Object.entries(colors).map(([name,label]) => <Colors key={name} label={label} value={data.theme[name]} change={(value) => set(['theme',name],value)} />)}</div>
+    <div className="field-grid">
+      <Field label="標題字體" value={data.theme.heading} change={(value) => set(['theme','heading'],value)} options={Object.entries(fonts)} />
+      <Field label="內文字體" value={data.theme.body} change={(value) => set(['theme','body'],value)} options={Object.entries(fonts)} />
+      <Field label="全站最大寬度（px）" type="number" min={860} max={1960} value={data.theme.maxWidth} change={(value) => set(['theme','maxWidth'],value)} />
+      <Field label="作品初始顯示數（0 為全部）" type="number" min={0} max={250} value={data.theme.workLimit} change={(value) => set(['theme','workLimit'],value)} />
+      <Field label="成果初始顯示數（0 為全部）" type="number" min={0} max={250} value={data.theme.creditLimit} change={(value) => set(['theme','creditLimit'],value)} />
+      <Field label="桌面作品欄寬" value={data.theme.columns} change={(value) => set(['theme','columns'],value)} options={[[ 'asymmetric','左寬右窄'],['equal','等寬']]} />
+    </div>
+    <Check label="啟用細節動效" checked={data.theme.motion !== false} change={(value) => set(['theme','motion'],value)} />
+    <h3>區塊順序</h3>
+    <div className="reorder-list">{data.sections.map((section,index) => <div key={section}><span>{localized(data.text[section], 'zh') || section}</span><OrderButtons index={index} length={data.sections.length} move={(offset) => move('sections',index,offset)} /></div>)}</div>
+    <h3>單一元素</h3>
+    <Field label="從清單選擇，或點右側預覽" value={key} change={choose} options={keys.map((id) => [id,nameForElement(id,data)])} />
+    <div className="field-grid">
+      <Field label="字體" value={element.font} change={(value) => e('font',value)} options={[[ '', '繼承'],...Object.entries(fonts)]} />
+      <Field label="文字對齊" value={element.align} change={(value) => e('align',value)} options={[[ '', '繼承'],['left','靠左'],['center','置中'],['right','靠右']]} />
+      <Colors label="文字色" value={element.color} change={(value) => e('color',value)} />
+      <Colors label="底色" value={element.background} change={(value) => e('background',value)} />
+      {[
+        ['size','桌面字級（px）',8,170],['mobileSize','手機字級（px）',8,110],
+        ['x','桌面水平位移（px）',-220,220],['y','桌面垂直位移（px）',-140,140],
+        ['mobileX','手機水平位移（px）',-80,80],['mobileY','手機垂直位移（px）',-80,80],
+        ['width','最大寬度（%）',15,100],['gap','內部間距（px）',0,140],
+      ].map(([name,label,min,max]) => <Field key={name} label={label} value={element[name]} change={(value) => e(name,value)} type="number" min={min} max={max} />)}
+    </div>
+    <Check label="隱藏此元素" checked={element.hidden} change={(value) => e('hidden',value)} />
+    <button type="button" className="text-button" onClick={() => { set(['elements',key],{});status('已還原此元素'); }}>還原元素樣式</button>
+  </>;
+}
+
+function OrderButtons({ index, length, move }) {
+  return <span className="order-buttons">
+    <button type="button" aria-label="上移" title="上移" disabled={index === 0} onClick={() => move(-1)}><ChevronUp size={15} /></button>
+    <button type="button" aria-label="下移" title="下移" disabled={index === length-1} onClick={() => move(1)}><ChevronDown size={15} /></button>
+  </span>;
+}
+
+function ProjectFields({ item, change, status }) {
+  const layout = { ...newProjectLayout(), ...item.layout };
+  const setLayout = (field,value) => change('layout',{ ...layout,[field]:value });
+  const text = (key,label,multiline) => <BilingualField label={label} value={item[key]} change={(value) => change(key,value)} multiline={multiline} />;
+  return <>
+    {text('category','類別')}{text('summary','作品介紹',true)}{text('role','參與角色')}
+    <Field label="年份" value={item.year} change={(value) => change('year',value)} />
+    <Field label="作品或影片網址" value={item.url} change={(value) => change('url',value)} />
+    <FileField value={item.image} label="上傳封面" change={(value) => change('image',value)} status={status} />
+    {text('alt','封面替代文字')}
+    <div className="gallery-list">{item.gallery?.map((value,index) => <div key={index}>
+      {safeURL(value,'image') && <img src={safeURL(value,'image')} alt="" />}
+      <button type="button" className="text-button" onClick={() => change('gallery',item.gallery.filter((_,i) => i !== index))}>移除圖 {index+1}</button>
+    </div>)}</div>
+    <FileField label="上傳詳情圖集" append={(images) => change('gallery',[...(item.gallery ?? []),...images])} status={status} />
+    <Check label="標示為示例作品" checked={item.placeholder} change={(value) => change('placeholder',value)} />
+    <h4>作品排版</h4>
+    <div className="field-grid">
+      {[
+        ['width','圖片寬度（%）',30,100],['x','圖片焦點 X（%）',0,100],['y','圖片焦點 Y（%）',0,100],
+        ['zoom','圖片倍率（%）',100,180],['titleSize','標題字級（px）',14,90],
+      ].map(([key,label,min,max]) => <Field key={key} label={label} value={layout[key]} change={(value) => setLayout(key,value)} type="number" min={min} max={max} />)}
+      <Colors label="標題顏色" value={layout.titleColor} change={(value) => setLayout('titleColor',value)} />
+      {[
+        ['align','圖片位置',[['start','靠左'],['center','置中'],['end','靠右']]],
+        ['titleAlign','標題文字對齊',[['left','靠左'],['center','置中'],['right','靠右']]],
+        ['ratio','圖片比例',['3:2','4:3','1:1','16:9','3:4'].map((r) => [r,r])],
+        ['fit','圖片填充',[['cover','裁切填滿'],['contain','完整顯示']]],
+        ['span','作品欄寬',[['','一般'],['full','橫跨雙欄']]],
+        ['order','標題位置',[['image-first','圖片下方'],['title-first','圖片上方']]],
+      ].map(([key,label,options]) => <Field key={key} label={label} value={layout[key]} options={options} change={(value) => setLayout(key,value)} />)}
+    </div>
+  </>;
+}
+
+function Sources({ list = [], change }) {
+  return <div className="sources-editor">
+    <h4>佐證連結</h4>
+    {list.map((source,index) => <div className="source-fields" key={index}>
+      <Field label="來源名稱" value={source.label} change={(label) => change(list.map((item,i) => i === index ? { ...item,label } : item))} />
+      <Field label="來源網址" value={source.url} change={(url) => change(list.map((item,i) => i === index ? { ...item,url } : item))} />
+      <button type="button" className="text-button" onClick={() => change(list.filter((_,i) => i !== index))}>移除來源</button>
+    </div>)}
+    <button type="button" className="text-button" onClick={() => change([...list,{ label:'',url:'' }])}>＋ 加入來源</button>
+  </div>;
+}
+
+function ItemFields({ kind, item, change, status }) {
+  const text = (key,label,multiline) => <BilingualField label={label} value={item[key]} change={(value) => change(key,value)} multiline={multiline} />;
+  if (kind === 'projects') return <ProjectFields item={item} change={change} status={status} />;
+  return <>
+    {kind === 'timeline' && <>
+      <Field label="履歷類型" value={item.kind} options={[[ 'experience','工作經歷'],['education','教育經歷'],['project','項目經歷']]} change={(value) => change('kind',value)} />
+      <Field label="日期或期間" value={item.date} change={(value) => change('date',value)} />
+      {text('place','機構')}{text('description','說明',true)}
+    </>}
+    {kind === 'credits' && <>
+      <Field label="成果類型" value={item.kind} options={Object.entries(categoryNames)} change={(value) => change('kind',value)} />
+      <Field label="年份" value={item.year} change={(value) => change('year',value)} />
+      {text('venue','會議或場地')}{text('role','參與角色')}
+      <Check label="同時列於香港城大成果" checked={item.cityu} change={(value) => change('cityu',value)} />
+      <Sources list={item.sources} change={(value) => change('sources',value)} />
+    </>}
+    {kind === 'archive' && text('detail','說明',true)}
+    <Field label="公開網址" value={item.url} change={(value) => change('url',value)} />
+  </>;
+}
+
+function newItem(kind) {
+  const common = { id:crypto.randomUUID(), title:bilingual('',`新${groups[kind]}`), tagIds:[], draft:true, url:'' };
+  if (kind === 'projects') return { ...common, category:bilingual(), summary:bilingual(), role:bilingual(), alt:bilingual(), image:'', gallery:[], layout:newProjectLayout() };
+  if (kind === 'timeline') return { ...common, kind:'experience', date:'', place:bilingual(), description:bilingual() };
+  if (kind === 'credits') return { ...common, kind:'exhibition', year:'', venue:bilingual(), role:bilingual(), cityu:false, sources:[] };
+  return { ...common, detail:bilingual() };
+}
+
+function TagsPanel({ data, set }) {
+  const tags = data.tags ?? [];
+  return <>
+    <div className="panel-heading"><h3>自訂標籤</h3><Button className="outline" onClick={() => set(['tags'],[...tags,{ id:crypto.randomUUID(),title:bilingual('','新標籤') }])}><Plus size={16} />新增標籤</Button></div>
+    <p className="help">在各條目選擇已建立的標籤。作品使用過的標籤會出現在公開作品篩選列。</p>
+    {tags.map((item,index) => <div className="source-fields" key={item.id}>
+      <BilingualField label="標籤名稱" value={item.title} change={(value) => set(['tags',index,'title'],value)} />
+      <button type="button" className="text-button" onClick={() => {
+        if (window.confirm(`移除「${localized(item.title,'zh')}」標籤？`)) set(['tags'],tags.filter(({ id }) => id !== item.id));
+      }}>移除標籤</button>
+    </div>)}
+  </>;
+}
+
+function Records({ kind, items, tags = [], set, move, status }) {
+  const [expanded,setExpanded] = useState('');
+  const add = () => {
+    const entry = newItem(kind);
+    set([kind],[...items,entry]);
+    setExpanded(entry.id);
+  };
+  return <>
+    <div className="panel-heading"><h3>{groups[kind]}</h3><Button type="button" className="outline" onClick={add}><Plus size={16} />新增</Button></div>
+    {items.map((item,index) => <article className="edit-record" key={item.id}>
+      <div className="edit-record-title">
+        <button type="button" aria-expanded={item.id === expanded} onClick={() => setExpanded(item.id === expanded ? '' : item.id)}>
+          <ChevronDown size={15} /><span>{localized(item.title,'zh') || '未命名'}</span>{item.draft && <small>草稿</small>}
+        </button>
+        <OrderButtons index={index} length={items.length} move={(offset) => move(kind,index,offset)} />
+      </div>
+      {item.id === expanded && <div className="edit-record-body">
+        <BilingualField label="標題" value={item.title} change={(value) => set([kind,index,'title'],value)} />
+        <Check label="只保留於草稿" checked={item.draft} change={(value) => set([kind,index,'draft'],value)} />
+        {tags.length > 0 && <fieldset className="tag-fields"><legend>標籤</legend>{tags.map((tag) => <label key={tag.id}>
+          <input type="checkbox" checked={item.tagIds?.includes(tag.id) ?? false} onChange={(event) => {
+            const previous = item.tagIds ?? [];
+            set([kind,index,'tagIds'],event.target.checked ? [...previous,tag.id] : previous.filter((id) => id !== tag.id));
+          }} />{localized(tag.title,'zh')}
+        </label>)}</fieldset>}
+        <ItemFields kind={kind} item={item} change={(key,value) => set([kind,index,key],value)} status={status} />
+        <button type="button" className="text-button delete" onClick={() => {
+          if (window.confirm(`移除「${localized(item.title,'zh') || '未命名'}」？`)) set([kind],items.filter(({ id }) => id !== item.id));
+        }}>移除條目</button>
+      </div>}
+    </article>)}
+  </>;
+}
+
+function Preview({ frame, send, device, setDevice, interactive, setInteractive }) {
+  const host = useRef(null);
+  const [space,setSpace] = useState(850);
+  useEffect(() => {
+    const observer = new ResizeObserver(([rect]) => setSpace(rect.contentRect.width));
+    observer.observe(host.current);
+    return () => observer.disconnect();
+  }, []);
+  const sizes = { desktop:1440, tablet:768, mobile:390 };
+  const width = sizes[device];
+  const scale = Math.min(1, Math.max(1, space) / width);
+  return <section className="editor-preview" aria-label="網站即時預覽">
+    <div className="preview-bar">
+      <div className="device-set">
+        {[[ 'desktop','電腦',Monitor ],['tablet','平板',Tablet],['mobile','手機',Smartphone]].map(([key,label,Icon]) => <button type="button" key={key} aria-label={label} aria-pressed={device === key} onClick={() => setDevice(key)}><Icon size={18} /></button>)}
+        <span>{width} px</span>
+      </div>
+      <Check label="測試操作" checked={interactive} change={setInteractive} />
+    </div>
+    <div className="preview-host" ref={host}>
+      <div className="preview-viewport" style={{ width:width*scale,height:Math.max(420, 980*scale) }}>
+        <iframe ref={frame} title="作品集即時預覽" src={new URL('?preview=1',baseURL).href} style={{ width,height:Math.max(980,420/scale),transform:`scale(${scale})` }} onLoad={send} />
+      </div>
+    </div>
+  </section>;
+}
+
+function Editor() {
+  const [data,setData] = useState(null);
+  const [baseline,setBaseline] = useState(null);
+  const [tab,setTab] = useState('identity');
+  const [selection,setSelection] = useState('');
+  const [device,setDevice] = useState('desktop');
+  const [interactive,setInteractive] = useState(false);
+  const [message,status] = useState('');
+  const [busy,setBusy] = useState(false);
+  const [commit,setCommit] = useState('');
+  const [dirty,setDirty] = useState(false);
+  const [token,setToken] = useState('');
+  const frame = useRef(null);
+  const importFile = useRef(null);
+
+  useEffect(() => {
+    Promise.all([loadContent(),draftStorage('read').catch(() => null)]).then(([content,local]) => {
+      setBaseline(local?.baseline ?? content);
+      setData(local?.data ? checkContent(local.data) : content);
+      if (local?.data) status('已載入此瀏覽器的草稿');
+    }).catch((error) => status(`無法載入網站內容 · ${error.message}`));
+  }, []);
+  const send = () => {
+    if (data) frame.current?.contentWindow?.postMessage({ type:'lbw-preview',data,interactive }, location.origin);
+  };
+  useEffect(() => { send(); }, [data,interactive]);
+  useEffect(() => {
+    const handle = (event) => {
+      if (event.origin !== location.origin || event.source !== frame.current?.contentWindow) return;
+      if (event.data?.type === 'lbw-ready') send();
+      if (event.data?.type === 'lbw-select') {
+        setSelection(event.data.key);
+        setTab('appearance');
+      }
+    };
+    window.addEventListener('message',handle);
+    return () => window.removeEventListener('message',handle);
+  }, [data,interactive]);
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (event) => event.preventDefault();
+    window.addEventListener('beforeunload',warn);
+    return () => window.removeEventListener('beforeunload',warn);
+  }, [dirty]);
+
+  const set = (path,value) => {
+    setData((previous) => {
+      const next = structuredClone(previous);
+      const parent = path.slice(0,-1).reduce((obj,key) => (obj[key] ??= {}),next);
+      parent[path.at(-1)] = value;
+      return next;
+    });
+    setDirty(true);
+  };
+  const move = (kind,index,offset) => {
+    const copy = [...data[kind]];
+    [copy[index+offset],copy[index]] = [copy[index],copy[index+offset]];
+    set([kind],copy);
+  };
+  const choose = (key) => {
+    setSelection(key);
+    frame.current?.contentWindow?.postMessage({ type:'lbw-focus',key },location.origin);
+  };
+  const save = async () => {
+    try { await draftStorage('write',{ data,baseline });setDirty(false);status('已儲存在此瀏覽器'); }
+    catch (error) { status(`無法儲存草稿 · ${error?.message ?? '儲存空間不足'}`); }
+  };
+  const exportDraft = () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{ type:'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'bowen-liu-portfolio-draft.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+    status('已匯出草稿');
+  };
+  const loadDraft = async (event) => {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+    try { setData(checkContent(JSON.parse(await file.text())));setDirty(true);status('已匯入草稿，請儲存'); }
+    catch (error) { status(`無法匯入 · ${error.message}`); }
+  };
+  const perform = async (action) => {
+    if (!token.trim()) { status('請先輸入 GitHub 權杖');return; }
+    if (action === 'sync' && !window.confirm('從 GitHub 讀取公開版本？已儲存的私人草稿會保留，公開欄位將使用 GitHub 最新內容。')) return;
+    setBusy(true);
+    setCommit('');
+    status(action === 'sync' ? '正在讀取 GitHub…' : '正在建立 GitHub 提交…');
+    try {
+      if (action === 'sync') {
+        const next = await remoteContent(token.trim());
+        const current = { ...next, elements:{ ...next.elements } };
+        Object.keys(groups).forEach((group) => {
+          const ids = new Set(next[group].map(({ id }) => id));
+          const drafts = data[group].filter((item) => item.draft && !ids.has(item.id));
+          current[group] = [...next[group],...drafts];
+          const draftIds = new Set(drafts.map(({ id }) => id));
+          Object.keys(data.elements).forEach((key) => {
+            const [target,id] = key.split('.');
+            if (target === group && draftIds.has(id)) current.elements[key] = data.elements[key];
+          });
+        });
+        setData(current);
+        setBaseline(next);
+        setDirty(true);
+        status('已同步 GitHub，請儲存草稿');
+      } else {
+        const result = await publish(token.trim(),data,baseline);
+        const next = { ...data,links:result.content.links };
+        Object.keys(groups).forEach((group) => {
+          const published = new Map(result.content[group].map((item) => [item.id,item]));
+          next[group] = data[group].map((item) => published.get(item.id) ?? item);
+        });
+        setData(next);
+        setBaseline(result.content);
+        setCommit(result.url);
+        setDirty(true);
+        status('已提交 GitHub，Pages 正在更新');
+        try { await draftStorage('write',{ data:next,baseline:result.content });setDirty(false); }
+        catch { status('已提交 GitHub。此瀏覽器無法儲存草稿，請匯出草稿。'); }
+      }
+    } catch (error) { status(error.message); }
+    finally { setBusy(false); }
+  };
+  if (!data) return <p className="initial-status" role="status">{message || '正在讀取網站內容…'}</p>;
+  return <div className="editor">
+    <header className="editor-top">
+      <div className="editor-brand"><a href={publicHome} aria-label="返回網站"><ArrowLeft size={18} /></a><div><h1>作品集編輯器</h1><small>劉博文</small></div></div>
+      <div className="editor-actions">
+        <Button className="outline" onClick={exportDraft}><Download size={16} />匯出</Button>
+        <Button className="outline" onClick={() => importFile.current.click()}><Upload size={16} />匯入</Button>
+        <input hidden ref={importFile} type="file" accept=".json,application/json" onChange={loadDraft} />
+        <Button className="primary" onClick={save}><Save size={16} />儲存草稿{dirty ? ' •' : ''}</Button>
+      </div>
+    </header>
+    <div className="editor-status" role="status">{message}{commit && <a href={commit} target="_blank" rel="noreferrer">查看提交 <ArrowUpRight size={14} /></a>}</div>
+    <main className="workspace">
+      <aside className="workspace-side">
+        <Tabs value={tab} onValueChange={setTab} className="editor-tabs">
+          <TabsList aria-label="編輯內容">
+            {[['identity','網站資料'],['appearance','外觀'],...Object.entries(groups),['tags','標籤'],['publish','發佈']].map(([id,label]) => <TabsTrigger key={id} value={id}>{label}</TabsTrigger>)}
+          </TabsList>
+          <TabsContent value="identity"><Identity data={data} set={set} status={status} /></TabsContent>
+          <TabsContent value="appearance"><Appearance data={data} set={set} selection={selection} choose={choose} move={move} status={status} /></TabsContent>
+          {Object.entries(groups).map(([id]) => <TabsContent value={id} key={id}><Records kind={id} items={data[id]} tags={data.tags} set={set} move={move} status={status} /></TabsContent>)}
+          <TabsContent value="tags"><TagsPanel data={data} set={set} /></TabsContent>
+          <TabsContent value="publish">
+            <h3>發佈到 GitHub Pages</h3>
+            <p className="help">此編輯器使用瀏覽器草稿。發佈時會在 looher/lbw_portfolio 建立一次提交，僅包含公開條目與使用中的上傳檔案。</p>
+            <p className="help">建立只授權此儲存庫且具有 Contents 讀寫權限的 fine-grained token。權杖只留在此頁記憶體中。</p>
+            <a className="text-button settings-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">前往 GitHub 建立權杖 <ArrowUpRight size={15} /></a>
+            <Field label="GitHub 權杖" value={token} type="password" change={setToken} />
+            <div className="publish-buttons">
+              <Button className="outline" disabled={busy} onClick={() => perform('sync')}><ArrowDown size={16} />同步 GitHub</Button>
+              <Button className="primary" disabled={busy} onClick={() => perform('publish')}><ArrowUp size={16} />發佈更新</Button>
+            </div>
+          </TabsContent>
+        </Tabs>
+      </aside>
+      <Preview frame={frame} send={send} device={device} setDevice={setDevice} interactive={interactive} setInteractive={setInteractive} />
+    </main>
+  </div>;
+}
+
+createRoot(document.querySelector('#root')).render(<Editor />);

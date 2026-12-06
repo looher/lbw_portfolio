@@ -1,0 +1,480 @@
+{
+  "version": 1,
+  "text": {
+    "name": {
+      "en": "Bowen Liu",
+      "zh": "劉博文"
+    },
+    "descriptor": {
+      "en": "Artist & Researcher",
+      "zh": "藝術創作者與研究者"
+    },
+    "intro": {
+      "en": "Generative art, installation and visual experiments at the intersection of technology and cultural heritage.",
+      "zh": "以生成藝術、裝置與視覺實驗，探索科技與文化傳承的交會。"
+    },
+    "work": {
+      "en": "Selected Work",
+      "zh": "精選作品"
+    },
+    "cv": {
+      "en": "Curriculum Vitae",
+      "zh": "個人履歷"
+    },
+    "credits": {
+      "en": "Credits",
+      "zh": "成果記錄"
+    },
+    "archive": {
+      "en": "CityUHK Archive",
+      "zh": "香港城大任職與成果"
+    },
+    "archiveIntro": {
+      "en": "Selected exhibitions and research connected to the School of Creative Media and the Studio for Narrative Spaces.",
+      "zh": "與創意媒體學院及 Studio for Narrative Spaces 相關的展覽與研究成果。"
+    },
+    "navWork": {
+      "en": "Work",
+      "zh": "作品"
+    },
+    "navCv": {
+      "en": "CV",
+      "zh": "履歷"
+    },
+    "navCredits": {
+      "en": "Credits",
+      "zh": "成果"
+    },
+    "footer": {
+      "en": "Bowen Liu",
+      "zh": "劉博文"
+    },
+    "navArchive": {
+      "en": "CityUHK",
+      "zh": "香港城大"
+    }
+  },
+  "links": {
+    "orcid": "https://orcid.org/0009-0001-9314-0373",
+    "cvPdf": "",
+    "portfolioPdf": "",
+    "contact": ""
+  },
+  "theme": {
+    "paper": "#f5f3ee",
+    "ink": "#211f1e",
+    "muted": "#625c57",
+    "line": "#d5cfc5",
+    "accent": "#a51e38",
+    "panel": "#eae6de",
+    "heading": "serif",
+    "body": "sans",
+    "maxWidth": 1512,
+    "columns": "asymmetric",
+    "motion": true,
+    "workLimit": 0,
+    "creditLimit": 0
+  },
+  "elements": {},
+  "sections": [
+    "work",
+    "cv",
+    "credits",
+    "archive"
+  ],
+  "projects": [
+    {
+      "id": "light-study",
+      "title": {
+        "en": "Studies in Light",
+        "zh": "光的習作"
+      },
+      "category": {
+        "en": "Installation",
+        "zh": "裝置"
+      },
+      "year": "",
+      "summary": {
+        "en": "A sample entry for documenting spatial and light-based installations.",
+        "zh": "用於展示空間與光影裝置的作品頁樣例。"
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "image": "media/study-light.jpg",
+      "alt": {
+        "en": "A translucent fabric sculpture suspended in a concrete gallery",
+        "zh": "灰色展廳裡懸掛的半透明布料裝置"
+      },
+      "gallery": [],
+      "url": "",
+      "draft": false,
+      "placeholder": true,
+      "layout": {
+        "width": 100,
+        "align": "start",
+        "titleAlign": "left",
+        "titleSize": "",
+        "titleColor": "",
+        "ratio": "3:2",
+        "fit": "cover",
+        "x": 50,
+        "y": 50,
+        "zoom": 100,
+        "order": "image-first"
+      }
+    },
+    {
+      "id": "form-study",
+      "title": {
+        "en": "Studies in Form",
+        "zh": "形的習作"
+      },
+      "category": {
+        "en": "Visual experiment",
+        "zh": "視覺實驗"
+      },
+      "year": "",
+      "summary": {
+        "en": "A sample entry for documenting material studies and visual experiments.",
+        "zh": "用於展示材料研究與視覺實驗的作品頁樣例。"
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "image": "media/study-form.jpg",
+      "alt": {
+        "en": "Two sculptural ceramic forms on a grey plinth",
+        "zh": "灰色展臺上的兩件陶瓷造形"
+      },
+      "gallery": [],
+      "url": "",
+      "draft": false,
+      "placeholder": true,
+      "layout": {
+        "width": 100,
+        "align": "start",
+        "titleAlign": "left",
+        "titleSize": "",
+        "titleColor": "",
+        "ratio": "3:2",
+        "fit": "cover",
+        "x": 50,
+        "y": 50,
+        "zoom": 100,
+        "order": "image-first"
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "id": "cityu",
+      "kind": "experience",
+      "date": "2024.10",
+      "title": {
+        "en": "Research Assistant (Full-time)",
+        "zh": "全職研究助理"
+      },
+      "place": {
+        "en": "City University of Hong Kong · School of Creative Media",
+        "zh": "香港城市大學 · 創意媒體學院"
+      },
+      "description": {
+        "en": "Former position with the Studio for Narrative Spaces, supporting exhibition production, visual documentation and research.",
+        "zh": "現已離任。曾於 Studio for Narrative Spaces 參與展覽製作、影像記錄及研究支援。"
+      },
+      "url": "https://www.scm.cityu.edu.hk/people/staff",
+      "draft": false
+    },
+    {
+      "id": "cafa-mfa",
+      "kind": "education",
+      "date": "2021–2024",
+      "title": {
+        "en": "Master’s degree in Fine Arts",
+        "zh": "美術學碩士"
+      },
+      "place": {
+        "en": "Central Academy of Fine Arts, Beijing",
+        "zh": "中央美術學院，北京"
+      },
+      "description": {
+        "en": "",
+        "zh": ""
+      },
+      "url": "",
+      "draft": false
+    },
+    {
+      "id": "cafa-bfa",
+      "kind": "education",
+      "date": "2017–2021",
+      "title": {
+        "en": "Bachelor’s degree in Fine Arts",
+        "zh": "美術學學士"
+      },
+      "place": {
+        "en": "Central Academy of Fine Arts, Beijing",
+        "zh": "中央美術學院，北京"
+      },
+      "description": {
+        "en": "",
+        "zh": ""
+      },
+      "url": "",
+      "draft": false
+    }
+  ],
+  "credits": [
+    {
+      "id": "cradle",
+      "title": {
+        "en": "Cradle of Success: Fortune-Telling Stereotypes and Wishful Futures in the Age of Generative AI",
+        "zh": ""
+      },
+      "kind": "publication",
+      "year": "2026",
+      "venue": {
+        "en": "ACM Creativity and Cognition",
+        "zh": ""
+      },
+      "role": {
+        "en": "Co-author",
+        "zh": "共同作者"
+      },
+      "url": "https://doi.org/10.1145/3803784.3809265",
+      "cityu": true,
+      "sources": [
+        {
+          "label": "CityUHK Scholars",
+          "url": "https://scholars.cityu.edu.hk/en/publications/cradle-of-success-fortune-telling-stereotypes-and-wishful-futures/"
+        },
+        {
+          "label": "ORCID",
+          "url": "https://orcid.org/0009-0001-9314-0373"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": "dream-paper",
+      "title": {
+        "en": "Play It Again, For the Next Time: Iteratively Reinterpreting Dreams with Generative AI",
+        "zh": ""
+      },
+      "kind": "publication",
+      "year": "2025",
+      "venue": {
+        "en": "ICHEC Adjunct ’25 · ACM",
+        "zh": ""
+      },
+      "role": {
+        "en": "Co-author",
+        "zh": "共同作者"
+      },
+      "url": "https://doi.org/10.1145/3775021.3787083",
+      "cityu": true,
+      "sources": [
+        {
+          "label": "CityUHK Scholars",
+          "url": "https://scholars.cityu.edu.hk/en/publications/play-it-again-for-the-next-time-iteratively-reinterpreting-dreams/"
+        },
+        {
+          "label": "ORCID",
+          "url": "https://orcid.org/0009-0001-9314-0373"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": "nonhumotion",
+      "title": {
+        "en": "NONHUMOTION: Participatory Art for Climate Action",
+        "zh": ""
+      },
+      "kind": "exhibition",
+      "year": "2025",
+      "venue": {
+        "en": "Tai Kwun, Hong Kong",
+        "zh": "香港大館"
+      },
+      "role": {
+        "en": "Artist",
+        "zh": "參展藝術家"
+      },
+      "url": "https://scholars.cityu.edu.hk/en/publications/nonhumotion-participatory-art-for-climate-action/",
+      "cityu": true,
+      "sources": [
+        {
+          "label": "CityUHK Scholars",
+          "url": "https://scholars.cityu.edu.hk/en/publications/nonhumotion-participatory-art-for-climate-action/"
+        },
+        {
+          "label": "ORCID",
+          "url": "https://orcid.org/0009-0001-9314-0373"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": "future-tense",
+      "title": {
+        "en": "Future Tense",
+        "zh": "未來文化遺產"
+      },
+      "kind": "exhibition",
+      "year": "2025",
+      "venue": {
+        "en": "Hong Kong Arts Centre",
+        "zh": "香港藝術中心"
+      },
+      "role": {
+        "en": "Producer",
+        "zh": "製作人"
+      },
+      "url": "https://scholars.cityu.edu.hk/en/publications/future-tense-a-groundbreaking-exploration-of-the-intangible-cultu/",
+      "cityu": true,
+      "sources": [
+        {
+          "label": "CityUHK Scholars",
+          "url": "https://scholars.cityu.edu.hk/en/publications/future-tense-a-groundbreaking-exploration-of-the-intangible-cultu/"
+        },
+        {
+          "label": "ORCID",
+          "url": "https://orcid.org/0009-0001-9314-0373"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": "hakka",
+      "title": {
+        "en": "“Salt is the Soul of Hakka Baked Chicken”: Reimagining Traditional Chinese Culinary ICH for Modern Contexts Without Losing Tradition",
+        "zh": ""
+      },
+      "kind": "publication",
+      "year": "2025",
+      "venue": {
+        "en": "ACM Creativity and Cognition",
+        "zh": ""
+      },
+      "role": {
+        "en": "Co-author",
+        "zh": "共同作者"
+      },
+      "url": "https://doi.org/10.1145/3698061.3726917",
+      "cityu": true,
+      "sources": [
+        {
+          "label": "CityUHK Scholars",
+          "url": "https://scholars.cityu.edu.hk/en/publications/salt-is-the-soul-of-hakka-baked-chicken-reimagining-traditional-c/"
+        },
+        {
+          "label": "ORCID",
+          "url": "https://orcid.org/0009-0001-9314-0373"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": "eroded",
+      "title": {
+        "en": "“Being Eroded, Piece by Piece”: Enhancing Engagement and Storytelling in Cultural Heritage Dissemination by Exhibiting GenAI Co-Creation Artifacts",
+        "zh": ""
+      },
+      "kind": "publication",
+      "year": "2024",
+      "venue": {
+        "en": "ACM Designing Interactive Systems",
+        "zh": ""
+      },
+      "role": {
+        "en": "Co-author",
+        "zh": "共同作者"
+      },
+      "url": "https://doi.org/10.1145/3643834.3660711",
+      "cityu": true,
+      "sources": [
+        {
+          "label": "CityUHK Scholars",
+          "url": "https://scholars.cityu.edu.hk/en/publications/being-eroded-piece-by-piece-enhancing-engagement-and-storytelling/"
+        },
+        {
+          "label": "ORCID",
+          "url": "https://orcid.org/0009-0001-9314-0373"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": "present",
+      "title": {
+        "en": "The Present in the Future is the Past",
+        "zh": ""
+      },
+      "kind": "exhibition",
+      "year": "2023",
+      "venue": {
+        "en": "Goethe-Institut Hongkong · Hong Kong Arts Centre",
+        "zh": "歌德學院 · 香港藝術中心"
+      },
+      "role": {
+        "en": "Actor",
+        "zh": "演員"
+      },
+      "url": "https://scholars.cityu.edu.hk/en/publications/the-present-in-the-future-is-the-past/",
+      "cityu": true,
+      "sources": [
+        {
+          "label": "CityUHK Scholars",
+          "url": "https://scholars.cityu.edu.hk/en/publications/the-present-in-the-future-is-the-past/"
+        }
+      ],
+      "draft": false
+    }
+  ],
+  "archive": [
+    {
+      "id": "studio",
+      "title": {
+        "en": "Studio for Narrative Spaces",
+        "zh": ""
+      },
+      "detail": {
+        "en": "Team profile from my time as a Research Assistant",
+        "zh": "任職研究助理時的團隊簡介"
+      },
+      "url": "https://recfro.github.io/people/",
+      "draft": false
+    },
+    {
+      "id": "school",
+      "title": {
+        "en": "School of Creative Media",
+        "zh": "創意媒體學院"
+      },
+      "detail": {
+        "en": "CityUHK Scholars directory",
+        "zh": "香港城大學術資料庫名錄"
+      },
+      "url": "https://scholars.cityu.edu.hk/en/organisations/school-of-creative-media/persons/",
+      "draft": false
+    },
+    {
+      "id": "staff",
+      "title": {
+        "en": "School of Creative Media Staff Directory",
+        "zh": "創意媒體學院職員名錄"
+      },
+      "detail": {
+        "en": "School directory entry for the Research Assistant role",
+        "zh": "學院職員名錄所載的研究助理職銜"
+      },
+      "url": "https://www.scm.cityu.edu.hk/people/staff",
+      "draft": false
+    }
+  ],
+  "tags": []
+}
