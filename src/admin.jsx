@@ -78,8 +78,12 @@ function Identity({ data, set, status }) {
     {Object.entries(textLabels).map(([key,label]) => <LocalizedField key={key} label={label} value={data.text[key]} change={(value) => set(['text',key],value)} multiline={key.includes('ntro')} />)}
     <Field label="ORCID 公開網址" value={data.links.orcid} change={(value) => set(['links','orcid'],value)} />
     <Field label="聯絡網址或 mailto:" value={data.links.contact} change={(value) => set(['links','contact'],value)} />
-    <h3>履歷 PDF</h3><FileField document value={data.links.cvPdf} change={(value) => set(['links','cvPdf'],value)} label="上傳履歷 PDF" status={status} />
-    <h3>作品集 PDF</h3><FileField document value={data.links.portfolioPdf} change={(value) => set(['links','portfolioPdf'],value)} label="上傳作品集 PDF" status={status} />
+    <h3>下載履歷</h3>
+    <LocalizedField label="下載履歷按鈕文字" value={data.text.cvDownloadLabel} change={(value) => set(['text','cvDownloadLabel'],value)} />
+    <FileField document value={data.links.cvPdf} change={(value) => set(['links','cvPdf'],value)} label="上傳履歷 PDF" status={status} />
+    <h3>下載作品集</h3>
+    <LocalizedField label="下載作品集按鈕文字" value={data.text.workDownloadLabel} change={(value) => set(['text','workDownloadLabel'],value)} />
+    <FileField document value={data.links.portfolioPdf} change={(value) => set(['links','portfolioPdf'],value)} label="上傳作品集 PDF" status={status} />
   </>;
 }
 

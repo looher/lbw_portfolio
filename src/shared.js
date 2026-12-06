@@ -22,8 +22,8 @@ export const elementNames = {
   brand: '頁首姓名與標誌', nav: '導覽欄', language: '語言切換按鈕',
   hero: '首屏區塊', heroLabel: '首屏身份文字', heroName: '首屏姓名', heroChinese: '首屏中文姓名',
   heroIntro: '首屏介紹', heroActions: '首屏連結', heroMark: '首屏作品圖片',
-  workSection: '作品區塊', workHeading: '作品標題', workFilter: '作品標籤篩選', workGrid: '作品排列',
-  cvSection: '履歷區塊', cvHeading: '履歷標題', cvList: '履歷清單',
+  workSection: '作品區塊', workHeading: '作品標題', workDownload: '下載作品集按鈕', workFilter: '作品標籤篩選', workGrid: '作品排列',
+  cvSection: '履歷區塊', cvHeading: '履歷標題', cvDownload: '下載履歷按鈕', cvList: '履歷清單',
   creditsSection: '成果區塊', creditsHeading: '成果標題', creditsFilter: '成果分類', creditsList: '成果清單',
   footer: '頁尾',
 };

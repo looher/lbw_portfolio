@@ -7,9 +7,9 @@
       "zhHans": "刘博文"
     },
     "descriptor": {
-      "en": "Artist & Researcher",
-      "zh": "藝術創作者與研究者",
-      "zhHans": "艺术创作者与研究者"
+      "en": "Artist, Researcher & Designer",
+      "zh": "藝術創作者、研究者與設計師",
+      "zhHans": "艺术创作者、研究者与设计师"
     },
     "intro": {
       "en": "Generative art, installation and visual experiments at the intersection of technology and cultural heritage.",
@@ -46,12 +46,22 @@
       "en": "Bowen Liu",
       "zh": "劉博文",
       "zhHans": "刘博文"
+    },
+    "cvDownloadLabel": {
+      "en": "Download CV",
+      "zh": "下載履歷",
+      "zhHans": "下载简历"
+    },
+    "workDownloadLabel": {
+      "en": "Download Portfolio",
+      "zh": "下載作品集",
+      "zhHans": "下载作品集"
     }
   },
   "links": {
     "orcid": "https://orcid.org/0009-0001-9314-0373",
-    "cvPdf": "",
-    "portfolioPdf": "",
+    "cvPdf": "downloads/bowen-liu-cv.pdf",
+    "portfolioPdf": "downloads/bowen-liu-portfolio.pdf",
     "contact": ""
   },
   "theme": {
