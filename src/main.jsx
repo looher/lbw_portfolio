@@ -1,15 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Globe2 } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, ChevronDown, Globe2 } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button, DetailDialog, Dialog, DialogTrigger, Separator, ToggleGroup, ToggleGroupItem } from './components/ui.jsx';
 import { baseURL, cssNumber, elementProps, kinds, loadContent, localized, newProjectLayout, previewMode, publicItems, safeURL, sections, siteVariables, validColor } from './shared.js';
 import './fonts.js';
 import './site.css';
 
 const markPath = 'M50 2 82 57H68L50 26 23 73h54l-4-7h14l11 19H2z';
+const languages = {
+  en: { label:'English', tag:'en' },
+  zh: { label:'繁體中文', tag:'zh-Hant' },
+  zhHans: { label:'简体中文', tag:'zh-Hans' },
+};
 const dictionary = {
-  en: { all:'All', publication:'Publications', exhibition:'Exhibitions', talk:'Talks', workshop:'Workshops', award:'Awards', other:'Other', work:'Explore work', orcid:'ORCID profile', archive:'CityUHK records', back:'Back to top', close:'Close project', workPdf:'Portfolio PDF', cvPdf:'CV PDF', sample:'Sample project', artNote:'Concept image generated as a placeholder.', experience:'Experience', education:'Education', project:'Projects', showAll:'Show all', showLess:'Show fewer', tags:'Tags', role:'Role', contact:'Contact', noCredits:'There are no records in this category.', noWork:'No published projects yet.', skip:'Skip to content', view:'Open project', cv:'View CV', links:'Sources', empty:'No entries yet', home:'Home', changeLanguage:'View in Chinese' },
-  zh: { all:'全部', publication:'論文', exhibition:'展覽', talk:'講座', workshop:'工作坊', award:'獎項', other:'其他', work:'瀏覽作品', orcid:'ORCID 檔案', archive:'城大成果', back:'返回頂部', close:'關閉作品', workPdf:'作品集 PDF', cvPdf:'履歷 PDF', sample:'作品示例', artNote:'此圖為生成的示例圖。', experience:'工作經歷', education:'教育經歷', project:'項目經歷', showAll:'顯示全部', showLess:'收起', tags:'標籤', role:'參與角色', contact:'聯絡', noCredits:'此分類暫無記錄。', noWork:'暫無已發佈作品。', skip:'跳至主要內容', view:'打開作品', cv:'查看履歷', links:'來源', empty:'暫無條目', home:'首頁', changeLanguage:'View in English' },
+  en: { all:'All', publication:'Publications', exhibition:'Exhibitions', talk:'Talks', workshop:'Workshops', award:'Awards', other:'Other', work:'Explore work', orcid:'ORCID profile', archive:'CityUHK records', back:'Back to top', close:'Close project', workPdf:'Portfolio PDF', cvPdf:'CV PDF', sample:'Sample project', artNote:'Concept image generated as a placeholder.', experience:'Experience', education:'Education', project:'Projects', showAll:'Show all', showLess:'Show fewer', tags:'Tags', role:'Role', contact:'Contact', noCredits:'There are no records in this category.', noWork:'No published projects yet.', skip:'Skip to content', view:'Open project', cv:'View CV', links:'Sources', empty:'No entries yet', home:'Home', language:'Language', navigation:'Main navigation', pageTitle:'Portfolio & CV' },
+  zh: { all:'全部', publication:'論文', exhibition:'展覽', talk:'講座', workshop:'工作坊', award:'獎項', other:'其他', work:'瀏覽作品', orcid:'ORCID 檔案', archive:'城大成果', back:'返回頂部', close:'關閉作品', workPdf:'作品集 PDF', cvPdf:'履歷 PDF', sample:'作品示例', artNote:'此圖為生成的示例圖。', experience:'工作經歷', education:'教育經歷', project:'項目經歷', showAll:'顯示全部', showLess:'收起', tags:'標籤', role:'參與角色', contact:'聯絡', noCredits:'此分類暫無記錄。', noWork:'暫無已發佈作品。', skip:'跳至主要內容', view:'打開作品', cv:'查看履歷', links:'來源', empty:'暫無條目', home:'首頁', language:'語言', navigation:'主要導覽', pageTitle:'作品集與履歷' },
+  zhHans: { all:'全部', publication:'论文', exhibition:'展览', talk:'讲座', workshop:'工作坊', award:'奖项', other:'其他', work:'浏览作品', orcid:'ORCID 档案', archive:'城大成果', back:'返回顶部', close:'关闭作品', workPdf:'作品集 PDF', cvPdf:'简历 PDF', sample:'作品示例', artNote:'此图为生成的示例图。', experience:'工作经历', education:'教育经历', project:'项目经历', showAll:'显示全部', showLess:'收起', tags:'标签', role:'参与角色', contact:'联系', noCredits:'此分类暂无记录。', noWork:'暂无已发布作品。', skip:'跳至主要内容', view:'打开作品', cv:'查看简历', links:'来源', empty:'暂无条目', home:'首页', language:'语言', navigation:'主要导航', pageTitle:'作品集与简历' },
 };
 
 function External({ href, children, ...props }) {
@@ -115,7 +121,10 @@ function Project({ item, data, lang, t }) {
 
 function Site({ data, interactive }) {
   const [lang, setLang] = useState(() => {
-    try { return localStorage.getItem('lbw.lang') === 'zh' ? 'zh' : 'en'; } catch { return 'en'; }
+    try {
+      const saved = localStorage.getItem('lbw.lang');
+      return Object.hasOwn(languages, saved) ? saved : 'en';
+    } catch { return 'en'; }
   });
   const [filter, setFilter] = useState('all');
   const [workFilter, setWorkFilter] = useState('all');
@@ -125,7 +134,7 @@ function Site({ data, interactive }) {
   const t = dictionary[lang];
   const copy = (key) => localized(data.text[key], lang);
   const edit = (key) => elementProps(key, data);
-  const nav = [['work','navWork'],['cv','navCv'],['credits','navCredits'],['archive','navArchive']];
+  const nav = [['work','navWork'],['cv','navCv'],['credits','navCredits']];
   const credits = publicItems(data.credits);
   const archive = publicItems(data.archive);
   const actualSections = [...new Set([...data.sections, ...sections].filter((id) => sections.includes(id)))];
@@ -137,9 +146,14 @@ function Site({ data, interactive }) {
   const matchingProjects = projects.filter((item) => activeWork === 'all' || item.tagIds?.includes(activeWork));
   const workLimit = cssNumber(data.theme.workLimit,0,250) || matchingProjects.length;
   const creditLimit = cssNumber(data.theme.creditLimit,0,250) || filtered.length;
-  const nextLang = lang === 'en' ? 'zh' : 'en';
+  const secondLang = lang === 'en' ? 'zh' : 'en';
+  const secondName = localized(data.text.name,secondLang);
 
-  useEffect(() => { document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en'; }, [lang]);
+  const pageTitle = `${copy('name')} — ${t.pageTitle}`;
+  useEffect(() => {
+    document.documentElement.lang = languages[lang].tag;
+    document.title = pageTitle;
+  }, [lang, pageTitle]);
   useEffect(() => {
     if (previewMode) return;
     const sync = () => setSelected(location.hash.slice(1));
@@ -158,7 +172,7 @@ function Site({ data, interactive }) {
     return () => window.removeEventListener('message', focus);
   }, []);
   const selectElement = (event) => {
-    if (!previewMode || interactive || event.target.closest('.lang-button')) return;
+    if (!previewMode || interactive || event.target.closest('.language-picker')) return;
     const key = event.target.closest('[data-edit-key]')?.dataset.editKey;
     if (!key) return;
     event.preventDefault();
@@ -166,10 +180,10 @@ function Site({ data, interactive }) {
     setSelected(key);
     parent.postMessage({ type:'lbw-select', key }, location.origin);
   };
-  const changeLang = () => {
-    setLang(nextLang);
+  const changeLang = (value) => {
+    setLang(value);
     if (!previewMode) {
-      try { localStorage.setItem('lbw.lang', nextLang); } catch { /* storage disabled */ }
+      try { localStorage.setItem('lbw.lang', value); } catch { /* storage disabled */ }
     }
   };
 
@@ -241,10 +255,16 @@ function Site({ data, interactive }) {
     <header className="topbar" id="top">
       <div className="site-width header-inner">
         <a className="brand" href="#top" aria-label={t.home} {...edit('brand')}><Mark /><span>{copy('name')}</span></a>
-        <nav className="primary-nav" aria-label={lang === 'zh' ? '主要導覽' : 'Main navigation'} {...edit('nav')}>
+        <nav className="primary-nav" aria-label={t.navigation} {...edit('nav')}>
           {nav.map(([id,label]) => <a key={id} href={`#${id}`} aria-current={selected === id ? 'location' : undefined}>{copy(label)}</a>)}
         </nav>
-        <button type="button" className="lang-button mono" onClick={changeLang} aria-label={t.changeLanguage} {...edit('language')}><Globe2 size={14} aria-hidden="true" /><span>{lang === 'en' ? '中文' : 'EN'}</span></button>
+        <div className="language-picker" {...edit('language')}>
+          <Globe2 size={14} aria-hidden="true" />
+          <select aria-label={t.language} value={lang} onChange={(event) => changeLang(event.target.value)}>
+            {Object.entries(languages).map(([value,language]) => <option key={value} value={value} lang={language.tag}>{language.label}</option>)}
+          </select>
+          <ChevronDown size={13} aria-hidden="true" />
+        </div>
       </div>
     </header>
     <main className="site-width" id="main">
@@ -252,7 +272,7 @@ function Site({ data, interactive }) {
         <div className="hero-copy">
           <p className="hero-label mono" {...edit('heroLabel')}><span aria-hidden="true" />{copy('descriptor')}</p>
           <h1 id="hero-name" {...edit('heroName')}>{copy('name')}</h1>
-          <p className={`hero-second-name ${lang === 'zh' ? 'latin' : ''}`} {...edit('heroChinese')}>{localized(data.text.name,nextLang)}</p>
+          <p className={`hero-second-name ${secondLang === 'en' ? 'latin' : ''}`} lang={languages[secondLang].tag} {...edit('heroChinese')}>{secondName}</p>
           <p className="hero-intro" {...edit('heroIntro')}>{copy('intro')}</p>
           <div className="hero-actions" {...edit('heroActions')}>
             <Button asChild className="solid-button"><a href="#work">{t.work}<ArrowDown size={16} aria-hidden="true" /></a></Button>

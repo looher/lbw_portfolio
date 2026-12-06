@@ -11,7 +11,7 @@ import './admin.css';
 const textLabels = {
   name:'姓名', descriptor:'身份', intro:'首屏簡介', work:'作品區標題', cv:'履歷區標題', credits:'成果區標題',
   archive:'城大檔案標題', archiveIntro:'城大檔案簡介', navWork:'作品導覽', navCv:'履歷導覽', navCredits:'成果導覽',
-  navArchive:'城大導覽', footer:'頁尾姓名',
+  footer:'頁尾姓名',
 };
 const categoryNames = { publication:'論文', exhibition:'展覽', talk:'講座', workshop:'工作坊', award:'獎項', other:'其他' };
 const groups = { projects:'作品', timeline:'履歷', credits:'成果', archive:'城大檔案' };
@@ -29,10 +29,11 @@ function Field({ label, value, change, type = 'text', options, multiline = false
   </label>;
 }
 
-function BilingualField({ label, value, change, multiline = false }) {
-  return <fieldset className="bilingual"><legend>{label}</legend>
+function LocalizedField({ label, value, change, multiline = false }) {
+  return <fieldset className="localized-fields"><legend>{label}</legend>
     <Field label="English" value={value?.en} change={(en) => change({ ...value,en })} multiline={multiline} />
     <Field label="繁體中文" value={value?.zh} change={(zh) => change({ ...value,zh })} multiline={multiline} />
+    <div className="simplified-field"><Field label="简体中文" value={value?.zhHans} change={(zhHans) => change({ ...value,zhHans })} placeholder={value?.zh ? localized(value,'zhHans') : '留空時自動轉換繁體中文'} multiline={multiline} /></div>
   </fieldset>;
 }
 
@@ -74,7 +75,7 @@ function Colors({ label, value, change }) {
 
 function Identity({ data, set, status }) {
   return <>
-    {Object.entries(textLabels).map(([key,label]) => <BilingualField key={key} label={label} value={data.text[key]} change={(value) => set(['text',key],value)} multiline={key.includes('ntro')} />)}
+    {Object.entries(textLabels).map(([key,label]) => <LocalizedField key={key} label={label} value={data.text[key]} change={(value) => set(['text',key],value)} multiline={key.includes('ntro')} />)}
     <Field label="ORCID 公開網址" value={data.links.orcid} change={(value) => set(['links','orcid'],value)} />
     <Field label="聯絡網址或 mailto:" value={data.links.contact} change={(value) => set(['links','contact'],value)} />
     <h3>履歷 PDF</h3><FileField document value={data.links.cvPdf} change={(value) => set(['links','cvPdf'],value)} label="上傳履歷 PDF" status={status} />
@@ -138,7 +139,7 @@ function OrderButtons({ index, length, move }) {
 function ProjectFields({ item, change, status }) {
   const layout = { ...newProjectLayout(), ...item.layout };
   const setLayout = (field,value) => change('layout',{ ...layout,[field]:value });
-  const text = (key,label,multiline) => <BilingualField label={label} value={item[key]} change={(value) => change(key,value)} multiline={multiline} />;
+  const text = (key,label,multiline) => <LocalizedField label={label} value={item[key]} change={(value) => change(key,value)} multiline={multiline} />;
   return <>
     {text('category','類別')}{text('summary','作品介紹',true)}{text('role','參與角色')}
     <Field label="年份" value={item.year} change={(value) => change('year',value)} />
@@ -183,7 +184,7 @@ function Sources({ list = [], change }) {
 }
 
 function ItemFields({ kind, item, change, status }) {
-  const text = (key,label,multiline) => <BilingualField label={label} value={item[key]} change={(value) => change(key,value)} multiline={multiline} />;
+  const text = (key,label,multiline) => <LocalizedField label={label} value={item[key]} change={(value) => change(key,value)} multiline={multiline} />;
   if (kind === 'projects') return <ProjectFields item={item} change={change} status={status} />;
   return <>
     {kind === 'timeline' && <>
@@ -217,7 +218,7 @@ function TagsPanel({ data, set }) {
     <div className="panel-heading"><h3>自訂標籤</h3><Button className="outline" onClick={() => set(['tags'],[...tags,{ id:crypto.randomUUID(),title:bilingual('','新標籤') }])}><Plus size={16} />新增標籤</Button></div>
     <p className="help">在各條目選擇已建立的標籤。作品使用過的標籤會出現在公開作品篩選列。</p>
     {tags.map((item,index) => <div className="source-fields" key={item.id}>
-      <BilingualField label="標籤名稱" value={item.title} change={(value) => set(['tags',index,'title'],value)} />
+      <LocalizedField label="標籤名稱" value={item.title} change={(value) => set(['tags',index,'title'],value)} />
       <button type="button" className="text-button" onClick={() => {
         if (window.confirm(`移除「${localized(item.title,'zh')}」標籤？`)) set(['tags'],tags.filter(({ id }) => id !== item.id));
       }}>移除標籤</button>
@@ -242,7 +243,7 @@ function Records({ kind, items, tags = [], set, move, status }) {
         <OrderButtons index={index} length={items.length} move={(offset) => move(kind,index,offset)} />
       </div>
       {item.id === expanded && <div className="edit-record-body">
-        <BilingualField label="標題" value={item.title} change={(value) => set([kind,index,'title'],value)} />
+        <LocalizedField label="標題" value={item.title} change={(value) => set([kind,index,'title'],value)} />
         <Check label="只保留於草稿" checked={item.draft} change={(value) => set([kind,index,'draft'],value)} />
         {tags.length > 0 && <fieldset className="tag-fields"><legend>標籤</legend>{tags.map((tag) => <label key={tag.id}>
           <input type="checkbox" checked={item.tagIds?.includes(tag.id) ?? false} onChange={(event) => {

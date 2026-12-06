@@ -3,15 +3,18 @@
   "text": {
     "name": {
       "en": "Bowen Liu",
-      "zh": "劉博文"
+      "zh": "劉博文",
+      "zhHans": "刘博文"
     },
     "descriptor": {
       "en": "Artist & Researcher",
-      "zh": "藝術創作者與研究者"
+      "zh": "藝術創作者與研究者",
+      "zhHans": "艺术创作者与研究者"
     },
     "intro": {
       "en": "Generative art, installation and visual experiments at the intersection of technology and cultural heritage.",
-      "zh": "以生成藝術、裝置與視覺實驗，探索科技與文化傳承的交會。"
+      "zh": "以生成藝術、裝置與視覺實驗，探索科技與文化傳承的交會。",
+      "zhHans": "通过生成艺术、装置和视觉实验，探索科技与文化传承的交汇。"
     },
     "work": {
       "en": "Selected Work",
@@ -19,7 +22,8 @@
     },
     "cv": {
       "en": "Curriculum Vitae",
-      "zh": "個人履歷"
+      "zh": "個人履歷",
+      "zhHans": "个人简历"
     },
     "credits": {
       "en": "Credits",
@@ -39,7 +43,8 @@
     },
     "navCv": {
       "en": "CV",
-      "zh": "履歷"
+      "zh": "履歷",
+      "zhHans": "简历"
     },
     "navCredits": {
       "en": "Credits",
@@ -47,11 +52,8 @@
     },
     "footer": {
       "en": "Bowen Liu",
-      "zh": "劉博文"
-    },
-    "navArchive": {
-      "en": "CityUHK",
-      "zh": "香港城大"
+      "zh": "劉博文",
+      "zhHans": "刘博文"
     }
   },
   "links": {
@@ -172,7 +174,7 @@
     {
       "id": "cityu",
       "kind": "experience",
-      "date": "2024.10",
+      "date": "2024.10 – 2026.10",
       "title": {
         "en": "Research Assistant (Full-time)",
         "zh": "全職研究助理"

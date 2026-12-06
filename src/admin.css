@@ -43,8 +43,9 @@ h4{font-size:14px;margin:14px 0 6px}
 .field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 9px}
 .color-field>div{display:grid;grid-template-columns:32px 1fr;gap:5px}
 .color-field input[type=color]{height:35px;width:32px;padding:3px;border:1px solid var(--line);background:var(--white);cursor:pointer}
-.bilingual{border:0;margin:9px 0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 9px}
-.bilingual legend{padding:0;margin-bottom:3px;font-size:13px;font-weight:600}
+.localized-fields{border:0;margin:9px 0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 9px}
+.localized-fields .simplified-field{grid-column:1/-1}
+.localized-fields legend{padding:0;margin-bottom:3px;font-size:13px;font-weight:600}
 .check{display:flex;align-items:center;gap:7px;font-size:12px;margin:7px 0}
 [data-slot=switch]{width:34px;height:19px;border:1px solid var(--line);border-radius:100px;background:var(--panel);padding:2px;display:flex;align-items:center;flex:none}
 [data-slot=switch-thumb]{background:var(--white);height:13px;width:13px;border-radius:50%;box-shadow:0 1px 3px #221e1e38}

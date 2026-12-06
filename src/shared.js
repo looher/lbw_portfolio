@@ -1,7 +1,17 @@
+import { Converter } from 'opencc-js/t2cn';
+
 export const sections = ['work', 'cv', 'credits', 'archive'];
 export const kinds = ['publication', 'exhibition', 'talk', 'workshop', 'award', 'other'];
 export const modes = { serif: 'var(--serif)', sans: 'var(--sans)', mono: 'var(--mono)' };
-export const localized = (value, lang) => value?.[lang] || value?.en || value?.zh || '';
+let simplify;
+export function localized(value, lang) {
+  if (value?.[lang]) return value[lang];
+  if (lang === 'zhHans' && value?.zh) {
+    simplify ??= Converter({ from: 'tw', to: 'cn' });
+    return simplify(value.zh);
+  }
+  return value?.en || value?.zh || value?.zhHans || '';
+}
 export const bilingual = (en = '', zh = '') => ({ en, zh });
 export const publicItems = (items) => items.filter((item) => !item.draft);
 export const baseURL = new URL(location.pathname.endsWith('/admin/') || location.pathname.endsWith('/admin/index.html') ? '../' : './', location.href);
