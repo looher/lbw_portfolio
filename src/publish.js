@@ -81,8 +81,12 @@ function github(token) {
       },
       body: body && JSON.stringify(body),
     });
-    const result = await res.json();
-    if (!res.ok) throw new Error(`GitHub ${res.status} · ${result.message ?? '請求失敗'}`);
+    const result = await res.json().catch(() => null);
+    if (res.status === 401) throw new Error('GitHub 401 · 權杖無效或已過期，請更換。');
+    if (res.status === 404 || (res.status === 403 && result?.message?.includes('Resource not accessible'))) {
+      throw new Error(`GitHub ${res.status} · 請確認權杖選取 looher/lbw_portfolio，且 Contents 為讀寫。`);
+    }
+    if (!res.ok || !result) throw new Error(`GitHub ${res.status} · ${result?.message ?? '請求失敗'}`);
     return result;
   };
 }
@@ -100,11 +104,38 @@ export async function remoteContent(token) {
   return contentAt(github(token), branch);
 }
 
-export async function preparePublishing(draft) {
-  const content = structuredClone(checkContent(draft));
-  delete content.archive;
+export async function verifyAuthorization(token) {
+  const request = github(token);
+  const entry = await request(`contents/docs/index.html?ref=${branch}`);
+  if (entry.encoding !== 'base64' || !entry.content || !entry.sha) {
+    throw new Error('無法核對 GitHub 上的網站入口。');
+  }
+  // Writing the same bytes checks Contents write access without changing the branch.
+  const blob = await request('git/blobs','POST',{ content:entry.content.replace(/\s/g,''), encoding:'base64' });
+  if (blob.sha !== entry.sha) throw new Error('GitHub 未能確認儲存庫寫入權限。');
+}
+
+function withArchiveCompatibility(data) {
+  const valid = checkContent(data);
+  const content = { ...valid, archive:[], text:{ ...valid.text }, elements:{ ...valid.elements } };
   delete content.text.archive;
   delete content.text.archiveIntro;
+  for (const key of Object.keys(content.elements)) {
+    if (/^archive(?:\.|Section$|Heading$|Intro$|List$)/.test(key)) delete content.elements[key];
+  }
+  return content;
+}
+
+function sameReleaseData(a, b) {
+  const first = withArchiveCompatibility(a);
+  const second = withArchiveCompatibility(b);
+  delete first.archive;
+  delete second.archive;
+  return JSON.stringify(first) === JSON.stringify(second);
+}
+
+export async function preparePublishing(draft) {
+  const content = structuredClone(withArchiveCompatibility(draft));
   allGroups.forEach((group) => { content[group] = publicItems(content[group]); });
   const validTags = new Set((content.tags ?? []).map(({ id }) => id));
   allGroups.forEach((group) => {
@@ -117,7 +148,7 @@ export async function preparePublishing(draft) {
   const publishedIds = new Map(allGroups.map((group) => [group, new Set(content[group].map(({ id }) => id))]));
   for (const key of Object.keys(content.elements)) {
     const [group, id] = key.split('.');
-    if (/^archive(?:\.|Section$|Heading$|Intro$|List$)/.test(key) || (publishedIds.has(group) && !publishedIds.get(group).has(id))) delete content.elements[key];
+    if (publishedIds.has(group) && !publishedIds.get(group).has(id)) delete content.elements[key];
   }
   const files = new Map();
   const convert = async (value) => {
@@ -141,9 +172,9 @@ export async function publish(token, draft, baseline) {
   const request = github(token);
   const head = (await request(`git/ref/heads/${branch}`)).object.sha;
   const latest = await contentAt(request, head);
-  if (JSON.stringify(latest) !== JSON.stringify(baseline)) throw new Error('GitHub 內容已有新版本。請先匯出目前草稿，再同步 GitHub，以免覆蓋其他修改。');
+  if (!sameReleaseData(latest,baseline)) throw new Error('GitHub 內容已有新版本。請先匯出目前草稿，再同步 GitHub，以免覆蓋其他修改。');
   const { content, files } = await preparePublishing(draft);
-  if (!files.size && JSON.stringify(content) === JSON.stringify(latest)) return { content, unchanged:true };
+  if (!files.size && Array.isArray(latest.archive) && !latest.archive.length && sameReleaseData(content,latest)) return { content, unchanged:true };
   const parent = await request(`git/commits/${head}`);
   const blob = (content, encoding = 'utf-8') => request('git/blobs', 'POST', { content, encoding });
   const json = await blob(JSON.stringify(content, null, 2) + '\n');

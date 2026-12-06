@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, ChevronDown, ChevronUp, Download, Monitor, Plus, Save, Smartphone, Tablet, Upload } from 'lucide-react';
 import { Button, Input, Switch, Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui.jsx';
 import { baseURL, bilingual, checkContent, contentURL, elementNames, localized, nameForElement, newProjectLayout, safeURL } from './shared.js';
-import { clearAuthorization, draftStorage, hasSavedAuthorization, preparePublishing, publish, readAuthorization, remoteContent, saveAuthorization, uploadToDraft } from './publish.js';
+import { clearAuthorization, draftStorage, hasSavedAuthorization, preparePublishing, publish, readAuthorization, remoteContent, saveAuthorization, uploadToDraft, verifyAuthorization } from './publish.js';
 import { loadContent } from './shared.js';
 import './fonts.js';
 import './admin.css';
@@ -328,7 +328,6 @@ function Editor() {
   const [commit,setCommit] = useState('');
   const [dirty,setDirty] = useState(false);
   const [token,setToken] = useState('');
-  const [remember,setRemember] = useState(false);
   const [authorized,setAuthorized] = useState(false);
   const [deployment,setDeployment] = useState(null);
   const [deploymentStatus,setDeploymentStatus] = useState('');
@@ -439,23 +438,30 @@ function Editor() {
       await clearAuthorization();
       setAuthorized(false);
       setToken('');
-      setRemember(false);
       status('已清除此瀏覽器的權杖');
     } catch { status('無法清除此瀏覽器的權杖'); }
   };
   const perform = async (action) => {
     if (releasing.current) return;
     const manual = token.trim();
-    if (!manual && !authorized) {
+    if (!manual && (action === 'remember' || !authorized)) {
       setTab('publish');
-      status('請輸入 GitHub 權杖。可選擇記住此瀏覽器的發佈授權。');
+      status('請輸入 GitHub 權杖，再按「驗證並記住權杖」。');
       return;
     }
     if (action === 'sync' && !window.confirm('從 GitHub 讀取公開版本？已儲存的私人草稿會保留，公開欄位將使用 GitHub 最新內容。')) return;
     releasing.current = true;
     setBusy(true);
-    status(action === 'sync' ? '正在讀取 GitHub…' : '正在發佈網站…');
+    status({ sync:'正在讀取 GitHub…', remember:'正在驗證 GitHub 權杖…', publish:'正在發佈網站…' }[action]);
     try {
+      if (action === 'remember') {
+        await verifyAuthorization(manual);
+        await saveAuthorization(manual);
+        setAuthorized(true);
+        setToken('');
+        status('已加密儲存權杖。之後可直接按「發佈網站」。');
+        return;
+      }
       const credential = manual || await readAuthorization();
       if (!credential) throw new Error('此瀏覽器找不到已儲存的權杖，請重新輸入。');
       if (action === 'sync') {
@@ -484,16 +490,7 @@ function Editor() {
         try { await draftStorage('write',{ data:next,baseline:result.content });setDirty(false); }
         catch { status('此瀏覽器無法儲存草稿，請匯出備份。'); }
       }
-      if (manual && remember) {
-        try {
-          await saveAuthorization(manual);
-          setAuthorized(true);
-          setToken('');
-          setRemember(false);
-        } catch {
-          status('GitHub 操作已完成。此瀏覽器無法記住發佈授權。');
-        }
-      }
+
     } catch (error) {
       if (/^GitHub (401|403|404)/.test(error.message) || !manual) setTab('publish');
       status(error.message);
@@ -528,11 +525,14 @@ function Editor() {
           <TabsContent value="publish">
             <h3>發佈到 GitHub Pages</h3>
             <p className="help">此編輯器使用瀏覽器草稿。發佈時會在 looher/lbw_portfolio 建立一次提交，僅包含公開條目與使用中的上傳檔案。</p>
-            <p className="help">使用只授權此儲存庫且具有 Contents 讀寫權限的 fine-grained token。勾選記住後，下次可直接發佈。</p>
+            <p className="help">使用僅授權此儲存庫且具 Contents 讀寫權限的 fine-grained token。</p>
             <a className="text-button settings-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">前往 GitHub 建立權杖 <ArrowUpRight size={15} /></a>
             <Field label="GitHub 權杖" value={token} type="password" change={setToken} placeholder={authorized ? '已儲存本機權杖，可在此更換' : undefined} />
-            <Check label="記住新權杖（僅此瀏覽器）" checked={remember} change={setRemember} />
-            {authorized && <button className="text-button" type="button" onClick={removeAuthorization}>清除此瀏覽器的權杖</button>}
+            <div className="publish-buttons">
+              <Button className="outline" disabled={busy || !token.trim()} onClick={() => perform('remember')}><Save size={16} />驗證並記住權杖</Button>
+              {authorized && <button className="text-button" type="button" onClick={removeAuthorization}>清除本機權杖</button>}
+            </div>
+            {authorized && <p className="help">此瀏覽器已記住權杖，可直接使用「發佈網站」。</p>}
             <div className="publish-buttons">
               <Button className="outline" disabled={busy} onClick={() => perform('sync')}><ArrowDown size={16} />同步 GitHub</Button>
               <Button className="primary" disabled={busy} onClick={() => perform('publish')}><ArrowUp size={16} />發佈更新</Button>
