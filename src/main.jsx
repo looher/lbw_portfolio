@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, ChevronDown, Globe2 } from 'lucide-react';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button, DetailDialog, Dialog, DialogTrigger, Separator, ToggleGroup, ToggleGroupItem } from './components/ui.jsx';
+import { Button, DetailDialog, Dialog, DialogTrigger, Separator, ToggleGroup, ToggleGroupItem } from './components/ui.jsx';
 import { baseURL, cssNumber, elementProps, kinds, loadContent, localized, newProjectLayout, previewMode, publicItems, safeURL, sections, siteVariables, validColor } from './shared.js';
+import { useWorkGrid, useWorkLight } from './work-grid.js';
 import './fonts.js';
 import './site.css';
 
@@ -13,9 +14,9 @@ const languages = {
   zhHans: { label:'简体中文', tag:'zh-Hans' },
 };
 const dictionary = {
-  en: { all:'All', publication:'Publications', exhibition:'Exhibitions', talk:'Talks', workshop:'Workshops', award:'Awards', other:'Other', work:'Explore work', orcid:'ORCID profile', archive:'CityUHK records', back:'Back to top', close:'Close project', workPdf:'Portfolio PDF', cvPdf:'CV PDF', sample:'Sample project', artNote:'Concept image generated as a placeholder.', experience:'Experience', education:'Education', project:'Projects', showAll:'Show all', showLess:'Show fewer', tags:'Tags', role:'Role', contact:'Contact', noCredits:'There are no records in this category.', noWork:'No published projects yet.', skip:'Skip to content', view:'Open project', cv:'View CV', links:'Sources', empty:'No entries yet', home:'Home', language:'Language', navigation:'Main navigation', pageTitle:'Portfolio & CV', skills:'Skills & languages', image:'Image', images:'Preview images', previousImage:'Previous image', nextImage:'Next image' },
-  zh: { all:'全部', publication:'論文', exhibition:'展覽', talk:'講座', workshop:'工作坊', award:'獎項', other:'其他', work:'瀏覽作品', orcid:'ORCID 檔案', archive:'城大成果', back:'返回頂部', close:'關閉作品', workPdf:'作品集 PDF', cvPdf:'履歷 PDF', sample:'作品示例', artNote:'此圖為生成的示例圖。', experience:'工作經歷', education:'教育經歷', project:'項目經歷', showAll:'顯示全部', showLess:'收起', tags:'標籤', role:'參與角色', contact:'聯絡', noCredits:'此分類暫無記錄。', noWork:'暫無已發佈作品。', skip:'跳至主要內容', view:'打開作品', cv:'查看履歷', links:'來源', empty:'暫無條目', home:'首頁', language:'語言', navigation:'主要導覽', pageTitle:'作品集與履歷', skills:'技能與語言', image:'圖片', images:'預覽圖片', previousImage:'上一張圖片', nextImage:'下一張圖片' },
-  zhHans: { all:'全部', publication:'论文', exhibition:'展览', talk:'讲座', workshop:'工作坊', award:'奖项', other:'其他', work:'浏览作品', orcid:'ORCID 档案', archive:'城大成果', back:'返回顶部', close:'关闭作品', workPdf:'作品集 PDF', cvPdf:'简历 PDF', sample:'作品示例', artNote:'此图为生成的示例图。', experience:'工作经历', education:'教育经历', project:'项目经历', showAll:'显示全部', showLess:'收起', tags:'标签', role:'参与角色', contact:'联系', noCredits:'此分类暂无记录。', noWork:'暂无已发布作品。', skip:'跳至主要内容', view:'打开作品', cv:'查看简历', links:'来源', empty:'暂无条目', home:'首页', language:'语言', navigation:'主要导航', pageTitle:'作品集与简历', skills:'技能与语言', image:'图片', images:'预览图片', previousImage:'上一张图片', nextImage:'下一张图片' },
+  en: { all:'All', publication:'Publications', exhibition:'Exhibitions', talk:'Talks', workshop:'Workshops', award:'Awards', other:'Other', work:'Explore work', orcid:'ORCID profile', back:'Back to top', close:'Close project', workPdf:'Portfolio PDF', cvPdf:'CV PDF', sample:'Sample project', artNote:'Concept image generated as a placeholder.', experience:'Experience', education:'Education', project:'Projects', showAll:'Show all', showLess:'Show fewer', tags:'Tags', role:'Role', contact:'Contact', noCredits:'There are no records in this category.', noWork:'No published projects yet.', skip:'Skip to content', view:'Open project', cv:'View CV', links:'Sources', empty:'No entries yet', home:'Home', language:'Language', navigation:'Main navigation', pageTitle:'Portfolio & CV', skills:'Skills & languages', image:'Image', images:'Preview images', previousImage:'Previous image', nextImage:'Next image' },
+  zh: { all:'全部', publication:'論文', exhibition:'展覽', talk:'講座', workshop:'工作坊', award:'獎項', other:'其他', work:'瀏覽作品', orcid:'ORCID 檔案', back:'返回頂部', close:'關閉作品', workPdf:'作品集 PDF', cvPdf:'履歷 PDF', sample:'作品示例', artNote:'此圖為生成的示例圖。', experience:'工作經歷', education:'教育經歷', project:'項目經歷', showAll:'顯示全部', showLess:'收起', tags:'標籤', role:'參與角色', contact:'聯絡', noCredits:'此分類暫無記錄。', noWork:'暫無已發佈作品。', skip:'跳至主要內容', view:'打開作品', cv:'查看履歷', links:'來源', empty:'暫無條目', home:'首頁', language:'語言', navigation:'主要導覽', pageTitle:'作品集與履歷', skills:'技能與語言', image:'圖片', images:'預覽圖片', previousImage:'上一張圖片', nextImage:'下一張圖片' },
+  zhHans: { all:'全部', publication:'论文', exhibition:'展览', talk:'讲座', workshop:'工作坊', award:'奖项', other:'其他', work:'浏览作品', orcid:'ORCID 档案', back:'返回顶部', close:'关闭作品', workPdf:'作品集 PDF', cvPdf:'简历 PDF', sample:'作品示例', artNote:'此图为生成的示例图。', experience:'工作经历', education:'教育经历', project:'项目经历', showAll:'显示全部', showLess:'收起', tags:'标签', role:'参与角色', contact:'联系', noCredits:'此分类暂无记录。', noWork:'暂无已发布作品。', skip:'跳至主要内容', view:'打开作品', cv:'查看简历', links:'来源', empty:'暂无条目', home:'首页', language:'语言', navigation:'主要导航', pageTitle:'作品集与简历', skills:'技能与语言', image:'图片', images:'预览图片', previousImage:'上一张图片', nextImage:'下一张图片' },
 };
 
 function External({ href, children, ...props }) {
@@ -50,28 +51,104 @@ function Tags({ ids, data, lang, excludeLabel }) {
   return tags.length ? <ul className="record-tags">{tags.map((tag) => <li key={tag.id}>{localized(tag.title,lang)}</li>)}</ul> : null;
 }
 
+function PreviewThumbnail({ frame, atlas, onLoad }) {
+  const index = atlas?.tiles?.[frame.path];
+  const url = safeURL(atlas?.url,'image');
+  if (url && Number.isInteger(index) && atlas.columns > 1 && atlas.rows > 1) {
+    const x = index % atlas.columns / (atlas.columns - 1) * 100;
+    const y = Math.floor(index / atlas.columns) / (atlas.rows - 1) * 100;
+    return <span className="thumbnail-tile" aria-hidden="true" style={{
+      backgroundImage:`url("${url}")`,
+      backgroundSize:`${atlas.columns * 100}% ${atlas.rows * 100}%`,
+      backgroundPosition:`${x}% ${y}%`,
+    }} />;
+  }
+  return <img src={frame.src} alt="" loading="lazy" decoding="async" fetchPriority="low" onLoad={onLoad} />;
+}
+
 function Project({ item, data, lang, t }) {
   const l = (field) => localized(item[field], lang);
   const [open, setOpen] = useState(false);
   const [activeImage, setActiveImage] = useState(0);
-  const [hasSwitched, setHasSwitched] = useState(false);
+  const [outgoingImage, setOutgoingImage] = useState(null);
+  const imageRequest = useRef(0);
+  const pendingImage = useRef(null);
+  const [naturalSizes, setNaturalSizes] = useState({});
+  const [frameWidth, setFrameWidth] = useState(0);
   const [reveal, setReveal] = useState(false);
   const frameRef = useRef(null);
   const layout = { ...newProjectLayout(), ...item.layout };
   const edit = (part) => elementProps(`projects.${item.id}.${part}`, data);
   const imageProps = edit('image');
   const titleProps = edit('title');
-  const frames = [...new Set([item.image, ...(item.gallery ?? [])].map((path) => safeURL(path,'image')).filter(Boolean))];
+  const frames = [...new Set([item.image, ...(item.gallery ?? [])])]
+    .map((path) => ({ path, src:safeURL(path,'image') }))
+    .filter(({ src }) => src);
   const current = activeImage < frames.length ? activeImage : 0;
   const title = l('title') || t.empty;
   const details = [l('category'), item.year].filter(Boolean).join(' / ');
-  const ratio = ['3:2','4:3','1:1','16:9','3:4'].includes(layout.ratio) ? layout.ratio.replace(':',' / ') : '3 / 2';
+  const autoRatio = layout.ratio === 'auto';
+  const titleFirst = autoRatio || layout.order === 'title-first';
+  const frame = frames[current];
+  const manualRatio = ['3:2','4:3','1:1','16:9','3:4'].includes(layout.ratio) ? layout.ratio.replace(':',' / ') : '3 / 2';
+  const storedRatio = data.mediaRatios?.[frame?.path];
+  const defaultRatio = Number.isFinite(storedRatio) && storedRatio > 0 ? storedRatio : 1.5;
+  const ratio = autoRatio ? naturalSizes[frame?.src] ?? defaultRatio : manualRatio;
+  const height = autoRatio && frameWidth ? frameWidth / ratio : undefined;
   const radius = cssNumber(layout.radius,0,40) ?? cssNumber(data.theme.imageRadius,0,40) ?? 8;
   const alt = (index) => index === 0 && l('alt') ? l('alt') : `${title} · ${t.image} ${index + 1}`;
-  const step = (offset) => {
-    setHasSwitched(true);
-    setActiveImage((value) => ((value < frames.length ? value : 0) + offset + frames.length) % frames.length);
+  const rememberRatio = ({ naturalWidth, naturalHeight, src }) => {
+    if (!naturalWidth || !naturalHeight) return;
+    const measured = naturalWidth / naturalHeight;
+    setNaturalSizes((sizes) => sizes[src] === measured ? sizes : { ...sizes,[src]:measured });
   };
+  const selectImage = async (index) => {
+    const next = frames[index];
+    if (!next) return;
+    const request = ++imageRequest.current;
+    pendingImage.current = index;
+    if (index !== current) {
+      const image = new Image();
+      image.src = next.src;
+      try {
+        await image.decode();
+      } catch {
+        if (!image.complete || !image.naturalWidth) {
+          if (request === imageRequest.current) pendingImage.current = null;
+          return;
+        }
+      }
+      if (request !== imageRequest.current) return;
+      rememberRatio(image);
+      const animate = data.theme.motion !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setOutgoingImage(animate ? frame?.src : null);
+      setActiveImage(index);
+    }
+    pendingImage.current = null;
+  };
+  const step = (offset) => selectImage(((pendingImage.current ?? current) + offset + frames.length) % frames.length);
+  const measureImage = (event) => rememberRatio(event.currentTarget);
+
+  useEffect(() => () => {
+    imageRequest.current += 1;
+    pendingImage.current = null;
+  }, [item.image,item.gallery]);
+
+  useEffect(() => {
+    if (!outgoingImage) return;
+    const timer = setTimeout(() => setOutgoingImage(null),340);
+    return () => clearTimeout(timer);
+  }, [outgoingImage]);
+
+  useEffect(() => {
+    if (!autoRatio || !frameRef.current || !window.ResizeObserver) return;
+    const observer = new ResizeObserver(([entry]) => {
+      const width = entry.contentRect.width;
+      setFrameWidth((previous) => Math.abs(previous-width) > .1 ? width : previous);
+    });
+    observer.observe(frameRef.current);
+    return () => observer.disconnect();
+  }, [autoRatio]);
 
   useEffect(() => {
     if (data.theme.motion === false || previewMode || !frameRef.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -85,20 +162,24 @@ function Project({ item, data, lang, t }) {
   }, [data.theme.motion]);
 
   return <Dialog open={open} onOpenChange={setOpen}>
-    <article className={`project ${layout.order === 'title-first' ? 'title-first' : ''} ${layout.span === 'full' ? 'project-wide' : ''}`} {...edit('row')}>
+    <article className={`project ${!frame ? 'project-without-photo' : ''} ${titleFirst ? 'title-first' : ''} ${autoRatio ? 'adaptive-project' : ''} ${layout.span === 'full' ? 'project-wide' : ''}`} {...edit('row')}>
       <DialogTrigger asChild>
         <button className="project-trigger" type="button" aria-label={`${t.view} · ${title}`} />
       </DialogTrigger>
-      <div className="project-frame" {...imageProps} ref={frameRef} data-revealed={reveal || undefined} style={{
+      <div className={`project-frame ${autoRatio ? 'project-frame-adaptive' : ''}`} {...imageProps} ref={frameRef} data-revealed={reveal || undefined} style={{
         '--image-width': `${cssNumber(layout.width,30,100) ?? 100}%`,
         '--image-x': `${cssNumber(layout.x,0,100) ?? 50}%`, '--image-y': `${cssNumber(layout.y,0,100) ?? 50}%`,
-        '--image-fit': layout.fit === 'contain' ? 'contain' : 'cover',
+        '--image-fit': autoRatio || layout.fit === 'contain' ? 'contain' : 'cover',
         '--image-zoom': (cssNumber(layout.zoom,100,180) ?? 100) / 100,
         '--image-ratio': ratio, '--project-radius': `${radius}px`,
+        height:height ? `${height}px` : undefined,
         justifySelf: ['start','center','end'].includes(layout.align) ? layout.align : 'start', ...imageProps.style,
       }}>
-        <div className="project-media-clip">
-          {frames.length ? <img key={frames[current]} className={hasSwitched ? 'project-slide' : undefined} src={frames[current]} alt={alt(current)} loading={current === 0 ? 'lazy' : 'eager'} decoding="async" /> : <div className="empty-image" aria-hidden="true"><Mark art /></div>}
+        <div className="project-media-clip" data-switching={outgoingImage ? 'true' : undefined}>
+          {frame ? [
+            outgoingImage && outgoingImage !== frame.src && <img key={outgoingImage} className="project-image-outgoing" src={outgoingImage} alt="" aria-hidden="true" />,
+            <img key={frame.src} className="project-image-current" src={frame.src} alt={alt(current)} onLoad={measureImage} loading={outgoingImage ? 'eager' : 'lazy'} decoding="async" />,
+          ] : <div className="empty-image" aria-hidden="true"><Mark art /></div>}
           {item.placeholder && <span className="sample-label mono">{t.sample}</span>}
         </div>
         {frames.length > 1 && <div className="preview-controls" role="group" aria-label={`${title} · ${t.images}`}>
@@ -107,6 +188,11 @@ function Project({ item, data, lang, t }) {
           <span className="visually-hidden" aria-live="polite">{t.image} {current + 1} / {frames.length}</span>
         </div>}
       </div>
+      {frames.length > 1 && <div className="preview-thumbnails" role="group" aria-label={`${title} · ${t.images}`}>
+        {frames.map((frame,index) => <button key={frame.src} type="button" aria-pressed={current === index} aria-label={`${t.image} ${index + 1}`} onClick={() => selectImage(index)}>
+          <PreviewThumbnail frame={frame} atlas={data.thumbnailAtlas} onLoad={measureImage} />
+        </button>)}
+      </div>}
       <div className="project-caption" {...edit('meta')} style={{ textAlign:layout.titleAlign, ...edit('meta').style }}>
         <div><div className="mono project-meta">{details}</div><h3 {...titleProps} style={{ '--project-title-size': cssNumber(layout.titleSize,14,90) ? `${layout.titleSize}px` : undefined, '--project-title-color':validColor(layout.titleColor), ...titleProps.style }}>{title}</h3><Tags ids={item.tagIds} data={data} lang={lang} excludeLabel={l('category')} /></div>
         <span className="project-arrow"><ArrowUpRight size={19} aria-hidden="true" /></span>
@@ -114,7 +200,7 @@ function Project({ item, data, lang, t }) {
     </article>
     <DetailDialog title={title} description={l('summary')} closeText={t.close} imageRadius={radius} motion={data.theme.motion !== false}>
       {(details || l('role')) && <p className="mono detail-meta">{[details, l('role') && `${t.role} · ${l('role')}`].filter(Boolean).join('   /   ')}</p>}
-      {frames.map((src,index) => <figure key={src}><img loading={index === 0 ? 'eager' : 'lazy'} src={src} alt={alt(index)} />{index === 0 && item.placeholder && <figcaption>{t.artNote}</figcaption>}</figure>)}
+      {frames.map(({ src },index) => <figure key={src}><img loading={index === 0 ? 'eager' : 'lazy'} src={src} alt={alt(index)} />{index === 0 && item.placeholder && <figcaption>{t.artNote}</figcaption>}</figure>)}
       <External href={item.url} className="inline-link">{t.links} <ArrowUpRight size={15} /></External>
     </DetailDialog>
   </Dialog>;
@@ -132,12 +218,12 @@ function Site({ data, interactive }) {
   const [showWork, setShowWork] = useState(false);
   const [showCredits, setShowCredits] = useState(false);
   const [selected, setSelected] = useState('');
+  const gridRef = useRef(null);
   const t = dictionary[lang];
   const copy = (key) => localized(data.text[key], lang);
   const edit = (key) => elementProps(key, data);
   const nav = [['work','navWork'],['cv','navCv'],['credits','navCredits']];
   const credits = publicItems(data.credits);
-  const archive = publicItems(data.archive);
   const actualSections = [...new Set([...data.sections, ...sections].filter((id) => sections.includes(id)))];
   const categories = kinds.filter((kind) => credits.some((item) => item.kind === kind));
   const filtered = credits.filter((item) => !categories.includes(filter) || item.kind === filter);
@@ -147,6 +233,10 @@ function Site({ data, interactive }) {
   const activeWork = usedTags.some((tag) => tag.id === workFilter) ? workFilter : 'all';
   const matchingProjects = projects.filter((item) => activeWork === 'all' || item.tagIds?.includes(activeWork));
   const workLimit = cssNumber(data.theme.workLimit,0,250) || matchingProjects.length;
+  const visibleWorks = showWork ? matchingProjects : matchingProjects.slice(0,workLimit);
+  const columnMode = ['asymmetric','equal'].includes(data.theme.columns) ? data.theme.columns : 'adaptive';
+  useWorkGrid(gridRef,columnMode,visibleWorks.map(({ id }) => id).join(','));
+  useWorkLight(gridRef,data.theme.motion !== false && (!previewMode || interactive));
   const creditLimit = cssNumber(data.theme.creditLimit,0,250) || filtered.length;
   const secondLang = lang === 'en' ? 'zh' : 'en';
   const secondName = localized(data.text.name,secondLang);
@@ -195,7 +285,7 @@ function Site({ data, interactive }) {
     return () => window.removeEventListener('message', focus);
   }, []);
   const selectElement = (event) => {
-    if (!previewMode || interactive || event.target.closest('.language-picker')) return;
+    if (!previewMode || interactive || event.target.closest('.language-picker, .preview-thumbnails, .preview-controls')) return;
     const key = event.target.closest('[data-edit-key]')?.dataset.editKey;
     if (!key) return;
     event.preventDefault();
@@ -217,8 +307,8 @@ function Site({ data, interactive }) {
         <ToggleGroupItem className="filter" value="all">{t.all}</ToggleGroupItem>
         {usedTags.map((tag) => <ToggleGroupItem key={tag.id} className="filter" value={tag.id}>{localized(tag.title,lang)}</ToggleGroupItem>)}
       </ToggleGroup>}
-      <div className={`projects projects-${data.theme.columns === 'equal' ? 'equal' : 'asymmetric'}`} {...edit('workGrid')}>
-        {(showWork ? matchingProjects : matchingProjects.slice(0,workLimit)).map((item) => <Project key={item.id} item={item} data={data} lang={lang} t={t} />)}
+      <div className={`projects projects-${columnMode}`} ref={gridRef} {...edit('workGrid')}>
+        {visibleWorks.map((item) => <Project key={item.id} item={item} data={data} lang={lang} t={t} />)}
         {!matchingProjects.length && <p>{t.noWork}</p>}
       </div>
       {matchingProjects.length > workLimit && <Button className="line-button expand-button" onClick={() => setShowWork(!showWork)}>{showWork ? t.showLess : `${t.showAll} (${matchingProjects.length})`}</Button>}
@@ -254,22 +344,7 @@ function Site({ data, interactive }) {
       </div>
       {filtered.length > creditLimit && <Button className="line-button expand-button" onClick={() => setShowCredits(!showCredits)}>{showCredits ? t.showLess : `${t.showAll} (${filtered.length})`}</Button>}
     </section>,
-    archive:<section className="section section-archive" id="archive" {...edit('archiveSection')}>
-      <div className="section-heading"><h2 {...edit('archiveHeading')}>{copy('archive')}</h2></div>
-      <p className="archive-intro" {...edit('archiveIntro')}>{copy('archiveIntro')}</p>
-      <div className="archive-list" {...edit('archiveList')}>
-        {archive.map((item) => <article className="archive-row" key={item.id} {...edit(`archive.${item.id}.row`)}>
-          <div><h3 {...edit(`archive.${item.id}.title`)}>{localized(item.title,lang)}</h3><p>{localized(item.detail,lang)}</p><Tags ids={item.tagIds} data={data} lang={lang} /></div>
-          <External href={item.url} className="icon-link" aria-label={localized(item.title,lang)}><ArrowUpRight size={19} /></External>
-        </article>)}
-        {credits.some((c) => c.cityu) && <Accordion type="single" collapsible className="source-accordion">
-          <AccordionItem value="cityu">
-            <AccordionTrigger>{t.archive}</AccordionTrigger>
-            <AccordionContent><ul>{credits.filter((item) => item.cityu).map((item) => <li key={item.id}><External href={item.sources?.find((source) => source.label === 'CityUHK Scholars')?.url || item.url}>{localized(item.title,lang)} <ArrowUpRight size={14} /></External></li>)}</ul></AccordionContent>
-          </AccordionItem>
-        </Accordion>}
-      </div>
-    </section>,
+
   };
 
   return <div className={`site ${previewMode ? (interactive ? 'editing-interactive' : 'editing') : ''} ${data.theme.motion === false ? 'motion-off' : ''}`} style={siteVariables(data.theme)} data-selected-edit-key={selected || undefined} onClickCapture={selectElement}>

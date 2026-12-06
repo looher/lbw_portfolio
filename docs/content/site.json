@@ -29,14 +29,6 @@
       "en": "Credits",
       "zh": "成果記錄"
     },
-    "archive": {
-      "en": "CityUHK Archive",
-      "zh": "香港城大任職與成果"
-    },
-    "archiveIntro": {
-      "en": "Selected exhibitions and research connected to the School of Creative Media and the Studio for Narrative Spaces.",
-      "zh": "與創意媒體學院及 Studio for Narrative Spaces 相關的展覽與研究成果。"
-    },
     "navWork": {
       "en": "Work",
       "zh": "作品"
@@ -72,7 +64,7 @@
     "heading": "serif",
     "body": "sans",
     "maxWidth": 1512,
-    "columns": "asymmetric",
+    "columns": "adaptive",
     "motion": true,
     "workLimit": 6,
     "creditLimit": 0,
@@ -83,8 +75,7 @@
   "sections": [
     "work",
     "cv",
-    "credits",
-    "archive"
+    "credits"
   ],
   "projects": [
     {
@@ -111,12 +102,12 @@
         "zh": "再戲其中，為再夢回"
       },
       "url": "",
-      "image": "media/works/work-15-01.webp",
+      "image": "media/works/work-15-01.webp?src=figma",
       "gallery": [
-        "media/works/work-15-02.webp",
-        "media/works/work-15-03.webp",
-        "media/works/work-15-04.webp",
-        "media/works/work-15-05.webp"
+        "media/works/work-15-02.webp?src=figma",
+        "media/works/work-15-03.webp?src=figma",
+        "media/works/work-15-04.webp?src=figma",
+        "media/works/work-15-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -125,7 +116,7 @@
         "artwork"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -153,12 +144,12 @@
         "zh": "釉下山形"
       },
       "url": "",
-      "image": "media/works/work-11-01.webp",
+      "image": "media/works/work-11-01.webp?src=figma",
       "gallery": [
-        "media/works/work-11-02.webp",
-        "media/works/work-11-03.webp",
-        "media/works/work-11-04.webp",
-        "media/works/work-11-05.webp"
+        "media/works/work-11-02.webp?src=figma",
+        "media/works/work-11-03.webp?src=figma",
+        "media/works/work-11-04.webp?src=figma",
+        "media/works/work-11-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -167,7 +158,7 @@
         "artwork"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -195,12 +186,12 @@
         "zh": "我沒法使海浪回頭，也沒法使海浪模糊"
       },
       "url": "https://youtu.be/babMWkH80FA?si=9qnA3BtL6YFMC-1t",
-      "image": "media/works/work-14-04.webp",
+      "image": "media/works/work-14-04.webp?src=figma",
       "gallery": [
-        "media/works/work-14-01.webp",
-        "media/works/work-14-02.webp",
-        "media/works/work-14-03.webp",
-        "media/works/work-14-05.webp"
+        "media/works/work-14-01.webp?src=figma",
+        "media/works/work-14-02.webp?src=figma",
+        "media/works/work-14-03.webp?src=figma",
+        "media/works/work-14-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -209,7 +200,7 @@
         "artwork"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -237,9 +228,9 @@
         "zh": "未來文化遺產 · 展覽海報"
       },
       "url": "",
-      "image": "media/works/work-28-02.webp",
+      "image": "media/works/work-28-02.webp?src=figma",
       "gallery": [
-        "media/works/work-28-01.webp"
+        "media/works/work-28-01.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -248,7 +239,7 @@
         "graphic"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "contain"
       }
     },
@@ -276,12 +267,12 @@
         "zh": "一種建構式回應 · 藝術品視頻"
       },
       "url": "https://www.youtube.com/watch?v=vuhWzxz60K8",
-      "image": "media/works/work-36-03.webp",
+      "image": "media/works/work-36-03.webp?src=figma",
       "gallery": [
-        "media/works/work-36-01.webp",
-        "media/works/work-36-02.webp",
-        "media/works/work-36-04.webp",
-        "media/works/work-36-05.webp"
+        "media/works/work-36-01.webp?src=figma",
+        "media/works/work-36-02.webp?src=figma",
+        "media/works/work-36-04.webp?src=figma",
+        "media/works/work-36-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -290,7 +281,7 @@
         "video"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -318,12 +309,12 @@
         "zh": "時間之晶"
       },
       "url": "https://www.youtube.com/watch?v=XtZXnG8CxBI&t=13s",
-      "image": "media/works/work-16-03.webp",
+      "image": "media/works/work-16-03.webp?src=figma",
       "gallery": [
-        "media/works/work-16-01.webp",
-        "media/works/work-16-02.webp",
-        "media/works/work-16-04.webp",
-        "media/works/work-16-05.webp"
+        "media/works/work-16-01.webp?src=figma",
+        "media/works/work-16-02.webp?src=figma",
+        "media/works/work-16-04.webp?src=figma",
+        "media/works/work-16-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -332,7 +323,7 @@
         "artwork"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -360,12 +351,12 @@
         "zh": "梟型座組畫"
       },
       "url": "",
-      "image": "media/works/work-04-02.webp",
+      "image": "media/works/work-04-02.webp?src=figma",
       "gallery": [
-        "media/works/work-04-01.webp",
-        "media/works/work-04-03.webp",
-        "media/works/work-04-04.webp",
-        "media/works/work-04-05.webp"
+        "media/works/work-04-01.webp?src=figma",
+        "media/works/work-04-03.webp?src=figma",
+        "media/works/work-04-04.webp?src=figma",
+        "media/works/work-04-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -374,7 +365,7 @@
         "artwork"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "contain"
       }
     },
@@ -402,10 +393,10 @@
         "zh": "即興的遠離"
       },
       "url": "",
-      "image": "media/works/work-05-02.webp",
+      "image": "media/works/work-05-02.webp?src=figma",
       "gallery": [
-        "media/works/work-05-01.webp",
-        "media/works/work-05-03.webp"
+        "media/works/work-05-01.webp?src=figma",
+        "media/works/work-05-03.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -414,7 +405,7 @@
         "artwork"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -442,12 +433,12 @@
         "zh": "幹燥"
       },
       "url": "",
-      "image": "media/works/work-06-04.webp",
+      "image": "media/works/work-06-04.webp?src=figma",
       "gallery": [
-        "media/works/work-06-01.webp",
-        "media/works/work-06-02.webp",
-        "media/works/work-06-03.webp",
-        "media/works/work-06-05.webp"
+        "media/works/work-06-01.webp?src=figma",
+        "media/works/work-06-02.webp?src=figma",
+        "media/works/work-06-03.webp?src=figma",
+        "media/works/work-06-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -456,7 +447,7 @@
         "artwork"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -484,12 +475,12 @@
         "zh": "請說的通暢"
       },
       "url": "",
-      "image": "media/works/work-07-03.webp",
+      "image": "media/works/work-07-03.webp?src=figma",
       "gallery": [
-        "media/works/work-07-01.webp",
-        "media/works/work-07-02.webp",
-        "media/works/work-07-04.webp",
-        "media/works/work-07-05.webp"
+        "media/works/work-07-01.webp?src=figma",
+        "media/works/work-07-02.webp?src=figma",
+        "media/works/work-07-04.webp?src=figma",
+        "media/works/work-07-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -498,7 +489,7 @@
         "artwork"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -526,11 +517,11 @@
         "zh": "勞動號子"
       },
       "url": "",
-      "image": "media/works/work-08-04.webp",
+      "image": "media/works/work-08-04.webp?src=figma",
       "gallery": [
-        "media/works/work-08-01.webp",
-        "media/works/work-08-02.webp",
-        "media/works/work-08-03.webp"
+        "media/works/work-08-01.webp?src=figma",
+        "media/works/work-08-02.webp?src=figma",
+        "media/works/work-08-03.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -539,7 +530,7 @@
         "artwork"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -567,9 +558,9 @@
         "zh": "太陽（烏托邦小組作品）"
       },
       "url": "",
-      "image": "media/works/work-09-01.webp",
+      "image": "media/works/work-09-01.webp?src=figma",
       "gallery": [
-        "media/works/work-09-02.webp"
+        "media/works/work-09-02.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -578,7 +569,7 @@
         "artwork"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -606,7 +597,7 @@
         "zh": "指鹿為馬"
       },
       "url": "",
-      "image": "media/works/work-10-01.webp",
+      "image": "media/works/work-10-01.webp?src=figma",
       "gallery": [],
       "draft": false,
       "placeholder": false,
@@ -615,7 +606,7 @@
         "artwork"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -643,7 +634,7 @@
         "zh": "震顫（烏托邦小組作品）"
       },
       "url": "",
-      "image": "media/works/work-12-01.webp",
+      "image": "media/works/work-12-01.webp?src=figma",
       "gallery": [],
       "draft": false,
       "placeholder": false,
@@ -652,7 +643,7 @@
         "artwork"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -680,7 +671,7 @@
         "zh": "未來的現在已是過去"
       },
       "url": "https://www.youtube.com/watch?v=RUDxeu1uyNI",
-      "image": "media/works/work-13-01.webp",
+      "image": "media/works/work-13-01.webp?src=figma",
       "gallery": [],
       "draft": false,
       "placeholder": false,
@@ -689,7 +680,7 @@
         "artwork"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -717,12 +708,12 @@
         "zh": "哢噠"
       },
       "url": "https://www.youtube.com/watch?v=tb_NHMeit-k&t=6s",
-      "image": "media/works/work-17-03.webp",
+      "image": "media/works/work-17-03.webp?src=figma",
       "gallery": [
-        "media/works/work-17-01.webp",
-        "media/works/work-17-02.webp",
-        "media/works/work-17-04.webp",
-        "media/works/work-17-05.webp"
+        "media/works/work-17-01.webp?src=figma",
+        "media/works/work-17-02.webp?src=figma",
+        "media/works/work-17-04.webp?src=figma",
+        "media/works/work-17-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -731,7 +722,7 @@
         "artwork"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -759,12 +750,12 @@
         "zh": "EMPLO · AI舞蹈背景影像"
       },
       "url": "https://www.youtube.com/watch?v=169ClmB2v14",
-      "image": "media/works/work-18-02.webp",
+      "image": "media/works/work-18-02.webp?src=figma",
       "gallery": [
-        "media/works/work-18-01.webp",
-        "media/works/work-18-03.webp",
-        "media/works/work-18-04.webp",
-        "media/works/work-18-05.webp"
+        "media/works/work-18-01.webp?src=figma",
+        "media/works/work-18-03.webp?src=figma",
+        "media/works/work-18-04.webp?src=figma",
+        "media/works/work-18-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -773,7 +764,7 @@
         "artwork"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -801,12 +792,12 @@
         "zh": "廣告插畫製作"
       },
       "url": "",
-      "image": "media/works/work-20-02.webp",
+      "image": "media/works/work-20-02.webp?src=figma",
       "gallery": [
-        "media/works/work-20-01.webp",
-        "media/works/work-20-03.webp",
-        "media/works/work-20-04.webp",
-        "media/works/work-20-05.webp"
+        "media/works/work-20-01.webp?src=figma",
+        "media/works/work-20-03.webp?src=figma",
+        "media/works/work-20-04.webp?src=figma",
+        "media/works/work-20-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -815,7 +806,7 @@
         "graphic"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -843,11 +834,11 @@
         "zh": "活動插畫製作"
       },
       "url": "",
-      "image": "media/works/work-21-01.webp",
+      "image": "media/works/work-21-01.webp?src=figma",
       "gallery": [
-        "media/works/work-21-02.webp",
-        "media/works/work-21-03.webp",
-        "media/works/work-21-04.webp"
+        "media/works/work-21-02.webp?src=figma",
+        "media/works/work-21-03.webp?src=figma",
+        "media/works/work-21-04.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -856,7 +847,7 @@
         "graphic"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -884,9 +875,9 @@
         "zh": "音樂會海報 · 長號"
       },
       "url": "",
-      "image": "media/works/work-22-01.webp",
+      "image": "media/works/work-22-01.webp?src=figma",
       "gallery": [
-        "media/works/work-22-02.webp"
+        "media/works/work-22-02.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -895,7 +886,7 @@
         "graphic"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "contain"
       }
     },
@@ -923,11 +914,11 @@
         "zh": "音樂會海報 · 雙簧管"
       },
       "url": "",
-      "image": "media/works/work-23-02.webp",
+      "image": "media/works/work-23-02.webp?src=figma",
       "gallery": [
-        "media/works/work-23-01.webp",
-        "media/works/work-23-03.webp",
-        "media/works/work-23-04.webp"
+        "media/works/work-23-01.webp?src=figma",
+        "media/works/work-23-03.webp?src=figma",
+        "media/works/work-23-04.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -936,7 +927,7 @@
         "graphic"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "contain"
       }
     },
@@ -964,12 +955,12 @@
         "zh": "文創產品設計"
       },
       "url": "",
-      "image": "media/works/work-24-01.webp",
+      "image": "media/works/work-24-01.webp?src=figma",
       "gallery": [
-        "media/works/work-24-02.webp",
-        "media/works/work-24-03.webp",
-        "media/works/work-24-04.webp",
-        "media/works/work-24-05.webp"
+        "media/works/work-24-02.webp?src=figma",
+        "media/works/work-24-03.webp?src=figma",
+        "media/works/work-24-04.webp?src=figma",
+        "media/works/work-24-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -978,7 +969,7 @@
         "graphic"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -1006,7 +997,7 @@
         "zh": "二次元插畫"
       },
       "url": "",
-      "image": "media/works/work-25-01.webp",
+      "image": "media/works/work-25-01.webp?src=figma",
       "gallery": [],
       "draft": false,
       "placeholder": false,
@@ -1015,7 +1006,7 @@
         "graphic"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "contain"
       }
     },
@@ -1043,7 +1034,7 @@
         "zh": "工作坊海報"
       },
       "url": "",
-      "image": "media/works/work-26-01.webp",
+      "image": "media/works/work-26-01.webp?src=figma",
       "gallery": [],
       "draft": false,
       "placeholder": false,
@@ -1052,7 +1043,7 @@
         "graphic"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "contain"
       }
     },
@@ -1080,9 +1071,9 @@
         "zh": "非人之感 · 展覽海報"
       },
       "url": "",
-      "image": "media/works/work-27-01.webp",
+      "image": "media/works/work-27-01.webp?src=figma",
       "gallery": [
-        "media/works/work-27-02.webp"
+        "media/works/work-27-02.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -1091,7 +1082,7 @@
         "graphic"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "contain"
       }
     },
@@ -1119,12 +1110,12 @@
         "zh": "再戲其中，為再夢回 · 藝術品視頻"
       },
       "url": "",
-      "image": "media/works/work-30-01.webp",
+      "image": "media/works/work-30-01.webp?src=figma",
       "gallery": [
-        "media/works/work-30-02.webp",
-        "media/works/work-30-03.webp",
-        "media/works/work-30-04.webp",
-        "media/works/work-30-05.webp"
+        "media/works/work-30-02.webp?src=figma",
+        "media/works/work-30-03.webp?src=figma",
+        "media/works/work-30-04.webp?src=figma",
+        "media/works/work-30-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -1133,7 +1124,7 @@
         "video"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -1161,12 +1152,12 @@
         "zh": "非人之感 · 展覽預告片"
       },
       "url": "https://www.youtube.com/watch?v=rBP_YKBfTwg&t=2s",
-      "image": "media/works/work-31-02.webp",
+      "image": "media/works/work-31-02.webp?src=figma",
       "gallery": [
-        "media/works/work-31-01.webp",
-        "media/works/work-31-03.webp",
-        "media/works/work-31-04.webp",
-        "media/works/work-31-05.webp"
+        "media/works/work-31-01.webp?src=figma",
+        "media/works/work-31-03.webp?src=figma",
+        "media/works/work-31-04.webp?src=figma",
+        "media/works/work-31-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -1175,7 +1166,7 @@
         "video"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -1203,12 +1194,12 @@
         "zh": "未來文化遺產 · 展覽預告片"
       },
       "url": "https://www.youtube.com/watch?v=3Y6HWTREfNc",
-      "image": "media/works/work-32-01.webp",
+      "image": "media/works/work-32-01.webp?src=figma",
       "gallery": [
-        "media/works/work-32-02.webp",
-        "media/works/work-32-03.webp",
-        "media/works/work-32-04.webp",
-        "media/works/work-32-05.webp"
+        "media/works/work-32-02.webp?src=figma",
+        "media/works/work-32-03.webp?src=figma",
+        "media/works/work-32-04.webp?src=figma",
+        "media/works/work-32-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -1217,7 +1208,7 @@
         "video"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -1245,12 +1236,12 @@
         "zh": "非人之感 · 展覽視頻"
       },
       "url": "https://www.youtube.com/watch?v=o2iZKiJB9So&t=11s",
-      "image": "media/works/work-33-03.webp",
+      "image": "media/works/work-33-03.webp?src=figma",
       "gallery": [
-        "media/works/work-33-01.webp",
-        "media/works/work-33-02.webp",
-        "media/works/work-33-04.webp",
-        "media/works/work-33-05.webp"
+        "media/works/work-33-01.webp?src=figma",
+        "media/works/work-33-02.webp?src=figma",
+        "media/works/work-33-04.webp?src=figma",
+        "media/works/work-33-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -1259,7 +1250,7 @@
         "video"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -1287,12 +1278,12 @@
         "zh": "過去已融入未來 · 藝術品視頻"
       },
       "url": "https://www.youtube.com/watch?v=ULV5y5Q2LGU",
-      "image": "media/works/work-34-04.webp",
+      "image": "media/works/work-34-04.webp?src=figma",
       "gallery": [
-        "media/works/work-34-01.webp",
-        "media/works/work-34-02.webp",
-        "media/works/work-34-03.webp",
-        "media/works/work-34-05.webp"
+        "media/works/work-34-01.webp?src=figma",
+        "media/works/work-34-02.webp?src=figma",
+        "media/works/work-34-03.webp?src=figma",
+        "media/works/work-34-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -1301,7 +1292,7 @@
         "video"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -1329,12 +1320,12 @@
         "zh": "所見即所食 · 藝術品視頻"
       },
       "url": "https://www.youtube.com/watch?v=OQ-HIt0aOLU",
-      "image": "media/works/work-35-04.webp",
+      "image": "media/works/work-35-04.webp?src=figma",
       "gallery": [
-        "media/works/work-35-01.webp",
-        "media/works/work-35-02.webp",
-        "media/works/work-35-03.webp",
-        "media/works/work-35-05.webp"
+        "media/works/work-35-01.webp?src=figma",
+        "media/works/work-35-02.webp?src=figma",
+        "media/works/work-35-03.webp?src=figma",
+        "media/works/work-35-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -1343,7 +1334,7 @@
         "video"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -1371,12 +1362,12 @@
         "zh": "伊東屋藝術中心 · 展覽視頻"
       },
       "url": "https://www.youtube.com/watch?v=kf9dRUz1Ik8",
-      "image": "media/works/work-37-04.webp",
+      "image": "media/works/work-37-04.webp?src=figma",
       "gallery": [
-        "media/works/work-37-01.webp",
-        "media/works/work-37-02.webp",
-        "media/works/work-37-03.webp",
-        "media/works/work-37-05.webp"
+        "media/works/work-37-01.webp?src=figma",
+        "media/works/work-37-02.webp?src=figma",
+        "media/works/work-37-03.webp?src=figma",
+        "media/works/work-37-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -1385,7 +1376,7 @@
         "video"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     },
@@ -1413,12 +1404,12 @@
         "zh": "直至全息 · 藝術品視頻"
       },
       "url": "https://www.youtube.com/watch?v=ePoZFY7qrLs",
-      "image": "media/works/work-38-01.webp",
+      "image": "media/works/work-38-01.webp?src=figma",
       "gallery": [
-        "media/works/work-38-02.webp",
-        "media/works/work-38-03.webp",
-        "media/works/work-38-04.webp",
-        "media/works/work-38-05.webp"
+        "media/works/work-38-02.webp?src=figma",
+        "media/works/work-38-03.webp?src=figma",
+        "media/works/work-38-04.webp?src=figma",
+        "media/works/work-38-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -1427,7 +1418,7 @@
         "video"
       ],
       "layout": {
-        "ratio": "3:2",
+        "ratio": "auto",
         "fit": "cover"
       }
     }
@@ -1954,47 +1945,6 @@
       "draft": false
     }
   ],
-  "archive": [
-    {
-      "id": "studio",
-      "title": {
-        "en": "Studio for Narrative Spaces",
-        "zh": ""
-      },
-      "detail": {
-        "en": "Team profile from my time as a Research Assistant",
-        "zh": "任職研究助理時的團隊簡介"
-      },
-      "url": "https://recfro.github.io/people/",
-      "draft": false
-    },
-    {
-      "id": "school",
-      "title": {
-        "en": "School of Creative Media",
-        "zh": "創意媒體學院"
-      },
-      "detail": {
-        "en": "CityUHK Scholars directory",
-        "zh": "香港城大學術資料庫名錄"
-      },
-      "url": "https://scholars.cityu.edu.hk/en/organisations/school-of-creative-media/persons/",
-      "draft": false
-    },
-    {
-      "id": "staff",
-      "title": {
-        "en": "School of Creative Media Staff Directory",
-        "zh": "創意媒體學院職員名錄"
-      },
-      "detail": {
-        "en": "School directory entry for the Research Assistant role",
-        "zh": "學院職員名錄所載的研究助理職銜"
-      },
-      "url": "https://www.scm.cityu.edu.hk/people/staff",
-      "draft": false
-    }
-  ],
   "tags": [
     {
       "id": "artwork",
@@ -2017,5 +1967,270 @@
         "zh": "視頻製作"
       }
     }
-  ]
+  ],
+  "mediaRatios": {
+    "media/works/work-04-01.webp?src=figma": 0.7078254,
+    "media/works/work-04-02.webp?src=figma": 0.84546736,
+    "media/works/work-04-03.webp?src=figma": 0.68623713,
+    "media/works/work-04-04.webp?src=figma": 0.74380165,
+    "media/works/work-04-05.webp?src=figma": 0.73649755,
+    "media/works/work-05-01.webp?src=figma": 2.91734198,
+    "media/works/work-05-02.webp?src=figma": 1.6,
+    "media/works/work-05-03.webp?src=figma": 2.08816705,
+    "media/works/work-06-01.webp?src=figma": 2.24438903,
+    "media/works/work-06-02.webp?src=figma": 1.78748759,
+    "media/works/work-06-03.webp?src=figma": 1.78748759,
+    "media/works/work-06-04.webp?src=figma": 1.78748759,
+    "media/works/work-06-05.webp?src=figma": 1.78748759,
+    "media/works/work-07-01.webp?src=figma": 2.11515864,
+    "media/works/work-07-02.webp?src=figma": 1.78748759,
+    "media/works/work-07-03.webp?src=figma": 1.78748759,
+    "media/works/work-07-04.webp?src=figma": 1.78748759,
+    "media/works/work-07-05.webp?src=figma": 1.78748759,
+    "media/works/work-08-01.webp?src=figma": 1.33333333,
+    "media/works/work-08-02.webp?src=figma": 1.33333333,
+    "media/works/work-08-03.webp?src=figma": 1.7769003,
+    "media/works/work-08-04.webp?src=figma": 1.51260504,
+    "media/works/work-09-01.webp?src=figma": 1.78748759,
+    "media/works/work-09-02.webp?src=figma": 1.16731518,
+    "media/works/work-10-01.webp?src=figma": 1.02915952,
+    "media/works/work-11-01.webp?src=figma": 2.12014134,
+    "media/works/work-11-02.webp?src=figma": 1.77865613,
+    "media/works/work-11-03.webp?src=figma": 1.77865613,
+    "media/works/work-11-04.webp?src=figma": 1.77865613,
+    "media/works/work-11-05.webp?src=figma": 1.77865613,
+    "media/works/work-12-01.webp?src=figma": 1.16504854,
+    "media/works/work-13-01.webp?src=figma": 1.00390407,
+    "media/works/work-14-01.webp?src=figma": 1.77865613,
+    "media/works/work-14-02.webp?src=figma": 1.77865613,
+    "media/works/work-14-03.webp?src=figma": 1.77865613,
+    "media/works/work-14-04.webp?src=figma": 1.77865613,
+    "media/works/work-14-05.webp?src=figma": 1.77865613,
+    "media/works/work-15-01.webp?src=figma": 1.33056133,
+    "media/works/work-15-02.webp?src=figma": 1.33056133,
+    "media/works/work-15-03.webp?src=figma": 0.71771772,
+    "media/works/work-15-04.webp?src=figma": 0.71879699,
+    "media/works/work-15-05.webp?src=figma": 0.72096531,
+    "media/works/work-16-01.webp?src=figma": 1.7769003,
+    "media/works/work-16-02.webp?src=figma": 1.7769003,
+    "media/works/work-16-03.webp?src=figma": 1.7769003,
+    "media/works/work-16-04.webp?src=figma": 1.7769003,
+    "media/works/work-16-05.webp?src=figma": 1.7769003,
+    "media/works/work-17-01.webp?src=figma": 1.7769003,
+    "media/works/work-17-02.webp?src=figma": 1.7769003,
+    "media/works/work-17-03.webp?src=figma": 1.7769003,
+    "media/works/work-17-04.webp?src=figma": 1.7769003,
+    "media/works/work-17-05.webp?src=figma": 1.7769003,
+    "media/works/work-18-01.webp?src=figma": 1.7769003,
+    "media/works/work-18-02.webp?src=figma": 1.7769003,
+    "media/works/work-18-03.webp?src=figma": 1.7769003,
+    "media/works/work-18-04.webp?src=figma": 1.7769003,
+    "media/works/work-18-05.webp?src=figma": 1.7769003,
+    "media/works/work-20-01.webp?src=figma": 1.7769003,
+    "media/works/work-20-02.webp?src=figma": 1.77777778,
+    "media/works/work-20-03.webp?src=figma": 1.7769003,
+    "media/works/work-20-04.webp?src=figma": 1.7769003,
+    "media/works/work-20-05.webp?src=figma": 1.7769003,
+    "media/works/work-21-01.webp?src=figma": 1.33333333,
+    "media/works/work-21-02.webp?src=figma": 1.0,
+    "media/works/work-21-03.webp?src=figma": 1.85758514,
+    "media/works/work-21-04.webp?src=figma": 0.93577236,
+    "media/works/work-22-01.webp?src=figma": 0.73710074,
+    "media/works/work-22-02.webp?src=figma": 0.73710074,
+    "media/works/work-23-01.webp?src=figma": 0.73679902,
+    "media/works/work-23-02.webp?src=figma": 1.35746606,
+    "media/works/work-23-03.webp?src=figma": 0.73679902,
+    "media/works/work-23-04.webp?src=figma": 1.35746606,
+    "media/works/work-24-01.webp?src=figma": 1.77865613,
+    "media/works/work-24-02.webp?src=figma": 1.33432172,
+    "media/works/work-24-03.webp?src=figma": 1.77865613,
+    "media/works/work-24-04.webp?src=figma": 1.33432172,
+    "media/works/work-24-05.webp?src=figma": 1.77865613,
+    "media/works/work-25-01.webp?src=figma": 0.99944475,
+    "media/works/work-26-01.webp?src=figma": 0.7223114,
+    "media/works/work-27-01.webp?src=figma": 0.71428571,
+    "media/works/work-27-02.webp?src=figma": 0.70699136,
+    "media/works/work-28-01.webp?src=figma": 2.61627907,
+    "media/works/work-28-02.webp?src=figma": 0.71428571,
+    "media/works/work-30-01.webp?src=figma": 1.7769003,
+    "media/works/work-30-02.webp?src=figma": 1.7769003,
+    "media/works/work-30-03.webp?src=figma": 1.7769003,
+    "media/works/work-30-04.webp?src=figma": 1.7769003,
+    "media/works/work-30-05.webp?src=figma": 1.7769003,
+    "media/works/work-31-01.webp?src=figma": 1.7769003,
+    "media/works/work-31-02.webp?src=figma": 1.7769003,
+    "media/works/work-31-03.webp?src=figma": 1.7769003,
+    "media/works/work-31-04.webp?src=figma": 1.7769003,
+    "media/works/work-31-05.webp?src=figma": 1.7769003,
+    "media/works/work-32-01.webp?src=figma": 1.7769003,
+    "media/works/work-32-02.webp?src=figma": 1.7769003,
+    "media/works/work-32-03.webp?src=figma": 1.7769003,
+    "media/works/work-32-04.webp?src=figma": 1.7769003,
+    "media/works/work-32-05.webp?src=figma": 1.7769003,
+    "media/works/work-33-01.webp?src=figma": 1.7769003,
+    "media/works/work-33-02.webp?src=figma": 1.7769003,
+    "media/works/work-33-03.webp?src=figma": 1.7769003,
+    "media/works/work-33-04.webp?src=figma": 1.7769003,
+    "media/works/work-33-05.webp?src=figma": 1.7769003,
+    "media/works/work-34-01.webp?src=figma": 1.7769003,
+    "media/works/work-34-02.webp?src=figma": 1.7769003,
+    "media/works/work-34-03.webp?src=figma": 1.7769003,
+    "media/works/work-34-04.webp?src=figma": 1.7769003,
+    "media/works/work-34-05.webp?src=figma": 1.7769003,
+    "media/works/work-35-01.webp?src=figma": 1.7769003,
+    "media/works/work-35-02.webp?src=figma": 1.7769003,
+    "media/works/work-35-03.webp?src=figma": 1.7769003,
+    "media/works/work-35-04.webp?src=figma": 1.7769003,
+    "media/works/work-35-05.webp?src=figma": 1.7769003,
+    "media/works/work-36-01.webp?src=figma": 1.7769003,
+    "media/works/work-36-02.webp?src=figma": 1.7769003,
+    "media/works/work-36-03.webp?src=figma": 1.7769003,
+    "media/works/work-36-04.webp?src=figma": 1.7769003,
+    "media/works/work-36-05.webp?src=figma": 1.7769003,
+    "media/works/work-37-01.webp?src=figma": 1.7769003,
+    "media/works/work-37-02.webp?src=figma": 1.7769003,
+    "media/works/work-37-03.webp?src=figma": 1.7769003,
+    "media/works/work-37-04.webp?src=figma": 1.7769003,
+    "media/works/work-37-05.webp?src=figma": 1.7769003,
+    "media/works/work-38-01.webp?src=figma": 1.7769003,
+    "media/works/work-38-02.webp?src=figma": 1.7769003,
+    "media/works/work-38-03.webp?src=figma": 1.7769003,
+    "media/works/work-38-04.webp?src=figma": 1.7769003,
+    "media/works/work-38-05.webp?src=figma": 1.7769003
+  },
+  "thumbnailAtlas": {
+    "url": "media/works/thumbnails.webp",
+    "columns": 12,
+    "rows": 11,
+    "tiles": {
+      "media/works/work-04-01.webp?src=figma": 0,
+      "media/works/work-04-02.webp?src=figma": 1,
+      "media/works/work-04-03.webp?src=figma": 2,
+      "media/works/work-04-04.webp?src=figma": 3,
+      "media/works/work-04-05.webp?src=figma": 4,
+      "media/works/work-05-01.webp?src=figma": 5,
+      "media/works/work-05-02.webp?src=figma": 6,
+      "media/works/work-05-03.webp?src=figma": 7,
+      "media/works/work-06-01.webp?src=figma": 8,
+      "media/works/work-06-02.webp?src=figma": 9,
+      "media/works/work-06-03.webp?src=figma": 10,
+      "media/works/work-06-04.webp?src=figma": 11,
+      "media/works/work-06-05.webp?src=figma": 12,
+      "media/works/work-07-01.webp?src=figma": 13,
+      "media/works/work-07-02.webp?src=figma": 14,
+      "media/works/work-07-03.webp?src=figma": 15,
+      "media/works/work-07-04.webp?src=figma": 16,
+      "media/works/work-07-05.webp?src=figma": 17,
+      "media/works/work-08-01.webp?src=figma": 18,
+      "media/works/work-08-02.webp?src=figma": 19,
+      "media/works/work-08-03.webp?src=figma": 20,
+      "media/works/work-08-04.webp?src=figma": 21,
+      "media/works/work-09-01.webp?src=figma": 22,
+      "media/works/work-09-02.webp?src=figma": 23,
+      "media/works/work-10-01.webp?src=figma": 24,
+      "media/works/work-11-01.webp?src=figma": 25,
+      "media/works/work-11-02.webp?src=figma": 26,
+      "media/works/work-11-03.webp?src=figma": 27,
+      "media/works/work-11-04.webp?src=figma": 28,
+      "media/works/work-11-05.webp?src=figma": 29,
+      "media/works/work-12-01.webp?src=figma": 30,
+      "media/works/work-13-01.webp?src=figma": 31,
+      "media/works/work-14-01.webp?src=figma": 32,
+      "media/works/work-14-02.webp?src=figma": 33,
+      "media/works/work-14-03.webp?src=figma": 34,
+      "media/works/work-14-04.webp?src=figma": 35,
+      "media/works/work-14-05.webp?src=figma": 36,
+      "media/works/work-15-01.webp?src=figma": 37,
+      "media/works/work-15-02.webp?src=figma": 38,
+      "media/works/work-15-03.webp?src=figma": 39,
+      "media/works/work-15-04.webp?src=figma": 40,
+      "media/works/work-15-05.webp?src=figma": 41,
+      "media/works/work-16-01.webp?src=figma": 42,
+      "media/works/work-16-02.webp?src=figma": 43,
+      "media/works/work-16-03.webp?src=figma": 44,
+      "media/works/work-16-04.webp?src=figma": 45,
+      "media/works/work-16-05.webp?src=figma": 46,
+      "media/works/work-17-01.webp?src=figma": 47,
+      "media/works/work-17-02.webp?src=figma": 48,
+      "media/works/work-17-03.webp?src=figma": 49,
+      "media/works/work-17-04.webp?src=figma": 50,
+      "media/works/work-17-05.webp?src=figma": 51,
+      "media/works/work-18-01.webp?src=figma": 52,
+      "media/works/work-18-02.webp?src=figma": 53,
+      "media/works/work-18-03.webp?src=figma": 54,
+      "media/works/work-18-04.webp?src=figma": 55,
+      "media/works/work-18-05.webp?src=figma": 56,
+      "media/works/work-20-01.webp?src=figma": 57,
+      "media/works/work-20-02.webp?src=figma": 58,
+      "media/works/work-20-03.webp?src=figma": 59,
+      "media/works/work-20-04.webp?src=figma": 60,
+      "media/works/work-20-05.webp?src=figma": 61,
+      "media/works/work-21-01.webp?src=figma": 62,
+      "media/works/work-21-02.webp?src=figma": 63,
+      "media/works/work-21-03.webp?src=figma": 64,
+      "media/works/work-21-04.webp?src=figma": 65,
+      "media/works/work-22-01.webp?src=figma": 66,
+      "media/works/work-22-02.webp?src=figma": 67,
+      "media/works/work-23-01.webp?src=figma": 68,
+      "media/works/work-23-02.webp?src=figma": 69,
+      "media/works/work-23-03.webp?src=figma": 70,
+      "media/works/work-23-04.webp?src=figma": 71,
+      "media/works/work-24-01.webp?src=figma": 72,
+      "media/works/work-24-02.webp?src=figma": 73,
+      "media/works/work-24-03.webp?src=figma": 74,
+      "media/works/work-24-04.webp?src=figma": 75,
+      "media/works/work-24-05.webp?src=figma": 76,
+      "media/works/work-25-01.webp?src=figma": 77,
+      "media/works/work-26-01.webp?src=figma": 78,
+      "media/works/work-27-01.webp?src=figma": 79,
+      "media/works/work-27-02.webp?src=figma": 80,
+      "media/works/work-28-01.webp?src=figma": 81,
+      "media/works/work-28-02.webp?src=figma": 82,
+      "media/works/work-30-01.webp?src=figma": 83,
+      "media/works/work-30-02.webp?src=figma": 84,
+      "media/works/work-30-03.webp?src=figma": 85,
+      "media/works/work-30-04.webp?src=figma": 86,
+      "media/works/work-30-05.webp?src=figma": 87,
+      "media/works/work-31-01.webp?src=figma": 88,
+      "media/works/work-31-02.webp?src=figma": 89,
+      "media/works/work-31-03.webp?src=figma": 90,
+      "media/works/work-31-04.webp?src=figma": 91,
+      "media/works/work-31-05.webp?src=figma": 92,
+      "media/works/work-32-01.webp?src=figma": 93,
+      "media/works/work-32-02.webp?src=figma": 94,
+      "media/works/work-32-03.webp?src=figma": 95,
+      "media/works/work-32-04.webp?src=figma": 96,
+      "media/works/work-32-05.webp?src=figma": 97,
+      "media/works/work-33-01.webp?src=figma": 98,
+      "media/works/work-33-02.webp?src=figma": 99,
+      "media/works/work-33-03.webp?src=figma": 100,
+      "media/works/work-33-04.webp?src=figma": 101,
+      "media/works/work-33-05.webp?src=figma": 102,
+      "media/works/work-34-01.webp?src=figma": 103,
+      "media/works/work-34-02.webp?src=figma": 104,
+      "media/works/work-34-03.webp?src=figma": 105,
+      "media/works/work-34-04.webp?src=figma": 106,
+      "media/works/work-34-05.webp?src=figma": 107,
+      "media/works/work-35-01.webp?src=figma": 108,
+      "media/works/work-35-02.webp?src=figma": 109,
+      "media/works/work-35-03.webp?src=figma": 110,
+      "media/works/work-35-04.webp?src=figma": 111,
+      "media/works/work-35-05.webp?src=figma": 112,
+      "media/works/work-36-01.webp?src=figma": 113,
+      "media/works/work-36-02.webp?src=figma": 114,
+      "media/works/work-36-03.webp?src=figma": 115,
+      "media/works/work-36-04.webp?src=figma": 116,
+      "media/works/work-36-05.webp?src=figma": 117,
+      "media/works/work-37-01.webp?src=figma": 118,
+      "media/works/work-37-02.webp?src=figma": 119,
+      "media/works/work-37-03.webp?src=figma": 120,
+      "media/works/work-37-04.webp?src=figma": 121,
+      "media/works/work-37-05.webp?src=figma": 122,
+      "media/works/work-38-01.webp?src=figma": 123,
+      "media/works/work-38-02.webp?src=figma": 124,
+      "media/works/work-38-03.webp?src=figma": 125,
+      "media/works/work-38-04.webp?src=figma": 126,
+      "media/works/work-38-05.webp?src=figma": 127
+    }
+  }
 }

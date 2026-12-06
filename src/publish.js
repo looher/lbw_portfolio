@@ -1,25 +1,58 @@
 import { checkContent, publicItems } from './shared.js';
 
+const repo = 'looher/lbw_portfolio';
 const database = () => new Promise((resolve, reject) => {
-  const request = indexedDB.open('lbw-portfolio-editor', 1);
-  request.onupgradeneeded = () => request.result.createObjectStore('drafts');
+  const request = indexedDB.open('lbw-portfolio-editor', 2);
+  request.onupgradeneeded = () => {
+    const db = request.result;
+    if (!db.objectStoreNames.contains('drafts')) db.createObjectStore('drafts');
+    if (!db.objectStoreNames.contains('credentials')) db.createObjectStore('credentials');
+  };
   request.onsuccess = () => resolve(request.result);
   request.onerror = () => reject(request.error);
+  request.onblocked = () => reject(new Error('請先關閉其他舊版編輯器分頁。'));
 });
 
-export async function draftStorage(mode, value) {
+async function storage(storeName, key, mode, value) {
   const db = await database();
+  db.onversionchange = () => db.close();
   return new Promise((resolve, reject) => {
-    const transaction = db.transaction('drafts', mode === 'read' ? 'readonly' : 'readwrite');
-    const store = transaction.objectStore('drafts');
-    const key = location.pathname;
-    const request = mode === 'read' ? store.get(key) : mode === 'clear' ? store.delete(key) : store.put(value, key);
-    transaction.oncomplete = () => { db.close(); resolve(request.result); };
-    transaction.onabort = transaction.onerror = () => { db.close(); reject(transaction.error); };
+    const transaction = db.transaction(storeName, mode === 'read' ? 'readonly' : 'readwrite');
+    const store = transaction.objectStore(storeName);
+    const request = mode === 'read' ? store.get(key) : mode === 'clear' ? store.delete(key) : store.put(value,key);
+    transaction.oncomplete = () => { db.close();resolve(request.result); };
+    transaction.onabort = transaction.onerror = () => { db.close();reject(transaction.error); };
   });
 }
 
-const repo = 'looher/lbw_portfolio';
+export function draftStorage(mode,value) {
+  return storage('drafts',location.pathname,mode,value);
+}
+
+export async function hasSavedAuthorization() {
+  return Boolean(await storage('credentials',repo,'read'));
+}
+
+export async function saveAuthorization(token) {
+  const key = await crypto.subtle.generateKey({ name:'AES-GCM',length:256 },false,['encrypt','decrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const bytes = new TextEncoder().encode(token);
+  const cipher = await crypto.subtle.encrypt({ name:'AES-GCM',iv },key,bytes);
+  return storage('credentials',repo,'write',{ key,iv,cipher });
+}
+
+export async function readAuthorization() {
+  const encrypted = await storage('credentials',repo,'read');
+  if (!encrypted) return '';
+  const { key,iv,cipher } = encrypted;
+  const bytes = await crypto.subtle.decrypt({ name:'AES-GCM',iv },key,cipher);
+  return new TextDecoder().decode(bytes);
+}
+
+export function clearAuthorization() {
+  return storage('credentials',repo,'clear');
+}
+
 const branch = 'main';
 const paths = ['public', 'docs'];
 const mediaPattern = /^data:(image\/(?:jpeg|png|webp|avif|gif)|application\/pdf);base64,([a-z0-9+/=]+)$/i;
@@ -55,7 +88,7 @@ function github(token) {
 }
 
 const utf8 = (base64) => new TextDecoder().decode(Uint8Array.from(atob(base64.replace(/\s/g,'')), (c) => c.charCodeAt(0)));
-const allGroups = ['projects','timeline','credits','archive'];
+const allGroups = ['projects','timeline','credits'];
 
 async function contentAt(request, ref) {
   const json = await request(`contents/docs/content/site.json?ref=${encodeURIComponent(ref)}`);
@@ -69,6 +102,9 @@ export async function remoteContent(token) {
 
 export async function preparePublishing(draft) {
   const content = structuredClone(checkContent(draft));
+  delete content.archive;
+  delete content.text.archive;
+  delete content.text.archiveIntro;
   allGroups.forEach((group) => { content[group] = publicItems(content[group]); });
   const validTags = new Set((content.tags ?? []).map(({ id }) => id));
   allGroups.forEach((group) => {
@@ -81,7 +117,7 @@ export async function preparePublishing(draft) {
   const publishedIds = new Map(allGroups.map((group) => [group, new Set(content[group].map(({ id }) => id))]));
   for (const key of Object.keys(content.elements)) {
     const [group, id] = key.split('.');
-    if (publishedIds.has(group) && !publishedIds.get(group).has(id)) delete content.elements[key];
+    if (/^archive(?:\.|Section$|Heading$|Intro$|List$)/.test(key) || (publishedIds.has(group) && !publishedIds.get(group).has(id))) delete content.elements[key];
   }
   const files = new Map();
   const convert = async (value) => {
@@ -106,8 +142,9 @@ export async function publish(token, draft, baseline) {
   const head = (await request(`git/ref/heads/${branch}`)).object.sha;
   const latest = await contentAt(request, head);
   if (JSON.stringify(latest) !== JSON.stringify(baseline)) throw new Error('GitHub 內容已有新版本。請先匯出目前草稿，再同步 GitHub，以免覆蓋其他修改。');
-  const parent = await request(`git/commits/${head}`);
   const { content, files } = await preparePublishing(draft);
+  if (!files.size && JSON.stringify(content) === JSON.stringify(latest)) return { content, unchanged:true };
+  const parent = await request(`git/commits/${head}`);
   const blob = (content, encoding = 'utf-8') => request('git/blobs', 'POST', { content, encoding });
   const json = await blob(JSON.stringify(content, null, 2) + '\n');
   const tree = paths.map((path) => ({ path:`${path}/content/site.json`, sha:json.sha, mode:'100644', type:'blob' }));
@@ -118,5 +155,5 @@ export async function publish(token, draft, baseline) {
   const nextTree = await request('git/trees','POST',{ base_tree:parent.tree.sha, tree });
   const commit = await request('git/commits','POST',{ message:'Update portfolio content', tree:nextTree.sha, parents:[head] });
   await request(`git/refs/heads/${branch}`, 'PATCH', { sha:commit.sha, force:false });
-  return { content, url:`https://github.com/${repo}/commit/${commit.sha}` };
+  return { content, sha:commit.sha,url:`https://github.com/${repo}/commit/${commit.sha}` };
 }

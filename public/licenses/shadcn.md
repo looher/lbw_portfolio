@@ -8,12 +8,11 @@ The components in `src/components/ui.jsx` adapt the MIT-licensed shadcn/ui Radix
 | Separator | [separator.tsx](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/bases/radix/ui/separator.tsx) | Divider below the public masthead |
 | Dialog | [dialog.tsx](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/bases/radix/ui/dialog.tsx) | Project detail |
 | Toggle group | [toggle-group.tsx](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/bases/radix/ui/toggle-group.tsx) | Work labels and output filters |
-| Accordion | [accordion.tsx](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/bases/radix/ui/accordion.tsx) | CityUHK records |
 | Tabs | [tabs.tsx](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/bases/radix/ui/tabs.tsx) | Editor panel navigation |
 | Input | [input.tsx](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/bases/radix/ui/input.tsx) | Form inputs |
 | Switch | [switch.tsx](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/bases/radix/ui/switch.tsx) | Editor and preview switches |
 
-UI icons use Lucide. Simplified Chinese fallback uses OpenCC.js. Instrument Serif, DM Sans and IBM Plex Mono are distributed under the SIL Open Font License. The built output includes the license notices.
+UI icons use Lucide. The on-demand image light uses Three.js (MIT). Simplified Chinese fallback uses OpenCC.js. Instrument Serif, DM Sans and IBM Plex Mono are distributed under the SIL Open Font License. The built output includes the license notices.
 
 ## shadcn/ui license
 

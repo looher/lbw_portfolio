@@ -2,19 +2,19 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, ChevronDown, ChevronUp, Download, Monitor, Plus, Save, Smartphone, Tablet, Upload } from 'lucide-react';
 import { Button, Input, Switch, Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui.jsx';
-import { baseURL, bilingual, checkContent, elementNames, localized, nameForElement, newProjectLayout, safeURL } from './shared.js';
-import { draftStorage, publish, remoteContent, uploadToDraft } from './publish.js';
+import { baseURL, bilingual, checkContent, contentURL, elementNames, localized, nameForElement, newProjectLayout, safeURL } from './shared.js';
+import { clearAuthorization, draftStorage, hasSavedAuthorization, preparePublishing, publish, readAuthorization, remoteContent, saveAuthorization, uploadToDraft } from './publish.js';
 import { loadContent } from './shared.js';
 import './fonts.js';
 import './admin.css';
 
 const textLabels = {
   name:'姓名', descriptor:'身份', intro:'首屏簡介', work:'作品區標題', cv:'履歷區標題', credits:'成果區標題',
-  archive:'城大檔案標題', archiveIntro:'城大檔案簡介', navWork:'作品導覽', navCv:'履歷導覽', navCredits:'成果導覽',
+  navWork:'作品導覽', navCv:'履歷導覽', navCredits:'成果導覽',
   footer:'頁尾姓名',
 };
 const categoryNames = { publication:'論文', exhibition:'展覽', talk:'講座', workshop:'工作坊', award:'獎項', other:'其他' };
-const groups = { projects:'作品', timeline:'履歷', credits:'成果', archive:'城大檔案' };
+const groups = { projects:'作品', timeline:'履歷', credits:'成果' };
 const colors = { paper:'頁面底色', ink:'主要文字', muted:'次要文字', line:'分隔線', accent:'主題紅', panel:'區塊底色' };
 const fonts = { serif:'襯線', sans:'無襯線', mono:'等寬' };
 const publicHome = baseURL.href;
@@ -106,7 +106,7 @@ function Appearance({ data, set, selection, choose, move, status }) {
       <Field label="全站最大寬度（px）" type="number" min={860} max={1960} value={data.theme.maxWidth} change={(value) => set(['theme','maxWidth'],value)} />
       <Field label="作品初始顯示數（0 為全部）" type="number" min={0} max={250} value={data.theme.workLimit} change={(value) => set(['theme','workLimit'],value)} />
       <Field label="成果初始顯示數（0 為全部）" type="number" min={0} max={250} value={data.theme.creditLimit} change={(value) => set(['theme','creditLimit'],value)} />
-      <Field label="桌面作品欄寬" value={data.theme.columns} change={(value) => set(['theme','columns'],value)} options={[[ 'asymmetric','左寬右窄'],['equal','等寬']]} />
+      <Field label="桌面作品排列" value={data.theme.columns || 'adaptive'} change={(value) => set(['theme','columns'],value)} options={[[ 'adaptive','依圖片高度錯落排列'],['equal','等寬對齊'],['asymmetric','左寬右窄']]} />
     </div>
     <Field label="首屏作品圖" value={data.theme.heroProject ?? ''} change={(value) => set(['theme','heroProject'],value)} options={[[ '', '個人標誌'], ...data.projects.filter((item) => !item.draft && item.image).map((item) => [item.id,localized(item.title,'zh')])]} />
     <Check label="啟用細節動效" checked={data.theme.motion !== false} change={(value) => set(['theme','motion'],value)} />
@@ -164,10 +164,10 @@ function ProjectFields({ item, change, status }) {
       {[
         ['align','圖片位置',[['start','靠左'],['center','置中'],['end','靠右']]],
         ['titleAlign','標題文字對齊',[['left','靠左'],['center','置中'],['right','靠右']]],
-        ['ratio','圖片比例',['3:2','4:3','1:1','16:9','3:4'].map((r) => [r,r])],
+        ['ratio','圖片比例',[[ 'auto','跟隨目前圖片'],...['3:2','4:3','1:1','16:9','3:4'].map((r) => [r,r])]],
         ['fit','圖片填充',[['cover','裁切填滿'],['contain','完整顯示']]],
         ['span','作品欄寬',[['','一般'],['full','橫跨雙欄']]],
-        ['order','標題位置',[['image-first','圖片下方'],['title-first','圖片上方']]],
+        ...(layout.ratio !== 'auto' ? [['order','標題位置',[['image-first','圖片下方'],['title-first','圖片上方']]]] : []),
       ].map(([key,label,options]) => <Field key={key} label={label} value={layout[key]} options={options} change={(value) => setLayout(key,value)} />)}
     </div>
   </>;
@@ -198,10 +198,8 @@ function ItemFields({ kind, item, change, status }) {
       <Field label="成果類型" value={item.kind} options={Object.entries(categoryNames)} change={(value) => change('kind',value)} />
       <Field label="年份" value={item.year} change={(value) => change('year',value)} />
       {text('venue','會議或場地')}{text('role','參與角色')}
-      <Check label="同時列於香港城大成果" checked={item.cityu} change={(value) => change('cityu',value)} />
       <Sources list={item.sources} change={(value) => change('sources',value)} />
     </>}
-    {kind === 'archive' && text('detail','說明',true)}
     <Field label="公開網址" value={item.url} change={(value) => change('url',value)} />
   </>;
 }
@@ -210,8 +208,7 @@ function newItem(kind) {
   const common = { id:crypto.randomUUID(), title:bilingual('',`新${groups[kind]}`), tagIds:[], draft:true, url:'' };
   if (kind === 'projects') return { ...common, category:bilingual(), summary:bilingual(), role:bilingual(), alt:bilingual(), image:'', gallery:[], layout:newProjectLayout() };
   if (kind === 'timeline') return { ...common, kind:'experience', date:'', place:bilingual(), description:bilingual() };
-  if (kind === 'credits') return { ...common, kind:'exhibition', year:'', venue:bilingual(), role:bilingual(), cityu:false, sources:[] };
-  return { ...common, detail:bilingual() };
+  return { ...common, kind:'exhibition', year:'', venue:bilingual(), role:bilingual(), sources:[] };
 }
 
 function TagsPanel({ data, set }) {
@@ -289,6 +286,36 @@ function Preview({ frame, send, device, setDevice, interactive, setInteractive }
   </section>;
 }
 
+function mergePrivateDrafts(publicContent, draft) {
+  const result = { ...publicContent, elements:{ ...publicContent.elements } };
+  for (const group of Object.keys(groups)) {
+    const occupied = new Set(publicContent[group].map(({ id }) => id));
+    const drafts = draft[group].filter((item) => item.draft && !occupied.has(item.id));
+    result[group] = [...publicContent[group],...drafts];
+    const privateIds = new Set(drafts.map(({ id }) => id));
+    for (const [key,style] of Object.entries(draft.elements)) {
+      const [target,id] = key.split('.');
+      if (target === group && privateIds.has(id)) result.elements[key] = style;
+    }
+  }
+  const tags = new Map((draft.tags ?? []).map((tag) => [tag.id,tag]));
+  for (const tag of publicContent.tags ?? []) tags.set(tag.id,tag);
+  if (tags.size) result.tags = [...tags.values()];
+  return result;
+}
+
+async function restoreDraft(content, stored) {
+  if (!stored?.data) return { data:content,baseline:content };
+  const data = checkContent(stored.data);
+  const baseline = stored.baseline ?? content;
+  if (JSON.stringify(baseline) === JSON.stringify(content)) return { data,baseline };
+  const [previous,draft] = await Promise.all([preparePublishing(baseline),preparePublishing(data)]);
+  if (draft.files.size || JSON.stringify(previous.content) !== JSON.stringify(draft.content)) return { data,baseline };
+  const next = { data:mergePrivateDrafts(content,data),baseline:content };
+  await draftStorage('write',next).catch(() => {});
+  return next;
+}
+
 function Editor() {
   const [data,setData] = useState(null);
   const [baseline,setBaseline] = useState(null);
@@ -301,13 +328,20 @@ function Editor() {
   const [commit,setCommit] = useState('');
   const [dirty,setDirty] = useState(false);
   const [token,setToken] = useState('');
+  const [remember,setRemember] = useState(false);
+  const [authorized,setAuthorized] = useState(false);
+  const [deployment,setDeployment] = useState(null);
+  const [deploymentStatus,setDeploymentStatus] = useState('');
+  const releasing = useRef(false);
   const frame = useRef(null);
   const importFile = useRef(null);
 
   useEffect(() => {
-    Promise.all([loadContent(),draftStorage('read').catch(() => null)]).then(([content,local]) => {
-      setBaseline(local?.baseline ?? content);
-      setData(local?.data ? checkContent(local.data) : content);
+    hasSavedAuthorization().then(setAuthorized).catch(() => {});
+    Promise.all([loadContent(),draftStorage('read').catch(() => null)]).then(async ([content,local]) => {
+      const restored = await restoreDraft(content,local);
+      setBaseline(restored.baseline);
+      setData(restored.data);
       if (local?.data) status('已載入此瀏覽器的草稿');
     }).catch((error) => status(`無法載入網站內容 · ${error.message}`));
   }, []);
@@ -333,6 +367,34 @@ function Editor() {
     window.addEventListener('beforeunload',warn);
     return () => window.removeEventListener('beforeunload',warn);
   }, [dirty]);
+
+  useEffect(() => {
+    if (!deployment) return;
+    const aborter = new AbortController();
+    let timer;
+    const deadline = Date.now() + 90_000;
+    const verify = async () => {
+      const url = new URL(contentURL);
+      url.searchParams.set('release',deployment.sha);
+      try {
+        const response = await fetch(url,{ cache:'no-store',signal:aborter.signal });
+        if (response.ok && JSON.stringify(await response.json()) === JSON.stringify(deployment.content)) {
+          setDeploymentStatus('網站已更新');
+          return;
+        }
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+      if (aborter.signal.aborted) return;
+      if (Date.now() < deadline) timer = setTimeout(verify,4500);
+      else setDeploymentStatus('GitHub 已收到提交，Pages 仍在部署。');
+    };
+    void verify();
+    return () => {
+      aborter.abort();
+      clearTimeout(timer);
+    };
+  }, [deployment]);
 
   const set = (path,value) => {
     setData((previous) => {
@@ -372,32 +434,38 @@ function Editor() {
     try { setData(checkContent(JSON.parse(await file.text())));setDirty(true);status('已匯入草稿，請儲存'); }
     catch (error) { status(`無法匯入 · ${error.message}`); }
   };
-  const perform = async (action) => {
-    if (!token.trim()) { status('請先輸入 GitHub 權杖');return; }
-    if (action === 'sync' && !window.confirm('從 GitHub 讀取公開版本？已儲存的私人草稿會保留，公開欄位將使用 GitHub 最新內容。')) return;
-    setBusy(true);
-    setCommit('');
-    status(action === 'sync' ? '正在讀取 GitHub…' : '正在建立 GitHub 提交…');
+  const removeAuthorization = async () => {
     try {
+      await clearAuthorization();
+      setAuthorized(false);
+      setToken('');
+      setRemember(false);
+      status('已清除此瀏覽器的權杖');
+    } catch { status('無法清除此瀏覽器的權杖'); }
+  };
+  const perform = async (action) => {
+    if (releasing.current) return;
+    const manual = token.trim();
+    if (!manual && !authorized) {
+      setTab('publish');
+      status('請輸入 GitHub 權杖。可選擇記住此瀏覽器的發佈授權。');
+      return;
+    }
+    if (action === 'sync' && !window.confirm('從 GitHub 讀取公開版本？已儲存的私人草稿會保留，公開欄位將使用 GitHub 最新內容。')) return;
+    releasing.current = true;
+    setBusy(true);
+    status(action === 'sync' ? '正在讀取 GitHub…' : '正在發佈網站…');
+    try {
+      const credential = manual || await readAuthorization();
+      if (!credential) throw new Error('此瀏覽器找不到已儲存的權杖，請重新輸入。');
       if (action === 'sync') {
-        const next = await remoteContent(token.trim());
-        const current = { ...next, elements:{ ...next.elements } };
-        Object.keys(groups).forEach((group) => {
-          const ids = new Set(next[group].map(({ id }) => id));
-          const drafts = data[group].filter((item) => item.draft && !ids.has(item.id));
-          current[group] = [...next[group],...drafts];
-          const draftIds = new Set(drafts.map(({ id }) => id));
-          Object.keys(data.elements).forEach((key) => {
-            const [target,id] = key.split('.');
-            if (target === group && draftIds.has(id)) current.elements[key] = data.elements[key];
-          });
-        });
-        setData(current);
+        const next = await remoteContent(credential);
+        setData(mergePrivateDrafts(next,data));
         setBaseline(next);
         setDirty(true);
         status('已同步 GitHub，請儲存草稿');
       } else {
-        const result = await publish(token.trim(),data,baseline);
+        const result = await publish(credential,data,baseline);
         const next = { ...data,links:result.content.links };
         Object.keys(groups).forEach((group) => {
           const published = new Map(result.content[group].map((item) => [item.id,item]));
@@ -405,29 +473,50 @@ function Editor() {
         });
         setData(next);
         setBaseline(result.content);
-        setCommit(result.url);
         setDirty(true);
-        status('已提交 GitHub，Pages 正在更新');
+        if (result.unchanged) status('公開內容未變更，已保留草稿。');
+        else {
+          setCommit(result.url);
+          setDeploymentStatus('Pages 正在部署');
+          setDeployment({ sha:result.sha,content:result.content });
+          status('已提交 GitHub');
+        }
         try { await draftStorage('write',{ data:next,baseline:result.content });setDirty(false); }
-        catch { status('已提交 GitHub。此瀏覽器無法儲存草稿，請匯出草稿。'); }
+        catch { status('此瀏覽器無法儲存草稿，請匯出備份。'); }
       }
-    } catch (error) { status(error.message); }
-    finally { setBusy(false); }
+      if (manual && remember) {
+        try {
+          await saveAuthorization(manual);
+          setAuthorized(true);
+          setToken('');
+          setRemember(false);
+        } catch {
+          status('GitHub 操作已完成。此瀏覽器無法記住發佈授權。');
+        }
+      }
+    } catch (error) {
+      if (/^GitHub (401|403|404)/.test(error.message) || !manual) setTab('publish');
+      status(error.message);
+    } finally {
+      releasing.current = false;
+      setBusy(false);
+    }
   };
   if (!data) return <p className="initial-status" role="status">{message || '正在讀取網站內容…'}</p>;
   return <div className="editor">
     <header className="editor-top">
       <div className="editor-brand"><a href={publicHome} aria-label="返回網站"><ArrowLeft size={18} /></a><div><h1>作品集編輯器</h1><small>劉博文</small></div></div>
       <div className="editor-actions">
-        <Button className="outline" onClick={exportDraft}><Download size={16} />匯出</Button>
-        <Button className="outline" onClick={() => importFile.current.click()}><Upload size={16} />匯入</Button>
+        <Button className="outline" disabled={busy} onClick={exportDraft}><Download size={16} />匯出</Button>
+        <Button className="outline" disabled={busy} onClick={() => importFile.current.click()}><Upload size={16} />匯入</Button>
         <input hidden ref={importFile} type="file" accept=".json,application/json" onChange={loadDraft} />
-        <Button className="primary" onClick={save}><Save size={16} />儲存草稿{dirty ? ' •' : ''}</Button>
+        <Button className="outline" disabled={busy} onClick={save}><Save size={16} />儲存草稿{dirty ? ' •' : ''}</Button>
+        <Button className="primary" disabled={busy} onClick={() => perform('publish')}><ArrowUp size={16} />發佈網站</Button>
       </div>
     </header>
-    <div className="editor-status" role="status">{message}{commit && <a href={commit} target="_blank" rel="noreferrer">查看提交 <ArrowUpRight size={14} /></a>}</div>
+    <div className="editor-status" role="status">{message}{deploymentStatus && <span className="deployment-state">{deploymentStatus}</span>}{commit && <a href={commit} target="_blank" rel="noreferrer">查看提交 <ArrowUpRight size={14} /></a>}</div>
     <main className="workspace">
-      <aside className="workspace-side">
+      <aside className="workspace-side" inert={busy || undefined}>
         <Tabs value={tab} onValueChange={setTab} className="editor-tabs">
           <TabsList aria-label="編輯內容">
             {[['identity','網站資料'],['appearance','外觀'],...Object.entries(groups),['tags','標籤'],['publish','發佈']].map(([id,label]) => <TabsTrigger key={id} value={id}>{label}</TabsTrigger>)}
@@ -439,9 +528,11 @@ function Editor() {
           <TabsContent value="publish">
             <h3>發佈到 GitHub Pages</h3>
             <p className="help">此編輯器使用瀏覽器草稿。發佈時會在 looher/lbw_portfolio 建立一次提交，僅包含公開條目與使用中的上傳檔案。</p>
-            <p className="help">建立只授權此儲存庫且具有 Contents 讀寫權限的 fine-grained token。權杖只留在此頁記憶體中。</p>
+            <p className="help">使用只授權此儲存庫且具有 Contents 讀寫權限的 fine-grained token。勾選記住後，下次可直接發佈。</p>
             <a className="text-button settings-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">前往 GitHub 建立權杖 <ArrowUpRight size={15} /></a>
-            <Field label="GitHub 權杖" value={token} type="password" change={setToken} />
+            <Field label="GitHub 權杖" value={token} type="password" change={setToken} placeholder={authorized ? '已儲存本機權杖，可在此更換' : undefined} />
+            <Check label="記住新權杖（僅此瀏覽器）" checked={remember} change={setRemember} />
+            {authorized && <button className="text-button" type="button" onClick={removeAuthorization}>清除此瀏覽器的權杖</button>}
             <div className="publish-buttons">
               <Button className="outline" disabled={busy} onClick={() => perform('sync')}><ArrowDown size={16} />同步 GitHub</Button>
               <Button className="primary" disabled={busy} onClick={() => perform('publish')}><ArrowUp size={16} />發佈更新</Button>

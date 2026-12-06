@@ -1,6 +1,6 @@
 import { Converter } from 'opencc-js/t2cn';
 
-export const sections = ['work', 'cv', 'credits', 'archive'];
+export const sections = ['work', 'cv', 'credits'];
 export const kinds = ['publication', 'exhibition', 'talk', 'workshop', 'award', 'other'];
 export const modes = { serif: 'var(--serif)', sans: 'var(--sans)', mono: 'var(--mono)' };
 let simplify;
@@ -25,7 +25,6 @@ export const elementNames = {
   workSection: '作品區塊', workHeading: '作品標題', workFilter: '作品標籤篩選', workGrid: '作品排列',
   cvSection: '履歷區塊', cvHeading: '履歷標題', cvList: '履歷清單',
   creditsSection: '成果區塊', creditsHeading: '成果標題', creditsFilter: '成果分類', creditsList: '成果清單',
-  archiveSection: '城大檔案區塊', archiveHeading: '城大檔案標題', archiveIntro: '城大檔案介紹', archiveList: '城大來源清單',
   footer: '頁尾',
 };
 
@@ -38,7 +37,7 @@ export function nameForElement(key, data) {
 }
 
 export const newProjectLayout = () => ({
-  width: 100, align: 'start', titleAlign: 'left', titleSize: '', titleColor: '', ratio: '3:2', fit: 'cover', radius: '',
+  width: 100, align: 'start', titleAlign: 'left', titleSize: '', titleColor: '', ratio: 'auto', fit: 'cover', radius: '',
   x: 50, y: 50, zoom: 100, order: 'image-first',
 });
 
@@ -68,14 +67,15 @@ export function checkContent(data) {
   for (const key of ['text', 'theme', 'links', 'elements']) {
     if (!data[key] || typeof data[key] !== 'object' || Array.isArray(data[key])) throw new Error(`缺少設定 ${key}`);
   }
-  for (const key of ['sections', 'projects', 'timeline', 'credits', 'archive', 'tags']) {
+  for (const key of ['sections', 'projects', 'timeline', 'credits', 'tags']) {
     if (key === 'tags' && data[key] == null) continue;
     if (!Array.isArray(data[key])) throw new Error(`缺少清單 ${key}`);
     if (key === 'sections') continue;
     if (data[key].some((item) => !item || typeof item.id !== 'string' || !/^[\w-]+$/.test(item.id)) ||
         new Set(data[key].map((item) => item.id)).size !== data[key].length) throw new Error(`清單識別碼有誤 ${key}`);
   }
-  return data;
+  const pageSections = data.sections.filter((section) => sections.includes(section));
+  return pageSections.length === data.sections.length ? data : { ...data, sections:pageSections };
 }
 
 export async function loadContent() {

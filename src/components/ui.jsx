@@ -1,6 +1,6 @@
 // Adapted from shadcn/ui radix registry. See THIRD_PARTY.md.
-import { Accordion as AccordionPrimitive, Dialog as DialogPrimitive, Separator as SeparatorPrimitive, Slot, Switch as SwitchPrimitive, Tabs as TabsPrimitive, ToggleGroup as ToggleGroupPrimitive } from 'radix-ui';
-import { Plus, X } from 'lucide-react';
+import { Dialog as DialogPrimitive, Separator as SeparatorPrimitive, Slot, Switch as SwitchPrimitive, Tabs as TabsPrimitive, ToggleGroup as ToggleGroupPrimitive } from 'radix-ui';
+import { X } from 'lucide-react';
 
 export function Button({ asChild = false, className = '', ...props }) {
   const Comp = asChild ? Slot.Root : 'button';
@@ -17,18 +17,6 @@ export function ToggleGroup(props) {
 
 export function ToggleGroupItem(props) {
   return <ToggleGroupPrimitive.Item data-slot="toggle-group-item" {...props} />;
-}
-
-export const Accordion = AccordionPrimitive.Root;
-export const AccordionItem = AccordionPrimitive.Item;
-export const AccordionContent = AccordionPrimitive.Content;
-
-export function AccordionTrigger({ children, ...props }) {
-  return <AccordionPrimitive.Header>
-    <AccordionPrimitive.Trigger data-slot="accordion-trigger" {...props}>
-      {children}<Plus size={17} aria-hidden="true" />
-    </AccordionPrimitive.Trigger>
-  </AccordionPrimitive.Header>;
 }
 
 export function DetailDialog({ title, description, closeText, children, panelRef, imageRadius, motion = true }) {

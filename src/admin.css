@@ -81,3 +81,4 @@ h4{font-size:14px;margin:14px 0 6px}
 .tag-fields legend{font-size:12px;padding:0 3px}
 .tag-fields label{display:flex;align-items:center;font-size:12px}
 .tag-fields input{accent-color:var(--accent)}
+.deployment-state{margin-inline-start:10px;color:var(--accent)}
