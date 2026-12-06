@@ -1,4 +1,5 @@
 import { checkContent, publicItems } from './shared.js';
+import { equalContent, mergeContent } from './merge-content.js';
 
 const repo = 'looher/lbw_portfolio';
 const database = () => new Promise((resolve, reject) => {
@@ -86,7 +87,11 @@ function github(token) {
     if (res.status === 404 || (res.status === 403 && result?.message?.includes('Resource not accessible'))) {
       throw new Error(`GitHub ${res.status} · 請確認權杖選取 looher/lbw_portfolio，且 Contents 為讀寫。`);
     }
-    if (!res.ok || !result) throw new Error(`GitHub ${res.status} · ${result?.message ?? '請求失敗'}`);
+    if (!res.ok || !result) {
+      const error = new Error(`GitHub ${res.status} · ${result?.message ?? '請求失敗'}`);
+      error.status = res.status;
+      throw error;
+    }
     return result;
   };
 }
@@ -131,7 +136,7 @@ function sameReleaseData(a, b) {
   const second = withArchiveCompatibility(b);
   delete first.archive;
   delete second.archive;
-  return JSON.stringify(first) === JSON.stringify(second);
+  return equalContent(first,second);
 }
 
 export async function preparePublishing(draft) {
@@ -168,23 +173,47 @@ export async function preparePublishing(draft) {
   return { content, files };
 }
 
-export async function publish(token, draft, baseline) {
-  const request = github(token);
-  const head = (await request(`git/ref/heads/${branch}`)).object.sha;
-  const latest = await contentAt(request, head);
-  if (!sameReleaseData(latest,baseline)) throw new Error('GitHub 內容已有新版本。請先匯出目前草稿，再同步 GitHub，以免覆蓋其他修改。');
-  const { content, files } = await preparePublishing(draft);
-  if (!files.size && Array.isArray(latest.archive) && !latest.archive.length && sameReleaseData(content,latest)) return { content, unchanged:true };
-  const parent = await request(`git/commits/${head}`);
-  const blob = (content, encoding = 'utf-8') => request('git/blobs', 'POST', { content, encoding });
-  const json = await blob(JSON.stringify(content, null, 2) + '\n');
-  const tree = paths.map((path) => ({ path:`${path}/content/site.json`, sha:json.sha, mode:'100644', type:'blob' }));
-  for (const [name, base64] of files) {
-    const media = await blob(base64,'base64');
-    paths.forEach((path) => tree.push({ path:`${path}/${name}`, sha:media.sha, mode:'100644', type:'blob' }));
+export class ReleaseConflict extends Error {
+  constructor(head, fields) {
+    super('草稿與線上版本同時修改了相同內容。');
+    this.head = head;
+    this.fields = fields;
   }
-  const nextTree = await request('git/trees','POST',{ base_tree:parent.tree.sha, tree });
-  const commit = await request('git/commits','POST',{ message:'Update portfolio content', tree:nextTree.sha, parents:[head] });
-  await request(`git/refs/heads/${branch}`, 'PATCH', { sha:commit.sha, force:false });
-  return { content, sha:commit.sha,url:`https://github.com/${repo}/commit/${commit.sha}` };
+}
+
+export async function publish(token, draft, baseline, resolveHead) {
+  const request = github(token);
+  const original = withArchiveCompatibility(baseline);
+  const local = withArchiveCompatibility(draft);
+  for (const group of allGroups) local[group] = publicItems(local[group]);
+  const blob = (content, encoding = 'utf-8') => request('git/blobs', 'POST', { content, encoding });
+
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const head = (await request(`git/ref/heads/${branch}`)).object.sha;
+    const latest = await contentAt(request,head);
+    const merged = !sameReleaseData(latest,baseline);
+    const combined = mergeContent(original,local,withArchiveCompatibility(latest));
+    if (combined.conflicts.length && resolveHead !== head) throw new ReleaseConflict(head,combined.conflicts);
+
+    const { content,files } = await preparePublishing(combined.content);
+    if (!files.size && Array.isArray(latest.archive) && !latest.archive.length && sameReleaseData(content,latest)) {
+      return { content, unchanged:true, merged };
+    }
+    const parent = await request(`git/commits/${head}`);
+    const json = await blob(JSON.stringify(content,null,2)+'\n');
+    const tree = paths.map((path) => ({ path:`${path}/content/site.json`,sha:json.sha,mode:'100644',type:'blob' }));
+    for (const [name,base64] of files) {
+      const media = await blob(base64,'base64');
+      paths.forEach((path) => tree.push({ path:`${path}/${name}`,sha:media.sha,mode:'100644',type:'blob' }));
+    }
+    const nextTree = await request('git/trees','POST',{ base_tree:parent.tree.sha,tree });
+    const commit = await request('git/commits','POST',{ message:'Update portfolio content',tree:nextTree.sha,parents:[head] });
+    try {
+      await request(`git/refs/heads/${branch}`,'PATCH',{ sha:commit.sha,force:false });
+      return { content,merged,sha:commit.sha,url:`https://github.com/${repo}/commit/${commit.sha}` };
+    } catch (error) {
+      const moved = error.status === 409 || (error.status === 422 && /fast forward|reference.*changed/i.test(error.message));
+      if (attempt !== 0 || !moved) throw error;
+    }
+  }
 }

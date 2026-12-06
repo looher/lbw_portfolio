@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, ChevronDown, ChevronUp, Download, Monitor, Plus, Save, Smartphone, Tablet, Upload } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, ChevronDown, ChevronUp, Download, Monitor, Plus, RotateCw, Save, Smartphone, Tablet, Upload } from 'lucide-react';
 import { Button, Input, Switch, Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui.jsx';
 import { baseURL, bilingual, checkContent, contentURL, elementNames, localized, nameForElement, newProjectLayout, safeURL } from './shared.js';
-import { clearAuthorization, draftStorage, hasSavedAuthorization, preparePublishing, publish, readAuthorization, remoteContent, saveAuthorization, uploadToDraft, verifyAuthorization } from './publish.js';
+import { clearAuthorization, draftStorage, hasSavedAuthorization, preparePublishing, publish, readAuthorization, ReleaseConflict, remoteContent, saveAuthorization, uploadToDraft, verifyAuthorization } from './publish.js';
 import { loadContent } from './shared.js';
 import './fonts.js';
 import './admin.css';
@@ -15,6 +15,11 @@ const textLabels = {
 };
 const categoryNames = { publication:'論文', exhibition:'展覽', talk:'講座', workshop:'工作坊', award:'獎項', other:'其他' };
 const groups = { projects:'作品', timeline:'履歷', credits:'成果' };
+const previewText = {
+  heroName:'name', heroLabel:'descriptor', heroIntro:'intro',
+  workHeading:'work', cvHeading:'cv', creditsHeading:'credits',
+  workDownload:'workDownloadLabel', cvDownload:'cvDownloadLabel',
+};
 const colors = { paper:'頁面底色', ink:'主要文字', muted:'次要文字', line:'分隔線', accent:'主題紅', panel:'區塊底色' };
 const fonts = { serif:'襯線', sans:'無襯線', mono:'等寬' };
 const publicHome = baseURL.href;
@@ -100,6 +105,7 @@ function Appearance({ data, set, selection, choose, move, status }) {
   const key = keys.includes(selection) ? selection : 'heroName';
   const element = data.elements[key] ?? {};
   const e = (field,value) => set(['elements',key,field],value);
+  const textKey = previewText[key];
   return <>
     <h3>全站外觀</h3>
     <div className="field-grid">{Object.entries(colors).map(([name,label]) => <Colors key={name} label={label} value={data.theme[name]} change={(value) => set(['theme',name],value)} />)}</div>
@@ -118,6 +124,7 @@ function Appearance({ data, set, selection, choose, move, status }) {
     <div className="reorder-list">{data.sections.map((section,index) => <div key={section}><span>{localized(data.text[section], 'zh') || section}</span><OrderButtons index={index} length={data.sections.length} move={(offset) => move('sections',index,offset)} /></div>)}</div>
     <h3>單一元素</h3>
     <Field label="從清單選擇，或點右側預覽" value={key} change={choose} options={keys.map((id) => [id,nameForElement(id,data)])} />
+    {textKey && <LocalizedField label="文字內容" value={data.text[textKey]} change={(value) => set(['text',textKey],value)} multiline={textKey === 'intro'} />}
     <div className="field-grid">
       <Field label="字體" value={element.font} change={(value) => e('font',value)} options={[[ '', '繼承'],...Object.entries(fonts)]} />
       <Field label="文字對齊" value={element.align} change={(value) => e('align',value)} options={[[ '', '繼承'],['left','靠左'],['center','置中'],['right','靠右']]} />
@@ -135,26 +142,46 @@ function Appearance({ data, set, selection, choose, move, status }) {
   </>;
 }
 
-function OrderButtons({ index, length, move }) {
+function OrderButtons({ index, length, move, label = '' }) {
   return <span className="order-buttons">
-    <button type="button" aria-label="上移" title="上移" disabled={index === 0} onClick={() => move(-1)}><ChevronUp size={15} /></button>
-    <button type="button" aria-label="下移" title="下移" disabled={index === length-1} onClick={() => move(1)}><ChevronDown size={15} /></button>
+    <button type="button" aria-label={`上移${label}`} title="上移" disabled={index === 0} onClick={() => move(-1)}><ChevronUp size={15} /></button>
+    <button type="button" aria-label={`下移${label}`} title="下移" disabled={index === length-1} onClick={() => move(1)}><ChevronDown size={15} /></button>
   </span>;
 }
 
-function ProjectFields({ item, change, status }) {
+function ProjectFields({ item, change, changeFields, status }) {
   const layout = { ...newProjectLayout(), ...item.layout };
   const setLayout = (field,value) => change('layout',{ ...layout,[field]:value });
   const text = (key,label,multiline) => <LocalizedField label={label} value={item[key]} change={(value) => change(key,value)} multiline={multiline} />;
+  const gallery = item.gallery ?? [];
+  const moveImage = (index,offset) => {
+    const next = [...gallery];
+    [next[index],next[index+offset]] = [next[index+offset],next[index]];
+    change('gallery',next);
+  };
+  const makeCover = (index) => {
+    const next = [...gallery];
+    const [image] = next.splice(index,1);
+    if (item.image) next.splice(index,0,item.image);
+    changeFields({ image,gallery:next,alt:bilingual() });
+  };
   return <>
     {text('category','類別')}{text('summary','作品介紹',true)}{text('role','參與角色')}
     <Field label="年份" value={item.year} change={(value) => change('year',value)} />
     <Field label="作品或影片網址" value={item.url} change={(value) => change('url',value)} />
     <FileField value={item.image} label="上傳封面" change={(value) => change('image',value)} status={status} />
     {text('alt','封面替代文字')}
-    <div className="gallery-list">{item.gallery?.map((value,index) => <div key={index}>
-      {safeURL(value,'image') && <img src={safeURL(value,'image')} alt="" />}
-      <button type="button" className="text-button" onClick={() => change('gallery',item.gallery.filter((_,i) => i !== index))}>移除圖 {index+1}</button>
+    {gallery.length > 0 && <h4>作品圖片順序</h4>}
+    <div className="gallery-list">{gallery.map((value,index) => <div className="gallery-entry" key={index}>
+      {safeURL(value,'image') && <img src={safeURL(value,'image')} alt={`圖集圖片 ${index+1}`} />}
+      <div className="gallery-entry-order">
+        <span>圖 {index+1}</span>
+        <OrderButtons index={index} length={gallery.length} move={(offset) => moveImage(index,offset)} label={`圖 ${index+1}`} />
+      </div>
+      <div className="gallery-entry-actions">
+        <button type="button" className="text-button" aria-label={`設圖 ${index+1} 為封面`} onClick={() => makeCover(index)}>設為封面</button>
+        <button type="button" className="text-button" aria-label={`移除圖 ${index+1}`} onClick={() => change('gallery',gallery.filter((_,i) => i !== index))}>移除</button>
+      </div>
     </div>)}</div>
     <FileField label="上傳詳情圖集" append={(images) => change('gallery',[...(item.gallery ?? []),...images])} status={status} />
     <Check label="標示為示例作品" checked={item.placeholder} change={(value) => change('placeholder',value)} />
@@ -189,9 +216,9 @@ function Sources({ list = [], change }) {
   </div>;
 }
 
-function ItemFields({ kind, item, change, status }) {
+function ItemFields({ kind, item, change, changeFields, status }) {
   const text = (key,label,multiline) => <LocalizedField label={label} value={item[key]} change={(value) => change(key,value)} multiline={multiline} />;
-  if (kind === 'projects') return <ProjectFields item={item} change={change} status={status} />;
+  if (kind === 'projects') return <ProjectFields item={item} change={change} changeFields={changeFields} status={status} />;
   return <>
     {kind === 'timeline' && <>
       <Field label="履歷類型" value={item.kind} options={[[ 'experience','工作經歷'],['education','教育經歷'],['project','項目經歷'],['skills','技能與語言']]} change={(value) => change('kind',value)} />
@@ -254,7 +281,7 @@ function Records({ kind, items, tags = [], set, move, status }) {
             set([kind,index,'tagIds'],event.target.checked ? [...previous,tag.id] : previous.filter((id) => id !== tag.id));
           }} />{localized(tag.title,'zh')}
         </label>)}</fieldset>}
-        <ItemFields kind={kind} item={item} change={(key,value) => set([kind,index,key],value)} status={status} />
+        <ItemFields kind={kind} item={item} change={(key,value) => set([kind,index,key],value)} changeFields={(fields) => set([kind,index],{ ...item,...fields })} status={status} />
         <button type="button" className="text-button delete" onClick={() => {
           if (window.confirm(`移除「${localized(item.title,'zh') || '未命名'}」？`)) set([kind],items.filter(({ id }) => id !== item.id));
         }}>移除條目</button>
@@ -263,28 +290,38 @@ function Records({ kind, items, tags = [], set, move, status }) {
   </>;
 }
 
-function Preview({ frame, send, device, setDevice, interactive, setInteractive }) {
+function Preview({ frame, send, device, setDevice, interactive, setInteractive, session, previewStatus, reload }) {
   const host = useRef(null);
   const [space,setSpace] = useState(850);
   useEffect(() => {
-    const observer = new ResizeObserver(([rect]) => setSpace(rect.contentRect.width));
+    const observer = new ResizeObserver(([rect]) => {
+      if (rect.contentRect.width > 0) setSpace(rect.contentRect.width);
+    });
     observer.observe(host.current);
     return () => observer.disconnect();
   }, []);
   const sizes = { desktop:1440, tablet:768, mobile:390 };
   const width = sizes[device];
   const scale = Math.min(1, Math.max(1, space) / width);
+  const address = new URL('?preview=1',baseURL);
+  address.searchParams.set('session',session);
   return <section className="editor-preview" aria-label="網站即時預覽">
     <div className="preview-bar">
       <div className="device-set">
         {[[ 'desktop','電腦',Monitor ],['tablet','平板',Tablet],['mobile','手機',Smartphone]].map(([key,label,Icon]) => <button type="button" key={key} aria-label={label} aria-pressed={device === key} onClick={() => setDevice(key)}><Icon size={18} /></button>)}
         <span>{width} px</span>
       </div>
-      <Check label="測試操作" checked={interactive} change={setInteractive} />
+      <div className="preview-tools">
+        <Check label="測試操作" checked={interactive} change={setInteractive} />
+        <button className="preview-reload" type="button" aria-label="重新載入預覽" title="重新載入預覽" onClick={reload}><RotateCw size={16} /></button>
+      </div>
     </div>
     <div className="preview-host" ref={host}>
       <div className="preview-viewport" style={{ width:width*scale,height:Math.max(420, 980*scale) }}>
-        <iframe ref={frame} title="作品集即時預覽" src={new URL('?preview=1',baseURL).href} style={{ width,height:Math.max(980,420/scale),transform:`scale(${scale})` }} onLoad={send} />
+        <iframe ref={frame} title="作品集即時預覽" src={address.href} style={{ width,height:Math.max(980,420/scale),transform:`scale(${scale})` }} onLoad={send} />
+        {previewStatus !== 'ready' && <div className="preview-notice" role="status">
+          {previewStatus === 'loading' ? '正在載入預覽…' : <><p>預覽未能載入</p><Button className="outline" onClick={reload}>重新載入預覽</Button></>}
+        </div>}
       </div>
     </div>
   </section>;
@@ -320,6 +357,17 @@ async function restoreDraft(content, stored) {
   return next;
 }
 
+function conflictLabel(path,data) {
+  const [group,id,field] = path;
+  const name = { title:'標題', gallery:'圖集與圖片順序', image:'封面', order:'順序', layout:'排版', description:'說明', date:'日期' };
+  if (group === 'text') return textLabels[id] || (id === 'cvDownloadLabel' ? '下載履歷按鈕文字' : id === 'workDownloadLabel' ? '下載作品集按鈕文字' : path.join(' / '));
+  if (group === 'theme' && colors[id]) return colors[id];
+  const item = groups[group] && data[group]?.find((entry) => entry.id === id);
+  if (item) return [localized(item.title,'zh'),name[field] || field].filter(Boolean).join(' · ');
+  if (id === 'order') return `${groups[group] || '標籤'}順序`;
+  return path.join(' / ');
+}
+
 function Editor() {
   const [data,setData] = useState(null);
   const [baseline,setBaseline] = useState(null);
@@ -335,6 +383,9 @@ function Editor() {
   const [authorized,setAuthorized] = useState(false);
   const [deployment,setDeployment] = useState(null);
   const [deploymentStatus,setDeploymentStatus] = useState('');
+  const [conflict,setConflict] = useState(null);
+  const [previewSession,setPreviewSession] = useState(() => crypto.randomUUID());
+  const [previewStatus,setPreviewStatus] = useState('loading');
   const releasing = useRef(false);
   const frame = useRef(null);
   const importFile = useRef(null);
@@ -348,14 +399,26 @@ function Editor() {
       if (local?.data) status('已載入此瀏覽器的草稿');
     }).catch((error) => status(`無法載入網站內容 · ${error.message}`));
   }, []);
-  const send = () => {
-    if (data) frame.current?.contentWindow?.postMessage({ type:'lbw-preview',data,interactive }, location.origin);
+  const reloadPreview = () => {
+    setPreviewStatus('loading');
+    setPreviewSession(crypto.randomUUID());
   };
-  useEffect(() => { send(); }, [data,interactive]);
+  const dataReady = Boolean(data);
+  useEffect(() => {
+    if (!dataReady || previewStatus !== 'loading') return;
+    const timer = setTimeout(() => setPreviewStatus('error'),15000);
+    return () => clearTimeout(timer);
+  }, [dataReady,previewSession,previewStatus]);
+  const send = () => {
+    if (data) frame.current?.contentWindow?.postMessage({ type:'lbw-preview',data,interactive,session:previewSession }, location.origin);
+  };
+  useEffect(() => { send(); }, [data,interactive,previewSession]);
   useEffect(() => {
     const handle = (event) => {
       if (event.origin !== location.origin || event.source !== frame.current?.contentWindow) return;
       if (event.data?.type === 'lbw-ready') send();
+      if (event.data?.type === 'lbw-rendered' && event.data.session === previewSession) setPreviewStatus('ready');
+      if (event.data?.type === 'lbw-preview-error' && event.data.session === previewSession) setPreviewStatus('error');
       if (event.data?.type === 'lbw-select') {
         setSelection(event.data.key);
         setTab('appearance');
@@ -363,7 +426,7 @@ function Editor() {
     };
     window.addEventListener('message',handle);
     return () => window.removeEventListener('message',handle);
-  }, [data,interactive]);
+  }, [data,interactive,previewSession]);
   useEffect(() => {
     if (!dirty) return;
     const warn = (event) => event.preventDefault();
@@ -400,6 +463,7 @@ function Editor() {
   }, [deployment]);
 
   const set = (path,value) => {
+    setConflict(null);
     setData((previous) => {
       const next = structuredClone(previous);
       const parent = path.slice(0,-1).reduce((obj,key) => (obj[key] ??= {}),next);
@@ -434,7 +498,7 @@ function Editor() {
     const file = event.target.files[0];
     event.target.value = '';
     if (!file) return;
-    try { setData(checkContent(JSON.parse(await file.text())));setDirty(true);status('已匯入草稿，請儲存'); }
+    try { setData(checkContent(JSON.parse(await file.text())));setConflict(null);setDirty(true);status('已匯入草稿，請儲存'); }
     catch (error) { status(`無法匯入 · ${error.message}`); }
   };
   const removeAuthorization = async () => {
@@ -445,7 +509,7 @@ function Editor() {
       status('已清除此瀏覽器的權杖');
     } catch { status('無法清除此瀏覽器的權杖'); }
   };
-  const perform = async (action) => {
+  const perform = async (action, resolveHead) => {
     if (releasing.current) return;
     const manual = token.trim();
     if (!manual && (action === 'remember' || !authorized)) {
@@ -470,17 +534,15 @@ function Editor() {
       if (!credential) throw new Error('此瀏覽器找不到已儲存的權杖，請重新輸入。');
       if (action === 'sync') {
         const next = await remoteContent(credential);
+        setConflict(null);
         setData(mergePrivateDrafts(next,data));
         setBaseline(next);
         setDirty(true);
         status('已同步 GitHub，請儲存草稿');
       } else {
-        const result = await publish(credential,data,baseline);
-        const next = { ...data,links:result.content.links };
-        Object.keys(groups).forEach((group) => {
-          const published = new Map(result.content[group].map((item) => [item.id,item]));
-          next[group] = data[group].map((item) => published.get(item.id) ?? item);
-        });
+        const result = await publish(credential,data,baseline,resolveHead);
+        const next = mergePrivateDrafts(result.content,data);
+        setConflict(null);
         setData(next);
         setBaseline(result.content);
         setDirty(true);
@@ -489,14 +551,21 @@ function Editor() {
           setCommit(result.url);
           setDeploymentStatus('Pages 正在部署');
           setDeployment({ sha:result.sha,content:result.content });
-          status('已提交 GitHub');
+          status(result.merged ? '已合併線上更新並提交 GitHub' : '已提交 GitHub');
         }
         try { await draftStorage('write',{ data:next,baseline:result.content });setDirty(false); }
         catch { status('此瀏覽器無法儲存草稿，請匯出備份。'); }
       }
 
     } catch (error) {
-      if (/^GitHub (401|403|404)/.test(error.message) || !manual) setTab('publish');
+      if (error instanceof ReleaseConflict) {
+        setConflict(error);
+        setTab('publish');
+        try {
+          await draftStorage('write',{ data,baseline });
+          setDirty(false);
+        } catch { setDirty(true); }
+      } else if (/^GitHub (401|403|404)/.test(error.message) || !manual) setTab('publish');
       status(error.message);
     } finally {
       releasing.current = false;
@@ -528,6 +597,11 @@ function Editor() {
           <TabsContent value="tags"><TagsPanel data={data} set={set} /></TabsContent>
           <TabsContent value="publish">
             <h3>發佈到 GitHub Pages</h3>
+            {conflict && <div className="publish-conflict">
+              <p>以下欄位需要選擇要保留的版本。</p>
+              <ul>{conflict.fields.map((path) => <li key={path.join('.')}>{conflictLabel(path,data)}</li>)}</ul>
+              <Button className="outline" disabled={busy} onClick={() => perform('publish',conflict.head)}>以草稿處理這些衝突並發佈</Button>
+            </div>}
             <p className="help">此編輯器使用瀏覽器草稿。發佈時會在 looher/lbw_portfolio 建立一次提交，僅包含公開條目與使用中的上傳檔案。</p>
             <p className="help">使用僅授權此儲存庫且具 Contents 讀寫權限的 fine-grained token。</p>
             <a className="text-button settings-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">前往 GitHub 建立權杖 <ArrowUpRight size={15} /></a>
@@ -544,7 +618,7 @@ function Editor() {
           </TabsContent>
         </Tabs>
       </aside>
-      <Preview frame={frame} send={send} device={device} setDevice={setDevice} interactive={interactive} setInteractive={setInteractive} />
+      <Preview frame={frame} send={send} device={device} setDevice={setDevice} interactive={interactive} setInteractive={setInteractive} session={previewSession} previewStatus={previewStatus} reload={reloadPreview} />
     </main>
   </div>;
 }

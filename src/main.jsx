@@ -243,6 +243,7 @@ function Site({ data, interactive }) {
   const secondName = localized(data.text.name,secondLang);
 
   const pageTitle = `${copy('name')} — ${t.pageTitle}`;
+  useEffect(() => { notifyPreview('lbw-rendered'); }, []);
   useEffect(() => {
     document.documentElement.lang = languages[lang].tag;
     document.title = pageTitle;
@@ -396,6 +397,31 @@ function Site({ data, interactive }) {
   </div>;
 }
 
+const previewSession = new URLSearchParams(location.search).get('session');
+function notifyPreview(type) {
+  if (previewMode) parent.postMessage({ type,session:previewSession },location.origin);
+}
+
+class PreviewBoundary extends React.Component {
+  state = { data:null, failed:false };
+
+  static getDerivedStateFromProps({ data },state) {
+    return data === state.data ? null : { data,failed:false };
+  }
+
+  static getDerivedStateFromError() {
+    return { failed:true };
+  }
+
+  componentDidCatch() {
+    notifyPreview('lbw-preview-error');
+  }
+
+  render() {
+    return this.state.failed ? <p className="loading" role="status">無法顯示目前的預覽。</p> : this.props.children;
+  }
+}
+
 function App() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
@@ -403,7 +429,7 @@ function App() {
   useEffect(() => {
     let hasPreview = false;
     const receive = (event) => {
-      if (previewMode && event.origin === location.origin && event.source === parent && event.data?.type === 'lbw-preview') {
+      if (previewMode && event.origin === location.origin && event.source === parent && event.data?.type === 'lbw-preview' && (event.data.session ?? null) === previewSession) {
         hasPreview = true;
         setData(event.data.data);
         setInteractive(Boolean(event.data.interactive));
@@ -412,13 +438,19 @@ function App() {
     };
     if (previewMode) {
       window.addEventListener('message', receive);
-      parent.postMessage({ type:'lbw-ready' }, location.origin);
+      notifyPreview('lbw-ready');
     }
-    loadContent().then((initial) => { if (!hasPreview) setData(initial); }).catch(() => { if (!hasPreview) setError('The portfolio could not load. / 無法載入作品集。'); });
+    loadContent().then((initial) => { if (!hasPreview) setData(initial); }).catch(() => {
+      if (hasPreview) return;
+      setError('The portfolio could not load. / 無法載入作品集。');
+      notifyPreview('lbw-preview-error');
+    });
     return () => window.removeEventListener('message', receive);
   }, []);
   if (error) return <main className="loading"><p>{error}</p><a href={baseURL.href}><ArrowLeft size={16} /> Reload / 重新載入</a></main>;
-  return data ? <Site data={data} interactive={interactive} /> : <p className="loading" role="status">Loading portfolio…</p>;
+  if (!data) return <p className="loading" role="status">Loading portfolio…</p>;
+  const site = <Site data={data} interactive={interactive} />;
+  return previewMode ? <PreviewBoundary data={data}>{site}</PreviewBoundary> : site;
 }
 
 createRoot(document.querySelector('#root')).render(<App />);
