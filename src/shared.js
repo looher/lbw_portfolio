@@ -21,7 +21,7 @@ export const previewMode = new URLSearchParams(location.search).get('preview') =
 export const elementNames = {
   brand: '頁首姓名與標誌', nav: '導覽欄', language: '語言切換按鈕',
   hero: '首屏區塊', heroLabel: '首屏身份文字', heroName: '首屏姓名', heroChinese: '首屏中文姓名',
-  heroIntro: '首屏介紹', heroActions: '首屏連結', heroMark: '首屏三角標誌',
+  heroIntro: '首屏介紹', heroActions: '首屏連結', heroMark: '首屏作品圖片',
   workSection: '作品區塊', workHeading: '作品標題', workFilter: '作品標籤篩選', workGrid: '作品排列',
   cvSection: '履歷區塊', cvHeading: '履歷標題', cvList: '履歷清單',
   creditsSection: '成果區塊', creditsHeading: '成果標題', creditsFilter: '成果分類', creditsList: '成果清單',
@@ -38,7 +38,7 @@ export function nameForElement(key, data) {
 }
 
 export const newProjectLayout = () => ({
-  width: 100, align: 'start', titleAlign: 'left', titleSize: '', titleColor: '', ratio: '3:2', fit: 'cover',
+  width: 100, align: 'start', titleAlign: 'left', titleSize: '', titleColor: '', ratio: '3:2', fit: 'cover', radius: '',
   x: 50, y: 50, zoom: 100, order: 'image-first',
 });
 
@@ -91,6 +91,7 @@ export function siteVariables(theme) {
     ...Object.fromEntries(entries),
     '--heading': modes[theme.heading], '--body': modes[theme.body],
     '--max-width': width && `${width}px`,
+    '--image-radius': `${cssNumber(theme.imageRadius,0,40) ?? 8}px`,
   };
 }
 

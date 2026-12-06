@@ -1,4 +1,0 @@
-GSAP (GreenSock Animation Platform)
-Copyright GreenSock, Inc.
-License: GSAP Standard License
-https://gsap.com/standard-license/

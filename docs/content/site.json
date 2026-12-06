@@ -74,8 +74,10 @@
     "maxWidth": 1512,
     "columns": "asymmetric",
     "motion": true,
-    "workLimit": 0,
-    "creditLimit": 0
+    "workLimit": 6,
+    "creditLimit": 0,
+    "imageRadius": 8,
+    "heroProject": "figma-16"
   },
   "elements": {},
   "sections": [
@@ -86,87 +88,1347 @@
   ],
   "projects": [
     {
-      "id": "light-study",
+      "id": "figma-15",
       "title": {
-        "en": "Studies in Light",
-        "zh": "光的習作"
+        "en": "Play It Again, For the Next Time",
+        "zh": "再戲其中，為再夢回"
       },
       "category": {
-        "en": "Installation",
-        "zh": "裝置"
+        "en": "Artworks",
+        "zh": "藝術作品"
       },
-      "year": "",
+      "year": "2024",
       "summary": {
-        "en": "A sample entry for documenting spatial and light-based installations.",
-        "zh": "用於展示空間與光影裝置的作品頁樣例。"
+        "zh": "作品是一組由藝術家的合作者叠代生成的生成式人工智能（GenAI）對夢境的解讀。作品通過一個旨在 每個「再次」生成時重新進入幻覺的AI程序，呈現出看似忠實卻實則誤導的、每次都不盡相同的夢境視覺。",
+        "en": "PLAY IT AGAIN, FOR THE NEXT TIME, are a set of Generative AI (GenAI) interpretations of the dreams of the artist iterated by his collaborators, showing seemingly faithful but deceptively different visions of the dreams from an AI process designed to hallucinate anew for each “next time.”"
       },
       "role": {
         "en": "",
         "zh": ""
       },
-      "image": "media/study-light.jpg",
       "alt": {
-        "en": "A translucent fabric sculpture suspended in a concrete gallery",
-        "zh": "灰色展廳裡懸掛的半透明布料裝置"
+        "en": "Play It Again, For the Next Time",
+        "zh": "再戲其中，為再夢回"
       },
-      "gallery": [],
       "url": "",
+      "image": "media/works/work-15-01.webp",
+      "gallery": [
+        "media/works/work-15-02.webp",
+        "media/works/work-15-03.webp",
+        "media/works/work-15-04.webp",
+        "media/works/work-15-05.webp"
+      ],
       "draft": false,
-      "placeholder": true,
+      "placeholder": false,
+      "notes": "作品集第 15 頁 · Figma 圖層 34:45",
+      "tagIds": [
+        "artwork"
+      ],
       "layout": {
-        "width": 100,
-        "align": "start",
-        "titleAlign": "left",
-        "titleSize": "",
-        "titleColor": "",
         "ratio": "3:2",
-        "fit": "cover",
-        "x": 50,
-        "y": 50,
-        "zoom": 100,
-        "order": "image-first"
+        "fit": "cover"
       }
     },
     {
-      "id": "form-study",
+      "id": "figma-11",
       "title": {
-        "en": "Studies in Form",
-        "zh": "形的習作"
+        "en": "Beneath the Glaze: Mountain Forms",
+        "zh": "釉下山形"
       },
       "category": {
-        "en": "Visual experiment",
-        "zh": "視覺實驗"
+        "en": "Artworks",
+        "zh": "藝術作品"
       },
-      "year": "",
+      "year": "2022",
       "summary": {
-        "en": "A sample entry for documenting material studies and visual experiments.",
-        "zh": "用於展示材料研究與視覺實驗的作品頁樣例。"
+        "zh": "作品為手工陶瓷雕塑，使用釉下彩技巧進行繪製，作品一共有三個 部分，分別對應、泉、葉、焰，主體呈綿延的山形。藏於景德鎮陶溪川。",
+        "en": "\"Beneath the Glaze: Mountain Forms\" is a handcrafted ceramic sculpture, painted using underglaze techniques. The work comprises three sections, corresponding respectively to the motifs of \"spring,\" \"leaf,\" and \"flame,\" with the main body taking the form of rolling mountain ranges. It is held in the collection of Taoxichuan in Jingdezhen."
       },
       "role": {
         "en": "",
         "zh": ""
       },
-      "image": "media/study-form.jpg",
       "alt": {
-        "en": "Two sculptural ceramic forms on a grey plinth",
-        "zh": "灰色展臺上的兩件陶瓷造形"
+        "en": "Beneath the Glaze: Mountain Forms",
+        "zh": "釉下山形"
       },
-      "gallery": [],
       "url": "",
+      "image": "media/works/work-11-01.webp",
+      "gallery": [
+        "media/works/work-11-02.webp",
+        "media/works/work-11-03.webp",
+        "media/works/work-11-04.webp",
+        "media/works/work-11-05.webp"
+      ],
       "draft": false,
-      "placeholder": true,
+      "placeholder": false,
+      "notes": "作品集第 11 頁 · Figma 圖層 1:25",
+      "tagIds": [
+        "artwork"
+      ],
       "layout": {
-        "width": 100,
-        "align": "start",
-        "titleAlign": "left",
-        "titleSize": "",
-        "titleColor": "",
         "ratio": "3:2",
-        "fit": "cover",
-        "x": 50,
-        "y": 50,
-        "zoom": 100,
-        "order": "image-first"
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-14",
+      "title": {
+        "en": "I Can Neither Turn Back the Waves nor Blur the Shore",
+        "zh": "我沒法使海浪回頭，也沒法使海浪模糊"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2024",
+      "summary": {
+        "zh": "單屏4k視頻4分55秒。本視頻意圖通過人工智能生成的熱感圖像，呈現不同主體之間的爭鬥與互動。 視頻主要分為三個部分，分別是野生動物、餐桌上的人和戰爭現場。圖像和人聲部分均由人工智能生成。",
+        "en": "A 4K single-channel video (4:55) made with AI-generated thermal imagery and voices. Its three sequences move between wildlife, people at a dining table, and scenes of war to examine conflict and interaction between subjects."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "I Can Neither Turn Back the Waves nor Blur the Shore",
+        "zh": "我沒法使海浪回頭，也沒法使海浪模糊"
+      },
+      "url": "https://youtu.be/babMWkH80FA?si=9qnA3BtL6YFMC-1t",
+      "image": "media/works/work-14-04.webp",
+      "gallery": [
+        "media/works/work-14-01.webp",
+        "media/works/work-14-02.webp",
+        "media/works/work-14-03.webp",
+        "media/works/work-14-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 14 頁 · Figma 圖層 34:28",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-28",
+      "title": {
+        "en": "Future Tense · Exhibition Posters",
+        "zh": "未來文化遺產 · 展覽海報"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "為香港藝術中心的《未來文化遺產》展覽設計直式海報和橫幅。",
+        "en": "Visual materials designed for the exhibition “future tense” at the Hong Kong Arts Centre (HKAC), including a portrait poster and a banner poster."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Future Tense · Exhibition Posters",
+        "zh": "未來文化遺產 · 展覽海報"
+      },
+      "url": "",
+      "image": "media/works/work-28-02.webp",
+      "gallery": [
+        "media/works/work-28-01.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 28 頁 · Figma 圖層 1:49",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "contain"
+      }
+    },
+    {
+      "id": "figma-36",
+      "title": {
+        "en": "A Constructed Response · Artwork Video",
+        "zh": "一種建構式回應 · 藝術品視頻"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "為行為表演藝術《一種建構式回應》所做的視頻，包含了舞者與機械臂 的互動與人機舞蹈表演。影片時長2分41秒，整個製作流程包含後期剪輯。",
+        "en": "This video documents the performance art piece A Constructed Response, capturing the interaction between dancers and a robotic arm along with their collaborative dance performance. Duration: 2 minutes 41 seconds. The production involved post-production editing."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "A Constructed Response · Artwork Video",
+        "zh": "一種建構式回應 · 藝術品視頻"
+      },
+      "url": "https://www.youtube.com/watch?v=vuhWzxz60K8",
+      "image": "media/works/work-36-03.webp",
+      "gallery": [
+        "media/works/work-36-01.webp",
+        "media/works/work-36-02.webp",
+        "media/works/work-36-04.webp",
+        "media/works/work-36-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 36 頁 · Figma 圖層 20:54",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-16",
+      "title": {
+        "en": "Time Crystal",
+        "zh": "時間之晶"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "AI生成視頻，3分12秒。作品展現了相空間結構的雙重面向：鏡面振蕩被誇張呈現，而相空間則 經過了非正則變換。繼而，我們運用生成式人工智能（Stable Diffusion Deform）來闡釋此類系統 存在之於人類社會體系演化的假設性意義——正如我們從對稱步入混沌，又重返對稱。",
+        "en": "AI-generated video, 3 minutes 12 seconds. In this two-video visualization, we show the two sides of this phase space configuration, with the mirror oscillations exaggerated, and the phase space non-canonically transformed. We then employ Generative AI (Stable Diffusion Deform) to illustrate a hypothetic meaning of the existence of these systems for the evolution of human societal systems, as we move from symmetry to chaos and back to symmetry."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Time Crystal",
+        "zh": "時間之晶"
+      },
+      "url": "https://www.youtube.com/watch?v=XtZXnG8CxBI&t=13s",
+      "image": "media/works/work-16-03.webp",
+      "gallery": [
+        "media/works/work-16-01.webp",
+        "media/works/work-16-02.webp",
+        "media/works/work-16-04.webp",
+        "media/works/work-16-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 16 頁 · Figma 圖層 34:55",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-4",
+      "title": {
+        "en": "The Owl Constellation Series",
+        "zh": "梟型座組畫"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2017–",
+      "summary": {
+        "zh": "我假想了一個從地球觀測時狀似貓頭鷹的星座，並以此創作系列畫作。 這些作品記錄了我對那個可能充滿奇異景象或平凡生活的遙遠世界的視覺想象。",
+        "en": "This painting series depicts an imagined owl-shaped constellation visible from Earth. The works document my visual interpretation of that distant world, which may contain extraordinary scenes or ordinary life beyond our current perception."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "The Owl Constellation Series",
+        "zh": "梟型座組畫"
+      },
+      "url": "",
+      "image": "media/works/work-04-02.webp",
+      "gallery": [
+        "media/works/work-04-01.webp",
+        "media/works/work-04-03.webp",
+        "media/works/work-04-04.webp",
+        "media/works/work-04-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 4 頁 · Figma 圖層 1:11",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "contain"
+      }
+    },
+    {
+      "id": "figma-5",
+      "title": {
+        "en": "Departure of Improvisation",
+        "zh": "即興的遠離"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2018",
+      "summary": {
+        "zh": "本作品在聆聽《查拉圖斯特拉如是說》Op.30 TrV 176 過程中，同步采集前額葉腦電、 眼電與心電信號。將樂曲主旋律最高與最低音之間的音階數，設定為腦電數值的映射範圍， 並以每小節為單位生成一個音符。前額葉腦電對應主旋律，心電對應低音部，眼電作為附加音軌，共同構成三條獨立音軌。所有信號采集時長與樂曲等長。最終，三條腦電音軌改編為長號演奏曲，並與原曲分別置於右左聲道，配以一部1分57秒的影像共同呈現。",
+        "en": "While listening to “Also sprach Zarathustra Op.30 TrV 176,” the artist recorded prefrontal EEG, EOG, and ECG signals. The number of scales between the highest and lowest notes of the main melody determined the output range of the brain data, with each measure simplified into one note. The prefrontal EEG formed the main melody, the ECG the bass line, and the EOG an additional track—together creating three melodic layers. The recording duration matched the piece's length. These signals were transcribed into a score performed by trombone, presented as a stereo audio work (original piece in the left channel, trombone version in the right) alongside a 1-minute 57-second video."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Departure of Improvisation",
+        "zh": "即興的遠離"
+      },
+      "url": "",
+      "image": "media/works/work-05-02.webp",
+      "gallery": [
+        "media/works/work-05-01.webp",
+        "media/works/work-05-03.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 5 頁 · Figma 圖層 1:13",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-6",
+      "title": {
+        "en": "Drying",
+        "zh": "幹燥"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2018",
+      "summary": {
+        "zh": "婺源在地創作，劇情片，7分33秒。故事講述一位老人在獲得「優秀家庭」 獎牌後，不慎在歸途中將其遺失，隨之見證了妻子與朋友對他態度的轉變。。。",
+        "en": "A 7-minute 33-second narrative film created in Wuyuan, Jiangxi. It tells the story of an old man who loses his \"Model Family\" plaque on the way home, after which he witnesses a shift in the attitudes of his wife and friends."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Drying",
+        "zh": "幹燥"
+      },
+      "url": "",
+      "image": "media/works/work-06-04.webp",
+      "gallery": [
+        "media/works/work-06-01.webp",
+        "media/works/work-06-02.webp",
+        "media/works/work-06-03.webp",
+        "media/works/work-06-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 6 頁 · Figma 圖層 1:15",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-7",
+      "title": {
+        "en": "Please Speak Fluent",
+        "zh": "請說的通暢"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2019",
+      "summary": {
+        "zh": "文字的視覺秩序——其順序與大小——是否真正支配著我們的閱讀？ 而每一句都存在語病的文本，又能否意外地抵達詩意？其成品為一部長2分32秒 的影像，全部由文字構成，且其中的每一句話都帶有語病。",
+        "en": "Does the visual order of words—their sequence and size—truly govern our reading? And can a text in which every sentence is ungrammatical accidentally arrive at poetry? The final piece is a 2-minute and 32-second video, composed entirely of text, where every single line contains a deliberate grammatical flaw."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Please Speak Fluent",
+        "zh": "請說的通暢"
+      },
+      "url": "",
+      "image": "media/works/work-07-03.webp",
+      "gallery": [
+        "media/works/work-07-01.webp",
+        "media/works/work-07-02.webp",
+        "media/works/work-07-04.webp",
+        "media/works/work-07-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 7 頁 · Figma 圖層 1:17",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-8",
+      "title": {
+        "en": "Work Chant",
+        "zh": "勞動號子"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2020",
+      "summary": {
+        "zh": "作品由克拉尼圖形發生部分與上方的機械傳動部分構成。上方機械緩慢轉 動，下方的泥土不斷變換形狀，勞動工具震動發出聲音。克拉尼圖形部分由鐵板、 勞動工具及底部發聲部分組成。在發聲裝置變換不同頻率的聲音時， 與之相連的鐵板會一同 震動，從而改變鐵板上放泥土的形狀。也帶動勞動工具一起發出聲音，形成 勞動號子一樣的節奏。 機械傳動部分由異形⻮輪與金屬主體框架組成，機器上布滿齒輪，下方的主傳動軸帶動整個機器運轉。",
+        "en": "The artwork consists of a Chladni figures generation section and an upper mechanical transmission section. The upper machinery rotates slowly, while the clay below continuously changes shape, and labor tools vibrate to produce sound. The Chladni figures section is composed of an iron plate, labor tools, and a bottom sound-producing component. When the sound-producing device generates sounds of different frequencies, the connected iron plate vibrates accordingly, thereby altering the shape of the clay placed on it. This also causes the labor tools to produce sound together, forming a rhythm reminiscent of a work chant.The mechanical transmission section consists of special-shaped gears and a metal main frame. The machine is covered with gears, and the main drive shaft below drives the entire mechanism to operate."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Work Chant",
+        "zh": "勞動號子"
+      },
+      "url": "",
+      "image": "media/works/work-08-04.webp",
+      "gallery": [
+        "media/works/work-08-01.webp",
+        "media/works/work-08-02.webp",
+        "media/works/work-08-03.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 8 頁 · Figma 圖層 1:19",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-9",
+      "title": {
+        "en": "Sun (Utopia Group)",
+        "zh": "太陽（烏托邦小組作品）"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2021",
+      "summary": {
+        "zh": "《太陽》是一場行為藝術，最終呈現為一段3分20秒的影像作品。 我們使用與逝去親人相關的物品作為拔罐的引燃材料，並在身體感到不適的部位進行拔罐， 試圖以此與已故親人建立連接，並希望他們能夠治愈我們身體的病痛。我們將逝去的親人稱為「太陽」。",
+        "en": "\"Sun\" is a performance piece, with a final presentation in the form of a 3-minute and 20-second video. We used objects associated with departed loved ones as the ignition material for cupping therapy, applying the cups to areas of physical discomfort in an attempt to connect with the deceased and in the hope that they might heal our physical ailments. We refer to our lost loved ones as the \"sun.\""
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Sun (Utopia Group)",
+        "zh": "太陽（烏托邦小組作品）"
+      },
+      "url": "",
+      "image": "media/works/work-09-01.webp",
+      "gallery": [
+        "media/works/work-09-02.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 9 頁 · Figma 圖層 1:21",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-10",
+      "title": {
+        "en": "Calling a Stag a Horse",
+        "zh": "指鹿為馬"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2022",
+      "summary": {
+        "zh": "我將幹擾性圖案畫在各種瓷製物品上，再打開淘寶的AI識物功能 掃描瓷器。AI可能會把一個花瓶識別為微波爐，把一個瓷老虎識別為拐杖。",
+        "en": "I paint disruptive patterns on various porcelain objects and then scan them using Taobao's AI image recognition feature.The AI might identify a vase as a microwave or a porcelain tiger as a walking cane."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Calling a Stag a Horse",
+        "zh": "指鹿為馬"
+      },
+      "url": "",
+      "image": "media/works/work-10-01.webp",
+      "gallery": [],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 10 頁 · Figma 圖層 1:23",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-12",
+      "title": {
+        "en": "Tremor (Utopia Group)",
+        "zh": "震顫（烏托邦小組作品）"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2022",
+      "summary": {
+        "zh": "作品基於共振原理，通過一組引水裝置，將熒光劑隨著音樂中不同音符 代表的不同頻率頻率分層、分批抖落水中，將聲音帶來的共振現象可視化。",
+        "en": "This installation is based on the principle of acoustic resonance. A set of water-guiding devices releases fluorescent material into water in layers and batches, synchronized with the frequencies of different musical notes, thereby visualizing the resonance phenomenon produced by sound."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Tremor (Utopia Group)",
+        "zh": "震顫（烏托邦小組作品）"
+      },
+      "url": "",
+      "image": "media/works/work-12-01.webp",
+      "gallery": [],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 12 頁 · Figma 圖層 1:29",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-13",
+      "title": {
+        "en": "The Present in the Future is the Past",
+        "zh": "未來的現在已是過去"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2023",
+      "summary": {
+        "zh": "AI生成視頻，時長1分種。作品呈現了香港市民與海外訪客對八處文化遺產場所的個人聯系與敘事表達，以及他們對 這些場所未來如何演變與重塑的 想象。這件融合多媒體雕塑、增強現實、機器人及人工智能生成技術的作品，以此刻的 體驗記錄我們與文化遺產的聯結——這份源自當下的多維映像，將在未來成為可供追溯的過往文獻。",
+        "en": "1-minute AI-generated video.It exhibits Hong Kongers’ and foreign visitors’ expression of their connections and narratives concerning eight Cultural Heritage locations, as well as their imagination of how these sites will be transformed and adapted in the future. This multimedia sculptural, AR, robotic, and AI-generated vision of our current connection to Cultural Heritage will be remembered in the future as a document of the past through our present tense."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "The Present in the Future is the Past",
+        "zh": "未來的現在已是過去"
+      },
+      "url": "https://www.youtube.com/watch?v=RUDxeu1uyNI",
+      "image": "media/works/work-13-01.webp",
+      "gallery": [],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 13 頁 · Figma 圖層 34:11",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-17",
+      "title": {
+        "en": "Clickloc",
+        "zh": "哢噠"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "AI生成視頻，時長4分50秒。作品基於TikTok上關於環境變化的視頻內容進行 文本可視化處理。視頻左側呈現原始影像，右側則展示通過Stable Diffusion生成的 對應畫面，試圖以幽默荒誕的方式，呈現人工智能視角下的氣候變化議題。",
+        "en": "an AI-generated video, 4 minutes 50 seconds. This work visualizes text from TikTok videos about environmental change, with the original footage on the left and the Stable Diffusion-generated version on the right.It attempts to illustrate climate change from an AI perspective through a humorously absurd approach."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Clickloc",
+        "zh": "哢噠"
+      },
+      "url": "https://www.youtube.com/watch?v=tb_NHMeit-k&t=6s",
+      "image": "media/works/work-17-03.webp",
+      "gallery": [
+        "media/works/work-17-01.webp",
+        "media/works/work-17-02.webp",
+        "media/works/work-17-04.webp",
+        "media/works/work-17-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 17 頁 · Figma 圖層 34:65",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-18",
+      "title": {
+        "en": "EMPLO · AI-generated Dance Background Video",
+        "zh": "EMPLO · AI舞蹈背景影像"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "此視頻是為表演展覽《Emplo》（藝術總監：Ray LC ,表演者：Janneke Leenders， AI視頻製作：劉博文，聯合呈現方：Kulturfactory 與 Domicella Italy）創作的AI舞蹈背景影像。 在沈浸式空間中，一盞主燈與兩臺投影儀共同構建出類似教堂祭壇與雙中庭的視覺場域。舞者的現實剪影隨 動作同步，逐漸墜入夢境；在現實扭曲的瞬間，她如清醒夢者般介入由AI生成的夢境意象，後者逐漸充斥整個空間。",
+        "en": "This video is an AI-generated dance background piece created for the performance exhibition Emplo (Artistic Director: Ray LC; Performer: Janneke Leenders; AI Video Artist: Liu Bowen; Co-presented by Kulturfactory and Domicella Italy). Within an immersive space defined by a central light and two video projectors—evoking a church altar flanked by two atriums —the dancer’s silhouette moves in sync with reality until she gradually descends into a dream. In the moment reality blurs, she steps into her own dream as a lucid dreamer, while AI-generated dream imagery gradually floods the entire immersive space."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "EMPLO · AI-generated Dance Background Video",
+        "zh": "EMPLO · AI舞蹈背景影像"
+      },
+      "url": "https://www.youtube.com/watch?v=169ClmB2v14",
+      "image": "media/works/work-18-02.webp",
+      "gallery": [
+        "media/works/work-18-01.webp",
+        "media/works/work-18-03.webp",
+        "media/works/work-18-04.webp",
+        "media/works/work-18-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 18 頁 · Figma 圖層 34:75",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-20",
+      "title": {
+        "en": "Advertising Illustration Production",
+        "zh": "廣告插畫製作"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2019",
+      "summary": {
+        "zh": "為以「后羿射日」為主題的品牌動畫廣告製作 19 幅數碼插畫。",
+        "en": "This is a series of 19 digital illustrations created for an animated advertisement themed on \"Hou Yi Shooting the Suns\" for a melon seed brand."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Advertising Illustration Production",
+        "zh": "廣告插畫製作"
+      },
+      "url": "",
+      "image": "media/works/work-20-02.webp",
+      "gallery": [
+        "media/works/work-20-01.webp",
+        "media/works/work-20-03.webp",
+        "media/works/work-20-04.webp",
+        "media/works/work-20-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 20 頁 · Figma 圖層 1:33",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-21",
+      "title": {
+        "en": "Event Illustration Creation",
+        "zh": "活動插畫製作"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2019",
+      "summary": {
+        "zh": "為 TGC 騰訊數字文創節繪製，結合《王者榮耀》的上官婉兒與越劇元素。",
+        "en": "This illustration was created for the TGC Tencent Digital Cultural & Creative Festival, integrating the character Shangguan Wan'er from Honor of Kings with elements of Yue Opera."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Event Illustration Creation",
+        "zh": "活動插畫製作"
+      },
+      "url": "",
+      "image": "media/works/work-21-01.webp",
+      "gallery": [
+        "media/works/work-21-02.webp",
+        "media/works/work-21-03.webp",
+        "media/works/work-21-04.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 21 頁 · Figma 圖層 1:43",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-22",
+      "title": {
+        "en": "Concert Poster · Trombone",
+        "zh": "音樂會海報 · 長號"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2020",
+      "summary": {
+        "zh": "為長號演奏家的音樂會所製作的海報， 海報中人物肖像為模仿諾貝爾獎風格的手繪插畫，另有照片版海報。",
+        "en": "Created for a trombonist's concert, this poster presents a hand-drawn portrait crafted in the tradition of Nobel Prize illustrations. An alternative version using photography was also developed."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Concert Poster · Trombone",
+        "zh": "音樂會海報 · 長號"
+      },
+      "url": "",
+      "image": "media/works/work-22-01.webp",
+      "gallery": [
+        "media/works/work-22-02.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 22 頁 · Figma 圖層 1:35",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "contain"
+      }
+    },
+    {
+      "id": "figma-23",
+      "title": {
+        "en": "Concert Poster · Oboe",
+        "zh": "音樂會海報 · 雙簧管"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2020",
+      "summary": {
+        "zh": "為雙簧管音樂會製作兩張海報與兩張節目單。",
+        "en": "A set of promotional materials for an oboist's concert, comprising 2 posters and 2 concert programs."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Concert Poster · Oboe",
+        "zh": "音樂會海報 · 雙簧管"
+      },
+      "url": "",
+      "image": "media/works/work-23-02.webp",
+      "gallery": [
+        "media/works/work-23-01.webp",
+        "media/works/work-23-03.webp",
+        "media/works/work-23-04.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 23 頁 · Figma 圖層 1:37",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "contain"
+      }
+    },
+    {
+      "id": "figma-24",
+      "title": {
+        "en": "Cultural Product Design",
+        "zh": "文創產品設計"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2020",
+      "summary": {
+        "zh": "以古代門環為靈感設計手機指環，完成草圖、插畫、三維建模及渲染。",
+        "en": "A cultural and creative product designed as a phone ring, inspired by ancient Chinese door knockers. The design process included sketching, illustration, 3D modeling, and rendering."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Cultural Product Design",
+        "zh": "文創產品設計"
+      },
+      "url": "",
+      "image": "media/works/work-24-01.webp",
+      "gallery": [
+        "media/works/work-24-02.webp",
+        "media/works/work-24-03.webp",
+        "media/works/work-24-04.webp",
+        "media/works/work-24-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 24 頁 · Figma 圖層 1:39",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-25",
+      "title": {
+        "en": "Anime Art",
+        "zh": "二次元插畫"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2020",
+      "summary": {
+        "zh": "為雜誌公開徵稿創作的動畫風格插畫。",
+        "en": "This anime-style artwork was specifically created in response to a magazine's public call for submissions."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Anime Art",
+        "zh": "二次元插畫"
+      },
+      "url": "",
+      "image": "media/works/work-25-01.webp",
+      "gallery": [],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 25 頁 · Figma 圖層 1:41",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "contain"
+      }
+    },
+    {
+      "id": "figma-26",
+      "title": {
+        "en": "Workshop Poster",
+        "zh": "工作坊海報"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2022",
+      "summary": {
+        "zh": "為景德鎮百陶會的工作坊設計宣傳海報。",
+        "en": "Promotional poster designed for the Bai Tao Hui workshop in Jingdezhen."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Workshop Poster",
+        "zh": "工作坊海報"
+      },
+      "url": "",
+      "image": "media/works/work-26-01.webp",
+      "gallery": [],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 26 頁 · Figma 圖層 1:45",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "contain"
+      }
+    },
+    {
+      "id": "figma-27",
+      "title": {
+        "en": "Nonhumotion · Exhibition Poster",
+        "zh": "非人之感 · 展覽海報"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "為香港大館的《非人之感》展覽設計主海報及公開徵集物料。",
+        "en": "Visual identity designed for the exhibition \"nonhumotion\" hosted at Tai Kwun in Hong Kong, including a main exhibition poster and a public open call announcement."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Nonhumotion · Exhibition Poster",
+        "zh": "非人之感 · 展覽海報"
+      },
+      "url": "",
+      "image": "media/works/work-27-01.webp",
+      "gallery": [
+        "media/works/work-27-02.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 27 頁 · Figma 圖層 1:47",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "contain"
+      }
+    },
+    {
+      "id": "figma-30",
+      "title": {
+        "en": "Play It Again, For the Next Time · Artwork Video",
+        "zh": "再戲其中，為再夢回 · 藝術品視頻"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2024",
+      "summary": {
+        "zh": "為展覽於藝穗會的藝術品《再戲其中，為再夢回》所剪輯的短片， 包含作品介紹與觀眾體驗等場景。時長2分鐘，製作流程包含後期剪輯。",
+        "en": "This video was edited for the exhibition of the artwork PLAY IT AGAIN, FOR THE NEXT TIME at the Fringe Club, featuring scenes such as the work introduction and audience experience. Duration: 2 minutes.Production involved post-production editing."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Play It Again, For the Next Time · Artwork Video",
+        "zh": "再戲其中，為再夢回 · 藝術品視頻"
+      },
+      "url": "",
+      "image": "media/works/work-30-01.webp",
+      "gallery": [
+        "media/works/work-30-02.webp",
+        "media/works/work-30-03.webp",
+        "media/works/work-30-04.webp",
+        "media/works/work-30-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 30 頁 · Figma 圖層 1:53",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-31",
+      "title": {
+        "en": "Nonhumotion · Exhibition Teaser",
+        "zh": "非人之感 · 展覽預告片"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "本片是為了於香港大館舉辦的展覽「非人之感」所製作的 預告短片，內容涵蓋了展覽前期舉辦的系列工作坊及布展籌備過程。 影片時長2分49秒，整個製作流程包含前期拍攝與後期剪輯。",
+        "en": "This teaser was created for the exhibition \"Nonhumotion\" at Tai Kwun in Hong Kong, incorporating footage from preliminary workshops and preparatory work for the exhibition. Video duration: 2 minutes 49 seconds. The production process includes both filming and editing."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Nonhumotion · Exhibition Teaser",
+        "zh": "非人之感 · 展覽預告片"
+      },
+      "url": "https://www.youtube.com/watch?v=rBP_YKBfTwg&t=2s",
+      "image": "media/works/work-31-02.webp",
+      "gallery": [
+        "media/works/work-31-01.webp",
+        "media/works/work-31-03.webp",
+        "media/works/work-31-04.webp",
+        "media/works/work-31-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 31 頁 · Figma 圖層 1:55",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-32",
+      "title": {
+        "en": "Future Tense · Exhibition Teaser",
+        "zh": "未來文化遺產 · 展覽預告片"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "本片是為了於香港藝術中心舉辦的展覽「未來文化遺產」所製作的預告短片， 內容涵蓋了參展的藝術作品速覽與展覽信息。影片時長48秒，製作流程包含後期剪輯。",
+        "en": "This teaser was created for the exhibition \"Future Tense\" at the Hong Kong Arts Centre, featuring artwork previews and exhibition information. Duration: 48 seconds. Production involved post-production editing."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Future Tense · Exhibition Teaser",
+        "zh": "未來文化遺產 · 展覽預告片"
+      },
+      "url": "https://www.youtube.com/watch?v=3Y6HWTREfNc",
+      "image": "media/works/work-32-01.webp",
+      "gallery": [
+        "media/works/work-32-02.webp",
+        "media/works/work-32-03.webp",
+        "media/works/work-32-04.webp",
+        "media/works/work-32-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 32 頁 · Figma 圖層 20:18",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-33",
+      "title": {
+        "en": "Nonhumotion · Exhibition Video",
+        "zh": "非人之感 · 展覽視頻"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "為舉辦於香港大館的展覽「非人之感」所做的展覽視頻，包含了布展現場 作品呈現與觀眾互動。影片時長2分57秒，整個製作流程包含拍攝與剪輯。",
+        "en": "This video was created for the exhibition \"Nonhumotion\" at Tai Kwun in Hong Kong, containing footage of the exhibition setup, artwork presentation, and audience interaction. Duration: 2 minutes 57 seconds. The production process includes filming and editing."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Nonhumotion · Exhibition Video",
+        "zh": "非人之感 · 展覽視頻"
+      },
+      "url": "https://www.youtube.com/watch?v=o2iZKiJB9So&t=11s",
+      "image": "media/works/work-33-03.webp",
+      "gallery": [
+        "media/works/work-33-01.webp",
+        "media/works/work-33-02.webp",
+        "media/works/work-33-04.webp",
+        "media/works/work-33-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 33 頁 · Figma 圖層 20:27",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-34",
+      "title": {
+        "en": "The Past Is in the Future · Artwork Video",
+        "zh": "過去已融入未來 · 藝術品視頻"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "為展出於香港藝術中心的「未來文化遺產」展覽中的藝術品《過去已融入未來》 所做的視頻，包含了作品呈現與觀眾互動。影片時長2分51秒，製作流程包含後期剪輯。",
+        "en": "This video was created for the artwork THE PAST IS IN THE FUTURE exhibited in “Future Tense” at the Hong Kong Arts Centre, featuring the work's presentation and audience interaction. Duration: 2 minutes 51 seconds. The production involved post-production editing."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "The Past Is in the Future · Artwork Video",
+        "zh": "過去已融入未來 · 藝術品視頻"
+      },
+      "url": "https://www.youtube.com/watch?v=ULV5y5Q2LGU",
+      "image": "media/works/work-34-04.webp",
+      "gallery": [
+        "media/works/work-34-01.webp",
+        "media/works/work-34-02.webp",
+        "media/works/work-34-03.webp",
+        "media/works/work-34-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 34 頁 · Figma 圖層 20:36",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-35",
+      "title": {
+        "en": "What You See Is What You Eat · Artwork Video",
+        "zh": "所見即所食 · 藝術品視頻"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "為展出於香港藝術中心的「未來文化遺產」展覽中的藝術品《所見即所食》 所做的視頻，包含了作品呈現與觀眾互動。影片時長1分36秒，整個製作流程包含後期剪輯。",
+        "en": "This video was created for the artwork WHAT YOU SEE IS WHAT YOU EAT exhibited in \"Future Tense\" at the Hong Kong Arts Centre, featuring the work's presentation and audience interaction. Duration: 1 minute 36 seconds.The production involved post-production editing."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "What You See Is What You Eat · Artwork Video",
+        "zh": "所見即所食 · 藝術品視頻"
+      },
+      "url": "https://www.youtube.com/watch?v=OQ-HIt0aOLU",
+      "image": "media/works/work-35-04.webp",
+      "gallery": [
+        "media/works/work-35-01.webp",
+        "media/works/work-35-02.webp",
+        "media/works/work-35-03.webp",
+        "media/works/work-35-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 35 頁 · Figma 圖層 20:45",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-37",
+      "title": {
+        "en": "Arts Itoya · Exhibition Video",
+        "zh": "伊東屋藝術中心 · 展覽視頻"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "為舉辦於日本九州佐賀縣武雄市伊東屋藝術中心的多媒體展覽所做的視頻， 包含了三個作品的呈現與觀眾互動。影片時長2分18秒，整個製作流程包含後期剪輯。",
+        "en": "This video was created for the multimedia exhibition held at Arts Itoya in Takeo City, Saga Prefecture, Kyushu, Japan. It features the presentation of three artworks and audience interaction. Duration: 2 minutes 18 seconds. The production process involved post-production editing."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Arts Itoya · Exhibition Video",
+        "zh": "伊東屋藝術中心 · 展覽視頻"
+      },
+      "url": "https://www.youtube.com/watch?v=kf9dRUz1Ik8",
+      "image": "media/works/work-37-04.webp",
+      "gallery": [
+        "media/works/work-37-01.webp",
+        "media/works/work-37-02.webp",
+        "media/works/work-37-03.webp",
+        "media/works/work-37-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 37 頁 · Figma 圖層 20:63",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-38",
+      "title": {
+        "en": "Down to the Holograph · Artwork Video",
+        "zh": "直至全息 · 藝術品視頻"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "本視頻為意大利多米切拉文化工廠的「多米切拉藝術節」參展作品《直至全息》所 製作，記錄了作品的現場呈現及觀眾互動過程。影片時長2分01秒，整個製作流程包含後期剪輯。",
+        "en": "This video was created for the artwork DOWN TO THE HOLOGRAPH, exhibited by Kulturfactory Domicella, Italy, as part of Domicella Festival. The video documents the presentation of the artwork and its interaction with the audience. Duration: 2 minutes 1 second. The production process involved post-production editing."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Down to the Holograph · Artwork Video",
+        "zh": "直至全息 · 藝術品視頻"
+      },
+      "url": "https://www.youtube.com/watch?v=ePoZFY7qrLs",
+      "image": "media/works/work-38-01.webp",
+      "gallery": [
+        "media/works/work-38-02.webp",
+        "media/works/work-38-03.webp",
+        "media/works/work-38-04.webp",
+        "media/works/work-38-05.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 38 頁 · Figma 圖層 20:72",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "3:2",
+        "fit": "cover"
       }
     }
   ],
@@ -184,16 +1446,16 @@
         "zh": "香港城市大學 · 創意媒體學院"
       },
       "description": {
-        "en": "Former position with the Studio for Narrative Spaces, supporting exhibition production, visual documentation and research.",
-        "zh": "現已離任。曾於 Studio for Narrative Spaces 參與展覽製作、影像記錄及研究支援。"
+        "en": "Former research assistant at the Studio for Narrative Spaces.\nPlanned and documented exhibitions, made GenAI-assisted videos and publicity graphics, and developed exhibition layout prototypes.\nPrepared Arts Development Council funding applications, budgets and reimbursements. Coordinated artist and venue requirements, contracts, transport, installation and deinstallation.\nMaintained exhibition websites and the department’s camera, video and electronic equipment.",
+        "zh": "曾任 Studio for Narrative Spaces 全職研究助理，已於 2026 年 10 月離任。\n策劃與記錄展覽及藝術活動，製作生成式 AI 影像、宣傳物料與展覽佈局原型。\n對接香港藝術發展局的資助申請，處理預算、報銷及統計。協調場地、藝術家、合約、作品運輸及佈撤展。\n設計維護展覽資訊網站，管理攝影、攝像及電子設備。"
       },
-      "url": "https://www.scm.cityu.edu.hk/people/staff",
+      "url": "",
       "draft": false
     },
     {
       "id": "cafa-mfa",
       "kind": "education",
-      "date": "2021–2024",
+      "date": "2021.09 – 2024.06",
       "title": {
         "en": "Master’s degree in Fine Arts",
         "zh": "美術學碩士"
@@ -203,8 +1465,8 @@
         "zh": "中央美術學院，北京"
       },
       "description": {
-        "en": "",
-        "zh": ""
+        "en": "Average mark: 85.28/100",
+        "zh": "平均分數 85.28/100"
       },
       "url": "",
       "draft": false
@@ -212,7 +1474,7 @@
     {
       "id": "cafa-bfa",
       "kind": "education",
-      "date": "2017–2021",
+      "date": "2017.09 – 2021.06",
       "title": {
         "en": "Bachelor’s degree in Fine Arts",
         "zh": "美術學學士"
@@ -222,11 +1484,182 @@
         "zh": "中央美術學院，北京"
       },
       "description": {
-        "en": "",
-        "zh": ""
+        "en": "Average mark: 86.97/100",
+        "zh": "平均分數 86.97/100"
       },
       "url": "",
       "draft": false
+    },
+    {
+      "id": "cyber-self-portrait",
+      "kind": "project",
+      "date": "2026.06.14",
+      "title": {
+        "en": "GenAI Cyber Self-Portrait Workshop",
+        "zh": "張達利藝術展公共教育 GenAI 賽博自畫像工作坊"
+      },
+      "place": {
+        "en": "Shenzhen Museum of Contemporary Art and Urban Planning",
+        "zh": "深圳市當代藝術與城市規劃館"
+      },
+      "description": {
+        "en": "Workshop planning and instruction",
+        "zh": "工作坊策劃與導師"
+      },
+      "url": "",
+      "draft": false
+    },
+    {
+      "id": "schools-76th",
+      "kind": "project",
+      "date": "2025.10",
+      "title": {
+        "en": "School Library Workshops for the PRC’s 76th Anniversary",
+        "zh": "慶祝中華人民共和國成立 76 周年圖書館進校系列工作坊"
+      },
+      "place": {
+        "en": "Participating schools in Hong Kong",
+        "zh": "皇后山學校、馬鞍山中學、信禮小學"
+      },
+      "description": {
+        "en": "Workshop planning and instruction",
+        "zh": "工作坊策劃與導師"
+      },
+      "url": "",
+      "draft": false
+    },
+    {
+      "id": "reception-76th",
+      "kind": "project",
+      "date": "2025.10.09",
+      "title": {
+        "en": "Hong Kong Arts and Cultural Sector 76th National Day Reception",
+        "zh": "香港文化藝術界慶祝中華人民共和國成立 76 周年酒會"
+      },
+      "place": {
+        "en": "Pacific Place, Hong Kong",
+        "zh": "香港太古廣場"
+      },
+      "description": {
+        "en": "Art installation planning",
+        "zh": "藝術裝置策劃"
+      },
+      "url": "",
+      "draft": false
+    },
+    {
+      "id": "future-tense-cv",
+      "kind": "project",
+      "date": "2025.03.01–15",
+      "title": {
+        "en": "Future Tense",
+        "zh": "未來文化遺產"
+      },
+      "place": {
+        "en": "Hong Kong Arts Centre",
+        "zh": "香港藝術中心"
+      },
+      "description": {
+        "en": "Executive exhibition production, filming and editing, design and coordination",
+        "zh": "執行策展、影像拍攝與製作、宣傳與網站設計、協調聯絡"
+      },
+      "url": "https://scholars.cityu.edu.hk/en/publications/future-tense-a-groundbreaking-exploration-of-the-intangible-cultu/",
+      "draft": false
+    },
+    {
+      "id": "nonhumotion-cv",
+      "kind": "project",
+      "date": "2025.03.09",
+      "title": {
+        "en": "Nonhumotion",
+        "zh": "非人之感"
+      },
+      "place": {
+        "en": "Tai Kwun, Hong Kong",
+        "zh": "香港大館"
+      },
+      "description": {
+        "en": "Executive exhibition production, filming and editing, design and coordination",
+        "zh": "執行策展、影像拍攝與製作、宣傳與網站設計、協調聯絡"
+      },
+      "url": "https://scholars.cityu.edu.hk/en/publications/nonhumotion-participatory-art-for-climate-action/",
+      "draft": false
+    },
+    {
+      "id": "dreamscaping-cv",
+      "kind": "project",
+      "date": "2024.10.15–19",
+      "title": {
+        "en": "Dreamscaping",
+        "zh": ""
+      },
+      "place": {
+        "en": "Fringe Club, Hong Kong",
+        "zh": "香港藝穗會"
+      },
+      "description": {
+        "en": "Exhibition technology planning and participating artist",
+        "zh": "展覽技術方案規劃及參展藝術家"
+      },
+      "url": "",
+      "draft": false
+    },
+    {
+      "id": "taoxichuan-cv",
+      "kind": "project",
+      "date": "2022.03–07",
+      "title": {
+        "en": "New Youth",
+        "zh": "新青年"
+      },
+      "place": {
+        "en": "Taoxichuan Art Museum, Jingdezhen",
+        "zh": "景德鎮陶溪川美術館"
+      },
+      "description": {
+        "en": "Executive exhibition production, filming and editing",
+        "zh": "執行策展、影像拍攝與製作"
+      },
+      "url": "",
+      "draft": false
+    },
+    {
+      "id": "technical-skills",
+      "kind": "skills",
+      "date": "",
+      "title": {
+        "en": "Creative and technical skills",
+        "zh": "創作與技術"
+      },
+      "place": {
+        "en": "",
+        "zh": ""
+      },
+      "draft": false,
+      "url": "",
+      "description": {
+        "en": "Oil painting and realist drawing. Photography, video production and post-production with Premiere Pro and Final Cut Pro. Photoshop, Stable Diffusion and generative AI tools. Cinema 4D, SketchUp, Autodesk Fusion 360 and ZBrush. Microsoft Office, Codex and Claude Code.",
+        "zh": "油畫、寫實繪畫、攝影、攝像與後期製作。Adobe Premiere Pro、Final Cut Pro、Adobe Photoshop、Stable Diffusion、Cinema 4D、SketchUp、Autodesk Fusion 360、ZBrush、Microsoft Office、Codex、Claude Code。"
+      }
+    },
+    {
+      "id": "spoken-languages",
+      "kind": "skills",
+      "date": "",
+      "title": {
+        "en": "Languages",
+        "zh": "語言"
+      },
+      "place": {
+        "en": "",
+        "zh": ""
+      },
+      "draft": false,
+      "url": "",
+      "description": {
+        "en": "Mandarin (native), English (conversational), Cantonese (listening comprehension).",
+        "zh": "普通話（母語）、英語（日常溝通）、粵語（聆聽）。"
+      }
     }
   ],
   "credits": [
@@ -435,6 +1868,90 @@
         }
       ],
       "draft": false
+    },
+    {
+      "id": "cafa-award-1",
+      "title": {
+        "en": "Graduate Academic Scholarship · Half Award",
+        "zh": "碩士研究生學業獎學金半獎"
+      },
+      "kind": "award",
+      "year": "2021–2022",
+      "venue": {
+        "en": "Central Academy of Fine Arts",
+        "zh": "中央美術學院"
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "url": "",
+      "cityu": false,
+      "sources": [],
+      "draft": false
+    },
+    {
+      "id": "cafa-award-2",
+      "title": {
+        "en": "Comprehensive Scholarship · Second Class",
+        "zh": "學年綜合獎學金二等獎"
+      },
+      "kind": "award",
+      "year": "2019–2020",
+      "venue": {
+        "en": "Central Academy of Fine Arts",
+        "zh": "中央美術學院"
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "url": "",
+      "cityu": false,
+      "sources": [],
+      "draft": false
+    },
+    {
+      "id": "cafa-award-3",
+      "title": {
+        "en": "Comprehensive Scholarship · Third Class",
+        "zh": "學年綜合獎學金三等獎"
+      },
+      "kind": "award",
+      "year": "2018–2019",
+      "venue": {
+        "en": "Central Academy of Fine Arts",
+        "zh": "中央美術學院"
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "url": "",
+      "cityu": false,
+      "sources": [],
+      "draft": false
+    },
+    {
+      "id": "cafa-award-4",
+      "title": {
+        "en": "Outstanding Social Work Award",
+        "zh": "學年社會工作優秀獎"
+      },
+      "kind": "award",
+      "year": "2018–2019",
+      "venue": {
+        "en": "Central Academy of Fine Arts",
+        "zh": "中央美術學院"
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "url": "",
+      "cityu": false,
+      "sources": [],
+      "draft": false
     }
   ],
   "archive": [
@@ -478,5 +1995,27 @@
       "draft": false
     }
   ],
-  "tags": []
+  "tags": [
+    {
+      "id": "artwork",
+      "title": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      }
+    },
+    {
+      "id": "graphic",
+      "title": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      }
+    },
+    {
+      "id": "video",
+      "title": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      }
+    }
+  ]
 }

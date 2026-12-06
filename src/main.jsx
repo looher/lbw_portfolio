@@ -13,9 +13,9 @@ const languages = {
   zhHans: { label:'简体中文', tag:'zh-Hans' },
 };
 const dictionary = {
-  en: { all:'All', publication:'Publications', exhibition:'Exhibitions', talk:'Talks', workshop:'Workshops', award:'Awards', other:'Other', work:'Explore work', orcid:'ORCID profile', archive:'CityUHK records', back:'Back to top', close:'Close project', workPdf:'Portfolio PDF', cvPdf:'CV PDF', sample:'Sample project', artNote:'Concept image generated as a placeholder.', experience:'Experience', education:'Education', project:'Projects', showAll:'Show all', showLess:'Show fewer', tags:'Tags', role:'Role', contact:'Contact', noCredits:'There are no records in this category.', noWork:'No published projects yet.', skip:'Skip to content', view:'Open project', cv:'View CV', links:'Sources', empty:'No entries yet', home:'Home', language:'Language', navigation:'Main navigation', pageTitle:'Portfolio & CV' },
-  zh: { all:'全部', publication:'論文', exhibition:'展覽', talk:'講座', workshop:'工作坊', award:'獎項', other:'其他', work:'瀏覽作品', orcid:'ORCID 檔案', archive:'城大成果', back:'返回頂部', close:'關閉作品', workPdf:'作品集 PDF', cvPdf:'履歷 PDF', sample:'作品示例', artNote:'此圖為生成的示例圖。', experience:'工作經歷', education:'教育經歷', project:'項目經歷', showAll:'顯示全部', showLess:'收起', tags:'標籤', role:'參與角色', contact:'聯絡', noCredits:'此分類暫無記錄。', noWork:'暫無已發佈作品。', skip:'跳至主要內容', view:'打開作品', cv:'查看履歷', links:'來源', empty:'暫無條目', home:'首頁', language:'語言', navigation:'主要導覽', pageTitle:'作品集與履歷' },
-  zhHans: { all:'全部', publication:'论文', exhibition:'展览', talk:'讲座', workshop:'工作坊', award:'奖项', other:'其他', work:'浏览作品', orcid:'ORCID 档案', archive:'城大成果', back:'返回顶部', close:'关闭作品', workPdf:'作品集 PDF', cvPdf:'简历 PDF', sample:'作品示例', artNote:'此图为生成的示例图。', experience:'工作经历', education:'教育经历', project:'项目经历', showAll:'显示全部', showLess:'收起', tags:'标签', role:'参与角色', contact:'联系', noCredits:'此分类暂无记录。', noWork:'暂无已发布作品。', skip:'跳至主要内容', view:'打开作品', cv:'查看简历', links:'来源', empty:'暂无条目', home:'首页', language:'语言', navigation:'主要导航', pageTitle:'作品集与简历' },
+  en: { all:'All', publication:'Publications', exhibition:'Exhibitions', talk:'Talks', workshop:'Workshops', award:'Awards', other:'Other', work:'Explore work', orcid:'ORCID profile', archive:'CityUHK records', back:'Back to top', close:'Close project', workPdf:'Portfolio PDF', cvPdf:'CV PDF', sample:'Sample project', artNote:'Concept image generated as a placeholder.', experience:'Experience', education:'Education', project:'Projects', showAll:'Show all', showLess:'Show fewer', tags:'Tags', role:'Role', contact:'Contact', noCredits:'There are no records in this category.', noWork:'No published projects yet.', skip:'Skip to content', view:'Open project', cv:'View CV', links:'Sources', empty:'No entries yet', home:'Home', language:'Language', navigation:'Main navigation', pageTitle:'Portfolio & CV', skills:'Skills & languages', image:'Image', images:'Preview images', previousImage:'Previous image', nextImage:'Next image' },
+  zh: { all:'全部', publication:'論文', exhibition:'展覽', talk:'講座', workshop:'工作坊', award:'獎項', other:'其他', work:'瀏覽作品', orcid:'ORCID 檔案', archive:'城大成果', back:'返回頂部', close:'關閉作品', workPdf:'作品集 PDF', cvPdf:'履歷 PDF', sample:'作品示例', artNote:'此圖為生成的示例圖。', experience:'工作經歷', education:'教育經歷', project:'項目經歷', showAll:'顯示全部', showLess:'收起', tags:'標籤', role:'參與角色', contact:'聯絡', noCredits:'此分類暫無記錄。', noWork:'暫無已發佈作品。', skip:'跳至主要內容', view:'打開作品', cv:'查看履歷', links:'來源', empty:'暫無條目', home:'首頁', language:'語言', navigation:'主要導覽', pageTitle:'作品集與履歷', skills:'技能與語言', image:'圖片', images:'預覽圖片', previousImage:'上一張圖片', nextImage:'下一張圖片' },
+  zhHans: { all:'全部', publication:'论文', exhibition:'展览', talk:'讲座', workshop:'工作坊', award:'奖项', other:'其他', work:'浏览作品', orcid:'ORCID 档案', archive:'城大成果', back:'返回顶部', close:'关闭作品', workPdf:'作品集 PDF', cvPdf:'简历 PDF', sample:'作品示例', artNote:'此图为生成的示例图。', experience:'工作经历', education:'教育经历', project:'项目经历', showAll:'显示全部', showLess:'收起', tags:'标签', role:'参与角色', contact:'联系', noCredits:'此分类暂无记录。', noWork:'暂无已发布作品。', skip:'跳至主要内容', view:'打开作品', cv:'查看简历', links:'来源', empty:'暂无条目', home:'首页', language:'语言', navigation:'主要导航', pageTitle:'作品集与简历', skills:'技能与语言', image:'图片', images:'预览图片', previousImage:'上一张图片', nextImage:'下一张图片' },
 };
 
 function External({ href, children, ...props }) {
@@ -35,85 +35,86 @@ function Mark({ art = false }) {
   return <svg viewBox="0 0 100 90" focusable="false" aria-hidden="true" className={art ? 'mark-svg' : 'brand-mark'}><path d={markPath} /></svg>;
 }
 
-function HeroArt({ edit, motion }) {
-  const panel = useRef(null);
-  const art = useRef(null);
-  useEffect(() => {
-    const query = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-    if (!motion || previewMode || !query.matches) return;
-    const node = panel.current;
-    let disposed = false;
-    let cleanup;
-    import('gsap').then(({ gsap }) => {
-      if (disposed) return;
-      const context = gsap.context(() => {
-        const moveX = gsap.quickTo(art.current, 'x', { duration:.65, ease:'power3.out' });
-        const moveY = gsap.quickTo(art.current, 'y', { duration:.65, ease:'power3.out' });
-        gsap.from(art.current, { opacity:.3, y:9, duration:.65, ease:'power2.out', clearProps:'opacity', immediateRender:false });
-        const move = (event) => {
-          const rect = node.getBoundingClientRect();
-          moveX(((event.clientX - rect.left) / rect.width - .5) * 15);
-          moveY(((event.clientY - rect.top) / rect.height - .5) * 12);
-        };
-        const leave = () => { moveX(0); moveY(0); };
-        node.addEventListener('pointermove', move);
-        node.addEventListener('pointerleave', leave);
-        return () => {
-          node.removeEventListener('pointermove', move);
-          node.removeEventListener('pointerleave', leave);
-        };
-      }, node);
-      cleanup = () => context.revert();
-    }).catch(() => {});
-    return () => { disposed = true; cleanup?.(); };
-  }, [motion]);
-  return <div className="hero-art" ref={panel} {...edit('heroMark')}>
-    <span className="corner corner-tl" /><span className="corner corner-tr" /><span className="corner corner-bl" /><span className="corner corner-br" />
-    <div ref={art} className="mark-layers"><div className="mark-shadow one"><Mark art /></div><div className="mark-shadow two"><Mark art /></div><div className="mark-main"><Mark art /></div></div>
-  </div>;
+function HeroArt({ edit, item, lang }) {
+  const image = safeURL(item?.image, 'image');
+  return <figure className="hero-art" {...edit('heroMark')}>
+    {image ? <>
+      <div className="hero-image"><img src={image} alt={localized(item.alt,lang)} fetchPriority="high" decoding="async" /></div>
+      <figcaption className="mono"><span>{localized(item.title,lang)}</span><span>{item.year}</span></figcaption>
+    </> : <div className="hero-image hero-image-empty"><Mark art /></div>}
+  </figure>;
 }
 
-function Tags({ ids, data, lang }) {
-  const tags = (data.tags ?? []).filter(({ id }) => ids?.includes(id));
+function Tags({ ids, data, lang, excludeLabel }) {
+  const tags = (data.tags ?? []).filter(({ id, title }) => ids?.includes(id) && localized(title,lang) !== excludeLabel);
   return tags.length ? <ul className="record-tags">{tags.map((tag) => <li key={tag.id}>{localized(tag.title,lang)}</li>)}</ul> : null;
 }
 
 function Project({ item, data, lang, t }) {
   const l = (field) => localized(item[field], lang);
   const [open, setOpen] = useState(false);
+  const [activeImage, setActiveImage] = useState(0);
+  const [hasSwitched, setHasSwitched] = useState(false);
+  const [reveal, setReveal] = useState(false);
+  const frameRef = useRef(null);
   const layout = { ...newProjectLayout(), ...item.layout };
   const edit = (part) => elementProps(`projects.${item.id}.${part}`, data);
   const imageProps = edit('image');
   const titleProps = edit('title');
-  const image = safeURL(item.image, 'image');
-  const details = [l('category'), item.year].filter(Boolean).join(' / ');
+  const frames = [...new Set([item.image, ...(item.gallery ?? [])].map((path) => safeURL(path,'image')).filter(Boolean))];
+  const current = activeImage < frames.length ? activeImage : 0;
   const title = l('title') || t.empty;
+  const details = [l('category'), item.year].filter(Boolean).join(' / ');
   const ratio = ['3:2','4:3','1:1','16:9','3:4'].includes(layout.ratio) ? layout.ratio.replace(':',' / ') : '3 / 2';
+  const radius = cssNumber(layout.radius,0,40) ?? cssNumber(data.theme.imageRadius,0,40) ?? 8;
+  const alt = (index) => index === 0 && l('alt') ? l('alt') : `${title} · ${t.image} ${index + 1}`;
+  const step = (offset) => {
+    setHasSwitched(true);
+    setActiveImage((value) => ((value < frames.length ? value : 0) + offset + frames.length) % frames.length);
+  };
+
+  useEffect(() => {
+    if (data.theme.motion === false || previewMode || !frameRef.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setReveal(true);
+      observer.disconnect();
+    }, { threshold:.16 });
+    observer.observe(frameRef.current);
+    return () => observer.disconnect();
+  }, [data.theme.motion]);
+
   return <Dialog open={open} onOpenChange={setOpen}>
     <article className={`project ${layout.order === 'title-first' ? 'title-first' : ''} ${layout.span === 'full' ? 'project-wide' : ''}`} {...edit('row')}>
       <DialogTrigger asChild>
-        <button className="project-trigger" type="button" aria-label={`${t.view} · ${title}`}>
-          <div className="project-frame" {...imageProps} style={{
-            '--image-width': `${cssNumber(layout.width,30,100) ?? 100}%`,
-            '--image-x': `${cssNumber(layout.x,0,100) ?? 50}%`, '--image-y': `${cssNumber(layout.y,0,100) ?? 50}%`,
-            '--image-fit': layout.fit === 'contain' ? 'contain' : 'cover',
-            '--image-zoom': (cssNumber(layout.zoom,100,180) ?? 100) / 100, '--image-ratio': ratio,
-            justifySelf: ['start','center','end'].includes(layout.align) ? layout.align : 'start', ...imageProps.style,
-          }}>
-            {image ? <img src={image} alt={l('alt')} decoding="async" /> : <div className="empty-image" aria-hidden="true"><Mark art /></div>}
-            {item.placeholder && <span className="sample-label mono">{t.sample}</span>}
-          </div>
-          <div className="project-caption" {...edit('meta')} style={{ textAlign:layout.titleAlign, ...edit('meta').style }}>
-            <div><div className="mono project-meta">{details}</div><h3 {...titleProps} style={{ '--project-title-size': cssNumber(layout.titleSize,14,90) ? `${layout.titleSize}px` : undefined, '--project-title-color':validColor(layout.titleColor), ...titleProps.style }}>{title}</h3><Tags ids={item.tagIds} data={data} lang={lang} /></div>
-            <span className="project-arrow"><ArrowUpRight size={19} aria-hidden="true" /></span>
-          </div>
-        </button>
+        <button className="project-trigger" type="button" aria-label={`${t.view} · ${title}`} />
       </DialogTrigger>
+      <div className="project-frame" {...imageProps} ref={frameRef} data-revealed={reveal || undefined} style={{
+        '--image-width': `${cssNumber(layout.width,30,100) ?? 100}%`,
+        '--image-x': `${cssNumber(layout.x,0,100) ?? 50}%`, '--image-y': `${cssNumber(layout.y,0,100) ?? 50}%`,
+        '--image-fit': layout.fit === 'contain' ? 'contain' : 'cover',
+        '--image-zoom': (cssNumber(layout.zoom,100,180) ?? 100) / 100,
+        '--image-ratio': ratio, '--project-radius': `${radius}px`,
+        justifySelf: ['start','center','end'].includes(layout.align) ? layout.align : 'start', ...imageProps.style,
+      }}>
+        <div className="project-media-clip">
+          {frames.length ? <img key={frames[current]} className={hasSwitched ? 'project-slide' : undefined} src={frames[current]} alt={alt(current)} loading={current === 0 ? 'lazy' : 'eager'} decoding="async" /> : <div className="empty-image" aria-hidden="true"><Mark art /></div>}
+          {item.placeholder && <span className="sample-label mono">{t.sample}</span>}
+        </div>
+        {frames.length > 1 && <div className="preview-controls" role="group" aria-label={`${title} · ${t.images}`}>
+          <button type="button" className="preview-arrow" aria-label={t.previousImage} onClick={() => step(-1)}><ArrowLeft size={18} strokeWidth={1.65} aria-hidden="true" /></button>
+          <button type="button" className="preview-arrow" aria-label={t.nextImage} onClick={() => step(1)}><ArrowRight size={18} strokeWidth={1.65} aria-hidden="true" /></button>
+          <span className="visually-hidden" aria-live="polite">{t.image} {current + 1} / {frames.length}</span>
+        </div>}
+      </div>
+      <div className="project-caption" {...edit('meta')} style={{ textAlign:layout.titleAlign, ...edit('meta').style }}>
+        <div><div className="mono project-meta">{details}</div><h3 {...titleProps} style={{ '--project-title-size': cssNumber(layout.titleSize,14,90) ? `${layout.titleSize}px` : undefined, '--project-title-color':validColor(layout.titleColor), ...titleProps.style }}>{title}</h3><Tags ids={item.tagIds} data={data} lang={lang} excludeLabel={l('category')} /></div>
+        <span className="project-arrow"><ArrowUpRight size={19} aria-hidden="true" /></span>
+      </div>
     </article>
-    <DetailDialog title={title} description={l('summary')} closeText={t.close}>
+    <DetailDialog title={title} description={l('summary')} closeText={t.close} imageRadius={radius} motion={data.theme.motion !== false}>
       {(details || l('role')) && <p className="mono detail-meta">{[details, l('role') && `${t.role} · ${l('role')}`].filter(Boolean).join('   /   ')}</p>}
-      {image && <figure><img src={image} alt={l('alt')} />{item.placeholder && <figcaption>{t.artNote}</figcaption>}</figure>}
-      {item.gallery?.map((path, index) => safeURL(path, 'image') && <figure key={`${index}-${path.slice(-22)}`}><img loading="lazy" src={safeURL(path, 'image')} alt={`${title} · ${index + 1}`} /></figure>)}
+      {frames.map((src,index) => <figure key={src}><img loading={index === 0 ? 'eager' : 'lazy'} src={src} alt={alt(index)} />{index === 0 && item.placeholder && <figcaption>{t.artNote}</figcaption>}</figure>)}
       <External href={item.url} className="inline-link">{t.links} <ArrowUpRight size={15} /></External>
     </DetailDialog>
   </Dialog>;
@@ -141,6 +142,7 @@ function Site({ data, interactive }) {
   const categories = kinds.filter((kind) => credits.some((item) => item.kind === kind));
   const filtered = credits.filter((item) => !categories.includes(filter) || item.kind === filter);
   const projects = publicItems(data.projects);
+  const heroProject = projects.find(({ id }) => id === data.theme.heroProject);
   const usedTags = (data.tags ?? []).filter((tag) => projects.some((item) => item.tagIds?.includes(tag.id)));
   const activeWork = usedTags.some((tag) => tag.id === workFilter) ? workFilter : 'all';
   const matchingProjects = projects.filter((item) => activeWork === 'all' || item.tagIds?.includes(activeWork));
@@ -159,7 +161,28 @@ function Site({ data, interactive }) {
     const sync = () => setSelected(location.hash.slice(1));
     sync();
     window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
+    const mainSections = [...document.querySelectorAll('main > section')];
+    let frame = 0;
+    const update = () => {
+      const line = window.innerHeight * .24;
+      const current = mainSections.find((section) => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top <= line && bounds.bottom > line;
+      });
+      setSelected(current?.id ?? '');
+      frame = 0;
+    };
+    const queueUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', queueUpdate, { passive:true });
+    window.addEventListener('resize', queueUpdate);
+    return () => {
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('scroll', queueUpdate);
+      window.removeEventListener('resize', queueUpdate);
+      cancelAnimationFrame(frame);
+    };
   }, []);
   useEffect(() => {
     if (!previewMode) return;
@@ -190,7 +213,7 @@ function Site({ data, interactive }) {
   const content = {
     work:<section className="section section-work" id="work" {...edit('workSection')}>
       <div className="section-heading"><h2 {...edit('workHeading')}>{copy('work')}</h2><DocumentLink href={data.links.portfolioPdf} title="Portfolio.pdf">{t.workPdf}</DocumentLink></div>
-      {usedTags.length > 0 && <ToggleGroup className="credit-filters" type="single" value={activeWork} onValueChange={(value) => { if (value) { setWorkFilter(value); setShowWork(false); } }} aria-label={t.tags} {...edit('workFilter')}>
+      {usedTags.length > 0 && <ToggleGroup className="credit-filters work-filters" type="single" value={activeWork} onValueChange={(value) => { if (value) { setWorkFilter(value); setShowWork(false); } }} aria-label={t.tags} {...edit('workFilter')}>
         <ToggleGroupItem className="filter" value="all">{t.all}</ToggleGroupItem>
         {usedTags.map((tag) => <ToggleGroupItem key={tag.id} className="filter" value={tag.id}>{localized(tag.title,lang)}</ToggleGroupItem>)}
       </ToggleGroup>}
@@ -203,7 +226,7 @@ function Site({ data, interactive }) {
     cv:<section className="section section-cv" id="cv" {...edit('cvSection')}>
       <div className="section-heading"><h2 {...edit('cvHeading')}>{copy('cv')}</h2><DocumentLink href={data.links.cvPdf} title="CV.pdf">{t.cvPdf}</DocumentLink></div>
       <div className="timeline" {...edit('cvList')}>
-        {['experience','education','project'].map((kind) => {
+        {['experience','education','project','skills'].map((kind) => {
           const rows = publicItems(data.timeline).filter((item) => item.kind === kind);
           if (!rows.length) return null;
           return <div className="timeline-block" key={kind}><h3 className="mono timeline-label">{t[kind]}</h3><div>
@@ -249,7 +272,7 @@ function Site({ data, interactive }) {
     </section>,
   };
 
-  return <div className={`site ${previewMode ? 'editing' : ''} ${data.theme.motion === false ? 'motion-off' : ''}`} style={siteVariables(data.theme)} data-selected-edit-key={selected || undefined} onClickCapture={selectElement}>
+  return <div className={`site ${previewMode ? (interactive ? 'editing-interactive' : 'editing') : ''} ${data.theme.motion === false ? 'motion-off' : ''}`} style={siteVariables(data.theme)} data-selected-edit-key={selected || undefined} onClickCapture={selectElement}>
     {previewMode && selected && /^[\w.-]+$/.test(selected) && <style>{`.editing [data-edit-key="${selected}"]{outline:2px solid var(--accent);outline-offset:2px}`}</style>}
     <a className="skip" href="#main">{t.skip}</a>
     <header className="topbar" id="top">
@@ -279,7 +302,7 @@ function Site({ data, interactive }) {
             <External href={data.links.orcid} className="orcid-link">ORCID <ArrowUpRight size={15} aria-hidden="true" /></External>
           </div>
         </div>
-        <HeroArt edit={edit} motion={data.theme.motion !== false} />
+        <HeroArt edit={edit} item={heroProject} lang={lang} />
       </section>
       <Separator className="hero-rule" />
       {actualSections.map((id) => <React.Fragment key={id}>{content[id]}</React.Fragment>)}

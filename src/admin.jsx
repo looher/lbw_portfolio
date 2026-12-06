@@ -102,11 +102,13 @@ function Appearance({ data, set, selection, choose, move, status }) {
     <div className="field-grid">
       <Field label="標題字體" value={data.theme.heading} change={(value) => set(['theme','heading'],value)} options={Object.entries(fonts)} />
       <Field label="內文字體" value={data.theme.body} change={(value) => set(['theme','body'],value)} options={Object.entries(fonts)} />
+      <Field label="預設圖片圓角（px）" type="number" min={0} max={40} value={data.theme.imageRadius ?? 8} change={(value) => set(['theme','imageRadius'],value)} />
       <Field label="全站最大寬度（px）" type="number" min={860} max={1960} value={data.theme.maxWidth} change={(value) => set(['theme','maxWidth'],value)} />
       <Field label="作品初始顯示數（0 為全部）" type="number" min={0} max={250} value={data.theme.workLimit} change={(value) => set(['theme','workLimit'],value)} />
       <Field label="成果初始顯示數（0 為全部）" type="number" min={0} max={250} value={data.theme.creditLimit} change={(value) => set(['theme','creditLimit'],value)} />
       <Field label="桌面作品欄寬" value={data.theme.columns} change={(value) => set(['theme','columns'],value)} options={[[ 'asymmetric','左寬右窄'],['equal','等寬']]} />
     </div>
+    <Field label="首屏作品圖" value={data.theme.heroProject ?? ''} change={(value) => set(['theme','heroProject'],value)} options={[[ '', '個人標誌'], ...data.projects.filter((item) => !item.draft && item.image).map((item) => [item.id,localized(item.title,'zh')])]} />
     <Check label="啟用細節動效" checked={data.theme.motion !== false} change={(value) => set(['theme','motion'],value)} />
     <h3>區塊順序</h3>
     <div className="reorder-list">{data.sections.map((section,index) => <div key={section}><span>{localized(data.text[section], 'zh') || section}</span><OrderButtons index={index} length={data.sections.length} move={(offset) => move('sections',index,offset)} /></div>)}</div>
@@ -156,7 +158,7 @@ function ProjectFields({ item, change, status }) {
     <div className="field-grid">
       {[
         ['width','圖片寬度（%）',30,100],['x','圖片焦點 X（%）',0,100],['y','圖片焦點 Y（%）',0,100],
-        ['zoom','圖片倍率（%）',100,180],['titleSize','標題字級（px）',14,90],
+        ['zoom','圖片倍率（%）',100,180],['radius','圖片圓角（px）',0,40],['titleSize','標題字級（px）',14,90],
       ].map(([key,label,min,max]) => <Field key={key} label={label} value={layout[key]} change={(value) => setLayout(key,value)} type="number" min={min} max={max} />)}
       <Colors label="標題顏色" value={layout.titleColor} change={(value) => setLayout('titleColor',value)} />
       {[
@@ -188,7 +190,7 @@ function ItemFields({ kind, item, change, status }) {
   if (kind === 'projects') return <ProjectFields item={item} change={change} status={status} />;
   return <>
     {kind === 'timeline' && <>
-      <Field label="履歷類型" value={item.kind} options={[[ 'experience','工作經歷'],['education','教育經歷'],['project','項目經歷']]} change={(value) => change('kind',value)} />
+      <Field label="履歷類型" value={item.kind} options={[[ 'experience','工作經歷'],['education','教育經歷'],['project','項目經歷'],['skills','技能與語言']]} change={(value) => change('kind',value)} />
       <Field label="日期或期間" value={item.date} change={(value) => change('date',value)} />
       {text('place','機構')}{text('description','說明',true)}
     </>}

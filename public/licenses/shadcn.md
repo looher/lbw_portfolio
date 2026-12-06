@@ -13,7 +13,7 @@ The components in `src/components/ui.jsx` adapt the MIT-licensed shadcn/ui Radix
 | Input | [input.tsx](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/bases/radix/ui/input.tsx) | Form inputs |
 | Switch | [switch.tsx](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/bases/radix/ui/switch.tsx) | Editor and preview switches |
 
-The active mark uses GSAP. UI icons use Lucide. Instrument Serif, DM Sans and IBM Plex Mono are distributed under the SIL Open Font License. The built output includes the license notices.
+UI icons use Lucide. Simplified Chinese fallback uses OpenCC.js. Instrument Serif, DM Sans and IBM Plex Mono are distributed under the SIL Open Font License. The built output includes the license notices.
 
 ## shadcn/ui license
 

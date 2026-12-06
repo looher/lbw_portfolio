@@ -31,10 +31,10 @@ export function AccordionTrigger({ children, ...props }) {
   </AccordionPrimitive.Header>;
 }
 
-export function DetailDialog({ title, description, closeText, children, panelRef }) {
+export function DetailDialog({ title, description, closeText, children, panelRef, imageRadius, motion = true }) {
   return <DialogPrimitive.Portal>
-    <DialogPrimitive.Overlay data-slot="dialog-overlay" />
-    <DialogPrimitive.Content data-slot="dialog-content" aria-describedby={description ? undefined : null} ref={panelRef}>
+    <DialogPrimitive.Overlay data-slot="dialog-overlay" data-motion={motion ? undefined : 'off'} />
+    <DialogPrimitive.Content data-slot="dialog-content" data-motion={motion ? undefined : 'off'} style={{ '--project-radius': `${imageRadius ?? 8}px` }} aria-describedby={description ? undefined : null} ref={panelRef}>
       <DialogPrimitive.Title data-slot="dialog-title">{title}</DialogPrimitive.Title>
       {description && <DialogPrimitive.Description>{description}</DialogPrimitive.Description>}
       {children}
