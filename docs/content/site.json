@@ -79,6 +79,48 @@
   ],
   "projects": [
     {
+      "id": "figma-14",
+      "title": {
+        "en": "I Can Neither Turn Back the Waves nor Blur the Shore",
+        "zh": "我沒法使海浪回頭，也沒法使海浪模糊"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2024",
+      "summary": {
+        "zh": "單屏4k視頻4分55秒。本視頻意圖通過人工智能生成的熱感圖像，呈現不同主體之間的爭鬥與互動。 視頻主要分為三個部分，分別是野生動物、餐桌上的人和戰爭現場。圖像和人聲部分均由人工智能生成。",
+        "en": "A 4K single-channel video (4:55) made with AI-generated thermal imagery and voices. Its three sequences move between wildlife, people at a dining table, and scenes of war to examine conflict and interaction between subjects."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "I Can Neither Turn Back the Waves nor Blur the Shore",
+        "zh": "我沒法使海浪回頭，也沒法使海浪模糊"
+      },
+      "url": "https://youtu.be/babMWkH80FA?si=9qnA3BtL6YFMC-1t",
+      "image": "media/works/work-14-04.webp?src=figma",
+      "gallery": [
+        "media/works/work-14-01.webp?src=figma",
+        "media/works/work-14-02.webp?src=figma",
+        "media/works/work-14-03.webp?src=figma",
+        "media/works/work-14-05.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 14 頁 · Figma 圖層 34:28",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
       "id": "figma-15",
       "title": {
         "en": "Play It Again, For the Next Time",
@@ -154,48 +196,6 @@
       "draft": false,
       "placeholder": false,
       "notes": "作品集第 11 頁 · Figma 圖層 1:25",
-      "tagIds": [
-        "artwork"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-14",
-      "title": {
-        "en": "I Can Neither Turn Back the Waves nor Blur the Shore",
-        "zh": "我沒法使海浪回頭，也沒法使海浪模糊"
-      },
-      "category": {
-        "en": "Artworks",
-        "zh": "藝術作品"
-      },
-      "year": "2024",
-      "summary": {
-        "zh": "單屏4k視頻4分55秒。本視頻意圖通過人工智能生成的熱感圖像，呈現不同主體之間的爭鬥與互動。 視頻主要分為三個部分，分別是野生動物、餐桌上的人和戰爭現場。圖像和人聲部分均由人工智能生成。",
-        "en": "A 4K single-channel video (4:55) made with AI-generated thermal imagery and voices. Its three sequences move between wildlife, people at a dining table, and scenes of war to examine conflict and interaction between subjects."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "I Can Neither Turn Back the Waves nor Blur the Shore",
-        "zh": "我沒法使海浪回頭，也沒法使海浪模糊"
-      },
-      "url": "https://youtu.be/babMWkH80FA?si=9qnA3BtL6YFMC-1t",
-      "image": "media/works/work-14-04.webp?src=figma",
-      "gallery": [
-        "media/works/work-14-01.webp?src=figma",
-        "media/works/work-14-02.webp?src=figma",
-        "media/works/work-14-03.webp?src=figma",
-        "media/works/work-14-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 14 頁 · Figma 圖層 34:28",
       "tagIds": [
         "artwork"
       ],
