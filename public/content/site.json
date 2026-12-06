@@ -62,7 +62,7 @@
     "orcid": "https://orcid.org/0009-0001-9314-0373",
     "cvPdf": "downloads/bowen-liu-cv.pdf",
     "portfolioPdf": "downloads/bowen-liu-portfolio.pdf",
-    "contact": ""
+    "contact": "nfksq@hotmail.com"
   },
   "theme": {
     "paper": "#f5f5f5",
@@ -74,7 +74,7 @@
     "heading": "serif",
     "body": "sans",
     "maxWidth": 1512,
-    "columns": "adaptive",
+    "columns": "equal",
     "motion": true,
     "workLimit": 6,
     "creditLimit": 0,
@@ -357,16 +357,16 @@
         "zh": ""
       },
       "alt": {
-        "en": "The Owl Constellation Series",
-        "zh": "梟型座組畫"
+        "en": "",
+        "zh": ""
       },
       "url": "",
-      "image": "media/works/work-04-02.webp?src=figma",
+      "image": "media/works/work-04-03.webp",
       "gallery": [
-        "media/works/work-04-01.webp?src=figma",
-        "media/works/work-04-03.webp?src=figma",
-        "media/works/work-04-04.webp?src=figma",
-        "media/works/work-04-05.webp?src=figma"
+        "media/works/work-04-01.webp",
+        "media/works/work-04-02.webp",
+        "media/works/work-04-04.webp",
+        "media/works/work-04-05.webp"
       ],
       "draft": false,
       "placeholder": false,
