@@ -1,31 +1,54 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 
-export function useWorkGrid(gridRef, mode, itemKeys) {
-  useEffect(() => {
+export function useWorkGrid(gridRef, mode, itemKeys, customGap) {
+  useLayoutEffect(() => {
     const grid = gridRef.current;
     if (!grid || mode !== 'adaptive' || !window.ResizeObserver) return;
     const cards = [...grid.querySelectorAll(':scope > .project')];
     if (!cards.length) return;
-    const apply = (card, height) => {
-      const rows = Math.ceil((height + 32) / 4);
-      card.style.setProperty('--masonry-rows', rows);
+    const desktop = matchMedia('(min-width: 611px)');
+    const heights = new Map(cards.map((card) => [card, card.getBoundingClientRect().height]));
+    const placeCards = () => {
+      if (!desktop.matches) return;
+      const gap = Number.parseFloat(getComputedStyle(grid).rowGap) || 0;
+      const nextTop = [0, 0];
+      let column = 0;
+      for (const card of cards) {
+        const height = heights.get(card);
+        if (!height) continue;
+        const wide = card.classList.contains('project-wide');
+        const top = wide ? Math.max(...nextTop) : nextTop[column];
+        card.style.setProperty('--masonry-top', `${top}px`);
+        card.style.setProperty('--masonry-column', column + 1);
+        if (wide) {
+          nextTop.fill(top + height + gap);
+          column = 0;
+        } else {
+          nextTop[column] = top + height + gap;
+          column = 1 - column;
+        }
+      }
     };
     const observer = new ResizeObserver((entries) => {
       entries.forEach(({ target, borderBoxSize, contentRect }) => {
-        apply(target, borderBoxSize?.[0]?.blockSize ?? contentRect.height);
+        heights.set(target, borderBoxSize?.[0]?.blockSize ?? contentRect.height);
       });
+      placeCards();
     });
-    cards.forEach((card) => {
-      apply(card,card.offsetHeight);
-      observer.observe(card);
-    });
+    placeCards();
     grid.dataset.masonry = 'true';
+    cards.forEach((card) => observer.observe(card));
+    desktop.addEventListener('change',placeCards);
     return () => {
       observer.disconnect();
+      desktop.removeEventListener('change',placeCards);
       delete grid.dataset.masonry;
-      cards.forEach((card) => card.style.removeProperty('--masonry-rows'));
+      cards.forEach((card) => {
+        card.style.removeProperty('--masonry-top');
+        card.style.removeProperty('--masonry-column');
+      });
     };
-  }, [gridRef,mode,itemKeys]);
+  }, [gridRef,mode,itemKeys,customGap]);
 }
 
 export function useWorkLight(gridRef, enabled) {

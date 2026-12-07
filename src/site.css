@@ -216,8 +216,8 @@ html:has(.site.motion-off){scroll-behavior:auto}
 .adaptive-project .preview-thumbnails{order:-1;margin:0 0 12px}
 .adaptive-project .project-frame{overflow-anchor:none}
 @media(min-width:611px){
-  .projects-adaptive[data-masonry=true]{grid-auto-rows:4px;row-gap:0}
-  .projects-adaptive[data-masonry=true]>.project{grid-row-end:span var(--masonry-rows,60)}
+  .projects-adaptive[data-masonry=true]>.project{grid-row:1;margin-block-start:var(--masonry-top,0px)}
+  .projects-adaptive[data-masonry=true]>.project:not(.project-wide){grid-column:var(--masonry-column,1)}
 }
 @media(max-width:610px){.projects-adaptive{grid-template-columns:minmax(0,1fr)}}
 @media(pointer:coarse){.preview-thumbnails button{height:44px}}

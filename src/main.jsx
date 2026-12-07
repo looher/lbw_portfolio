@@ -288,7 +288,7 @@ function Site({ data, interactive }) {
   const workLimit = cssNumber(data.theme.workLimit,0,250) || matchingProjects.length;
   const visibleWorks = showWork ? matchingProjects : matchingProjects.slice(0,workLimit);
   const columnMode = ['asymmetric','equal'].includes(data.theme.columns) ? data.theme.columns : 'adaptive';
-  useWorkGrid(gridRef,columnMode,visibleWorks.map(({ id }) => id).join(','));
+  useWorkGrid(gridRef,columnMode,visibleWorks.map(({ id,layout }) => `${id}:${layout?.span ?? ''}`).join(','),data.elements?.workGrid?.gap);
   useWorkLight(gridRef,motion && (!previewMode || interactive));
   const creditLimit = cssNumber(data.theme.creditLimit,0,250) || filtered.length;
   const secondLang = lang === 'en' ? 'zh' : 'en';

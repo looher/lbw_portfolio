@@ -76,7 +76,7 @@
     "heading": "serif",
     "body": "sans",
     "maxWidth": 1512,
-    "columns": "equal",
+    "columns": "adaptive",
     "motion": true,
     "workLimit": 6,
     "creditLimit": 0,
