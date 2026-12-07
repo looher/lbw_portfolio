@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, ChevronDown, ChevronUp, Download, Monitor, Plus, RotateCw, Save, Smartphone, Tablet, Upload } from 'lucide-react';
 import { Button, Input, Switch, Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui.jsx';
-import { baseURL, bilingual, checkContent, contentURL, elementNames, localized, nameForElement, newProjectLayout, safeURL } from './shared.js';
+import { baseURL, bilingual, checkContent, contentURL, elementNames, localized, nameForElement, newProjectLayout, projectImages, safeURL } from './shared.js';
 import { clearAuthorization, draftStorage, hasSavedAuthorization, preparePublishing, publish, readAuthorization, ReleaseConflict, remoteContent, saveAuthorization, uploadToDraft, verifyAuthorization } from './publish.js';
 import { loadContent } from './shared.js';
 import './fonts.js';
@@ -82,7 +82,9 @@ function Identity({ data, set, status }) {
   return <>
     {Object.entries(textLabels).map(([key,label]) => <LocalizedField key={key} label={label} value={data.text[key]} change={(value) => set(['text',key],value)} multiline={key.includes('ntro')} />)}
     <Field label="ORCID 公開網址" value={data.links.orcid} change={(value) => set(['links','orcid'],value)} />
-    <Field label="聯絡網址或 mailto:" value={data.links.contact} change={(value) => set(['links','contact'],value)} />
+    <Field label="聯絡電郵" value={data.links.contact} change={(value) => set(['links','contact'],value)} />
+    <Field label="香港電話" value={data.links.phoneHK} change={(value) => set(['links','phoneHK'],value)} type="tel" />
+    <Field label="內地電話" value={data.links.phoneCN} change={(value) => set(['links','phoneCN'],value)} type="tel" />
     <h3>下載履歷</h3>
     <LocalizedField label="下載履歷按鈕文字" value={data.text.cvDownloadLabel} change={(value) => set(['text','cvDownloadLabel'],value)} />
     <FileField document value={data.links.cvPdf} change={(value) => set(['links','cvPdf'],value)} label="上傳履歷 PDF" status={status} />
@@ -153,37 +155,44 @@ function ProjectFields({ item, change, changeFields, status }) {
   const layout = { ...newProjectLayout(), ...item.layout };
   const setLayout = (field,value) => change('layout',{ ...layout,[field]:value });
   const text = (key,label,multiline) => <LocalizedField label={label} value={item[key]} change={(value) => change(key,value)} multiline={multiline} />;
-  const gallery = item.gallery ?? [];
+  const gallery = projectImages(item);
+  const updateGallery = (update) => changeFields((current) => {
+    const [gallery,image] = update(projectImages(current),current.image);
+    return { gallery,image,...(image !== current.image ? { alt:bilingual() } : {}) };
+  });
   const moveImage = (index,offset) => {
     const next = [...gallery];
     [next[index],next[index+offset]] = [next[index+offset],next[index]];
-    change('gallery',next);
+    updateGallery((_,cover) => [next,cover]);
   };
-  const makeCover = (index) => {
-    const next = [...gallery];
-    const [image] = next.splice(index,1);
-    if (item.image) next.splice(index,0,item.image);
-    changeFields({ image,gallery:next,alt:bilingual() });
-  };
+  const replaceCover = (value) => updateGallery((images,cover) => {
+    const next = cover ? images.map((image) => image === cover ? value : image) : [value,...images];
+    return [[...new Set(next.filter(Boolean))],value];
+  });
+  const removeImage = (value) => updateGallery((images,cover) => {
+    const next = images.filter((image) => image !== value);
+    return [next,value === cover ? next[0] ?? '' : cover];
+  });
   return <>
     {text('category','類別')}{text('summary','作品介紹',true)}{text('role','參與角色')}
     <Field label="年份" value={item.year} change={(value) => change('year',value)} />
     <Field label="作品或影片網址" value={item.url} change={(value) => change('url',value)} />
-    <FileField value={item.image} label="上傳封面" change={(value) => change('image',value)} status={status} />
+    <FileField value={item.image} label="上傳或替換封面" change={replaceCover} status={status} />
     {text('alt','封面替代文字')}
-    {gallery.length > 0 && <h4>作品圖片順序</h4>}
-    <div className="gallery-list">{gallery.map((value,index) => <div className="gallery-entry" key={index}>
+    {gallery.length > 0 && <h4>作品圖片順序（{gallery.length} 張）</h4>}
+    <div className="gallery-list">{gallery.map((value,index) => <div className="gallery-entry" key={value}>
       {safeURL(value,'image') && <img src={safeURL(value,'image')} alt={`圖集圖片 ${index+1}`} />}
       <div className="gallery-entry-order">
         <span>圖 {index+1}</span>
         <OrderButtons index={index} length={gallery.length} move={(offset) => moveImage(index,offset)} label={`圖 ${index+1}`} />
       </div>
       <div className="gallery-entry-actions">
-        <button type="button" className="text-button" aria-label={`設圖 ${index+1} 為封面`} onClick={() => makeCover(index)}>設為封面</button>
-        <button type="button" className="text-button" aria-label={`移除圖 ${index+1}`} onClick={() => change('gallery',gallery.filter((_,i) => i !== index))}>移除</button>
+        {value === item.image ? <span className="gallery-cover">封面</span>
+          : <button type="button" className="text-button" aria-label={`設圖 ${index+1} 為封面`} onClick={() => updateGallery((images,cover) => [images,images.includes(value) ? value : cover])}>設為封面</button>}
+        <button type="button" className="text-button" aria-label={`移除圖 ${index+1}`} onClick={() => removeImage(value)}>移除</button>
       </div>
     </div>)}</div>
-    <FileField label="上傳詳情圖集" append={(images) => change('gallery',[...(item.gallery ?? []),...images])} status={status} />
+    <FileField label="上傳作品圖片" append={(uploads) => updateGallery((images,cover) => [[...new Set([...images,...uploads])],cover || images[0] || uploads[0]])} status={status} />
     <Check label="標示為示例作品" checked={item.placeholder} change={(value) => change('placeholder',value)} />
     <h4>作品排版</h4>
     <div className="field-grid">
@@ -281,7 +290,9 @@ function Records({ kind, items, tags = [], set, move, status }) {
             set([kind,index,'tagIds'],event.target.checked ? [...previous,tag.id] : previous.filter((id) => id !== tag.id));
           }} />{localized(tag.title,'zh')}
         </label>)}</fieldset>}
-        <ItemFields kind={kind} item={item} change={(key,value) => set([kind,index,key],value)} changeFields={(fields) => set([kind,index],{ ...item,...fields })} status={status} />
+        <ItemFields kind={kind} item={item} change={(key,value) => set([kind,index,key],value)} changeFields={(update) => {
+          set([kind],(records) => records.map((entry) => entry.id === item.id ? { ...entry,...update(entry) } : entry));
+        }} status={status} />
         <button type="button" className="text-button delete" onClick={() => {
           if (window.confirm(`移除「${localized(item.title,'zh') || '未命名'}」？`)) set([kind],items.filter(({ id }) => id !== item.id));
         }}>移除條目</button>
@@ -467,7 +478,8 @@ function Editor() {
     setData((previous) => {
       const next = structuredClone(previous);
       const parent = path.slice(0,-1).reduce((obj,key) => (obj[key] ??= {}),next);
-      parent[path.at(-1)] = value;
+      const key = path.at(-1);
+      parent[key] = typeof value === 'function' ? value(parent[key]) : value;
       return next;
     });
     setDirty(true);

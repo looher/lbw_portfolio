@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Copy } from 'lucide-react';
 import { Button, DetailDialog, Dialog, DialogTrigger, Separator, ToggleGroup, ToggleGroupItem } from './components/ui.jsx';
-import { baseURL, cssNumber, elementProps, kinds, loadContent, localized, newProjectLayout, previewMode, publicItems, safeURL, sections, siteVariables, validColor } from './shared.js';
+import { baseURL, cssNumber, elementProps, kinds, loadContent, localized, newProjectLayout, previewMode, projectImages, publicItems, safeURL, sections, siteVariables, validColor } from './shared.js';
 import { useWorkGrid, useWorkLight } from './work-grid.js';
 import './fonts.js';
 import './site.css';
@@ -10,6 +11,11 @@ import './site.css';
 const markPath = 'M50 2 82 57H68L50 26 23 73h54l-4-7h14l11 19H2z';
 const imageFadeDuration = 420;
 const navLabels = { cv:'navCv', work:'navWork', credits:'navCredits' };
+const contactLabels = {
+  en: { title:'Contact', email:'Email', hk:'Hong Kong phone', cn:'Mainland China phone', copy:'Copy', copied:'Email copied', failed:'Select the address to copy it', close:'Close contact details' },
+  zh: { title:'聯絡方式', email:'電郵', hk:'香港電話', cn:'內地電話', copy:'複製', copied:'已複製電郵地址', failed:'請選取電郵地址並複製', close:'關閉聯絡方式' },
+  zhHans: { title:'联系方式', email:'邮箱', hk:'香港电话', cn:'内地电话', copy:'复制', copied:'邮箱已复制', failed:'请选择邮箱地址并复制', close:'关闭联系方式' },
+};
 const languages = {
   zhHans: { label:'简体中文', shortLabel:'简', tag:'zh-Hans' },
   zh: { label:'繁體中文', shortLabel:'繁', tag:'zh-Hant' },
@@ -26,6 +32,54 @@ function External({ href, children, ...props }) {
   if (!url) return null;
   const external = !url.startsWith('mailto:');
   return <a href={url} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} {...props}>{children}</a>;
+}
+
+function Contact({ links, lang, motion }) {
+  const t = contactLabels[lang];
+  const [copyStatus, setCopyStatus] = useState('');
+  const address = typeof links.contact === 'string' ? links.contact.trim().replace(/^mailto:/i,'').split('?')[0] : '';
+  const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address ?? '') ? address : '';
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopyStatus('copied');
+    } catch { setCopyStatus('failed'); }
+  };
+  const phones = [[t.hk,links.phoneHK],[t.cn,links.phoneCN]].filter(([,phone]) => typeof phone === 'string' && phone.trim());
+  if (!email && !phones.length) return null;
+  return <Dialog onOpenChange={() => setCopyStatus('')}>
+    <DialogTrigger asChild><button className="contact-trigger" type="button">{t.title}</button></DialogTrigger>
+    <DetailDialog title={t.title} closeText={t.close} motion={motion} className="contact-dialog" lang={languages[lang].tag}>
+      <dl className="contact-details">
+        {email && <div><dt>{t.email}</dt><dd><a href={`mailto:${email}`}>{email}</a>
+          <button className="copy-email" type="button" onClick={copyEmail}><Copy size={15} aria-hidden="true" />{t.copy}</button>
+        </dd></div>}
+        {phones.map(([label,number]) => <div key={label}><dt>{label}</dt><dd><a href={`tel:${number.replace(/[^\d+]/g,'')}`}>{number}</a></dd></div>)}
+      </dl>
+      <p className="contact-copy-status" role="status">{copyStatus && t[copyStatus]}</p>
+    </DetailDialog>
+  </Dialog>;
+}
+
+function useFilterFade(ref, motion) {
+  const transition = useRef(null);
+  useEffect(() => () => transition.current?.cancel(), []);
+  return async (apply) => {
+    const list = ref.current;
+    if (!list || !motion || matchMedia('(prefers-reduced-motion: reduce)').matches || !list.animate) {
+      transition.current?.cancel();
+      apply();
+      return;
+    }
+    const opacity = getComputedStyle(list).opacity;
+    transition.current?.cancel();
+    const fade = list.animate([{ opacity },{ opacity:0 }],{ duration:80,fill:'forwards' });
+    transition.current = fade;
+    try { await fade.finished; } catch { return; }
+    flushSync(apply);
+    fade.cancel();
+    transition.current = list.animate([{ opacity:0 },{ opacity:1 }],{ duration:140,easing:'ease-out' });
+  };
 }
 
 function DocumentLink({ href, children, title, ...props }) {
@@ -72,7 +126,7 @@ function PreviewThumbnail({ frame, atlas, onLoad }) {
 function Project({ item, data, lang, t }) {
   const l = (field) => localized(item[field], lang);
   const [open, setOpen] = useState(false);
-  const [activeImage, setActiveImage] = useState(0);
+  const [activeImage, setActiveImage] = useState(null);
   const [outgoingImage, setOutgoingImage] = useState(null);
   const imageRequest = useRef(0);
   const pendingImage = useRef(null);
@@ -83,10 +137,12 @@ function Project({ item, data, lang, t }) {
   const edit = (part) => elementProps(`projects.${item.id}.${part}`, data);
   const imageProps = edit('image');
   const titleProps = edit('title');
-  const frames = [...new Set([item.image, ...(item.gallery ?? [])])]
+  const frames = projectImages(item)
     .map((path) => ({ path, src:safeURL(path,'image') }))
     .filter(({ src }) => src);
-  const current = activeImage < frames.length ? activeImage : 0;
+  const cover = Math.max(0, frames.findIndex(({ path }) => path === item.image));
+  const selectedImage = frames.findIndex(({ path }) => path === activeImage);
+  const current = selectedImage < 0 ? cover : selectedImage;
   const title = l('title') || t.empty;
   const details = [l('category'), item.year].filter(Boolean).join(' / ');
   const autoRatio = layout.ratio === 'auto';
@@ -99,7 +155,7 @@ function Project({ item, data, lang, t }) {
   const imageWidth = Math.min(cssNumber(layout.width,30,100) ?? 100,
     cssNumber(data.elements?.[imageProps['data-edit-key']]?.width,15,100) ?? 100);
   const radius = cssNumber(layout.radius,0,40) ?? cssNumber(data.theme.imageRadius,0,40) ?? 8;
-  const alt = (index) => index === 0 && l('alt') ? l('alt') : `${title} · ${t.image} ${index + 1}`;
+  const alt = (index) => index === cover && l('alt') ? l('alt') : `${title} · ${t.image} ${index + 1}`;
   const rememberRatio = ({ naturalWidth, naturalHeight, src }) => {
     if (!naturalWidth || !naturalHeight) return;
     const measured = naturalWidth / naturalHeight;
@@ -125,7 +181,7 @@ function Project({ item, data, lang, t }) {
       rememberRatio(image);
       const animate = data.theme.motion !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches;
       setOutgoingImage(animate ? frame?.src : null);
-      setActiveImage(index);
+      setActiveImage(next.path);
     }
     pendingImage.current = null;
   };
@@ -136,6 +192,8 @@ function Project({ item, data, lang, t }) {
     imageRequest.current += 1;
     pendingImage.current = null;
   }, [item.image,item.gallery]);
+
+  useEffect(() => { setActiveImage(null); }, [item.image]);
 
   useEffect(() => {
     if (!outgoingImage) return;
@@ -211,6 +269,10 @@ function Site({ data, interactive }) {
   const [showCredits, setShowCredits] = useState(false);
   const [selected, setSelected] = useState('');
   const gridRef = useRef(null);
+  const creditListRef = useRef(null);
+  const motion = data.theme.motion !== false;
+  const fadeWorks = useFilterFade(gridRef,motion);
+  const fadeCredits = useFilterFade(creditListRef,motion);
   const t = dictionary[lang];
   const copy = (key) => localized(data.text[key], lang);
   const edit = (key) => elementProps(key, data);
@@ -227,7 +289,7 @@ function Site({ data, interactive }) {
   const visibleWorks = showWork ? matchingProjects : matchingProjects.slice(0,workLimit);
   const columnMode = ['asymmetric','equal'].includes(data.theme.columns) ? data.theme.columns : 'adaptive';
   useWorkGrid(gridRef,columnMode,visibleWorks.map(({ id }) => id).join(','));
-  useWorkLight(gridRef,data.theme.motion !== false && (!previewMode || interactive));
+  useWorkLight(gridRef,motion && (!previewMode || interactive));
   const creditLimit = cssNumber(data.theme.creditLimit,0,250) || filtered.length;
   const secondLang = lang === 'en' ? 'zh' : 'en';
   const secondName = localized(data.text.name,secondLang);
@@ -295,7 +357,7 @@ function Site({ data, interactive }) {
   const content = {
     work:<section className="section section-work" id="work" {...edit('workSection')}>
       <div className="section-heading section-heading-download"><h2 {...edit('workHeading')}>{copy('work')}</h2><DocumentLink href={data.links.portfolioPdf} title="Bowen-Liu-Portfolio.pdf" {...edit('workDownload')}>{copy('workDownloadLabel') || t.workPdf}</DocumentLink></div>
-      {usedTags.length > 0 && <ToggleGroup className="credit-filters work-filters" type="single" value={activeWork} onValueChange={(value) => { if (value) { setWorkFilter(value); setShowWork(false); } }} aria-label={t.tags} {...edit('workFilter')}>
+      {usedTags.length > 0 && <ToggleGroup className="credit-filters work-filters" type="single" value={activeWork} onValueChange={(value) => { if (value) void fadeWorks(() => { setWorkFilter(value); setShowWork(false); }); }} aria-label={t.tags} {...edit('workFilter')}>
         <ToggleGroupItem className="filter" value="all">{t.all}</ToggleGroupItem>
         {usedTags.map((tag) => <ToggleGroupItem key={tag.id} className="filter" value={tag.id}>{localized(tag.title,lang)}</ToggleGroupItem>)}
       </ToggleGroup>}
@@ -323,10 +385,10 @@ function Site({ data, interactive }) {
     </section>,
     credits:<section className="section section-credits" id="credits" {...edit('creditsSection')}>
       <div className="section-heading"><h2 {...edit('creditsHeading')}>{copy('credits')}</h2><External href={data.links.orcid} className="inline-link orcid-section">ORCID <ArrowUpRight size={16}/></External></div>
-      <ToggleGroup className="credit-filters" type="single" value={categories.includes(filter) ? filter : 'all'} onValueChange={(value) => { if (value) { setFilter(value); setShowCredits(false); } }} aria-label={copy('credits')} {...edit('creditsFilter')}>
+      <ToggleGroup className="credit-filters" type="single" value={categories.includes(filter) ? filter : 'all'} onValueChange={(value) => { if (value) void fadeCredits(() => { setFilter(value); setShowCredits(false); }); }} aria-label={copy('credits')} {...edit('creditsFilter')}>
         {['all', ...categories].map((key) => <ToggleGroupItem className="filter" value={key} key={key}>{t[key]}</ToggleGroupItem>)}
       </ToggleGroup>
-      <div className="credit-list" {...edit('creditsList')} aria-live="polite">
+      <div className="credit-list" ref={creditListRef} {...edit('creditsList')} aria-live="polite">
         {(showCredits ? filtered : filtered.slice(0,creditLimit)).map((item) => <article className="credit-row" key={item.id} {...edit(`credits.${item.id}.row`)}>
           <div className="record-year mono">{item.year}</div>
           <div><h3 {...edit(`credits.${item.id}.title`)}>{localized(item.title,lang)}</h3><p>{[localized(item.venue,lang),localized(item.role,lang)].filter(Boolean).join(' · ')}</p><Tags ids={item.tagIds} data={data} lang={lang} /></div>
@@ -339,21 +401,24 @@ function Site({ data, interactive }) {
 
   };
 
-  return <div className={`site ${previewMode ? (interactive ? 'editing-interactive' : 'editing') : ''} ${data.theme.motion === false ? 'motion-off' : ''}`} style={siteVariables(data.theme)} data-selected-edit-key={selected || undefined} onClickCapture={selectElement}>
+  return <div id="top" className={`site ${previewMode ? (interactive ? 'editing-interactive' : 'editing') : ''} ${motion ? '' : 'motion-off'}`} style={siteVariables(data.theme)} data-selected-edit-key={selected || undefined} onClickCapture={selectElement}>
     {previewMode && selected && /^[\w.-]+$/.test(selected) && <style>{`.editing [data-edit-key="${selected}"]{outline:2px solid var(--accent);outline-offset:2px}`}</style>}
     <a className="skip" href="#main">{t.skip}</a>
-    <header className="topbar" id="top">
+    <header className="topbar">
       <div className="site-width header-inner">
-        <a className="brand" href="#top" aria-label={t.home} {...edit('brand')}><Mark /><span>{copy('name')}</span></a>
+        <a className="brand" href="#top" aria-label={t.back} {...edit('brand')}><Mark /><span>{copy('name')}</span></a>
         <nav className="primary-nav" aria-label={t.navigation} {...edit('nav')}>
           {actualSections.map((id) => <a key={id} href={`#${id}`} aria-current={selected === id ? 'location' : undefined}>{copy(navLabels[id])}</a>)}
         </nav>
-        <div className="language-picker" role="group" aria-label={t.language} {...edit('language')}>
-          {Object.entries(languages).map(([value,language]) => (
-            <button key={value} type="button" lang={language.tag} aria-label={language.label} aria-pressed={lang === value} onClick={() => changeLang(value)}>
-              <span>{language.shortLabel}</span>
-            </button>
-          ))}
+        <div className="header-actions">
+          <Contact links={data.links} lang={lang} motion={motion} />
+          <div className="language-picker" role="group" aria-label={t.language} {...edit('language')}>
+            {Object.entries(languages).map(([value,language]) => (
+              <button key={value} type="button" lang={language.tag} aria-label={language.label} aria-pressed={lang === value} onClick={() => changeLang(value)}>
+                <span>{language.shortLabel}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </header>
@@ -378,7 +443,6 @@ function Site({ data, interactive }) {
       <div className="site-width footer-inner">
         <div><Mark /><span>{copy('footer')}</span></div>
         <div>
-          <External href={data.links.contact}>{t.contact}<ArrowRight size={15}/></External>
           <External href={data.links.orcid}>ORCID<ArrowUpRight size={15}/></External>
           <a href="#top">{t.back}<ArrowUp size={15}/></a>
         </div>

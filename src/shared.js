@@ -14,6 +14,10 @@ export function localized(value, lang) {
 }
 export const bilingual = (en = '', zh = '') => ({ en, zh });
 export const publicItems = (items) => items.filter((item) => !item.draft);
+export function projectImages({ image, gallery }) {
+  const images = Array.isArray(gallery) ? gallery : [];
+  return [...new Set((images.includes(image) ? images : [image, ...images]).filter(Boolean))];
+}
 export const baseURL = new URL(location.pathname.endsWith('/admin/') || location.pathname.endsWith('/admin/index.html') ? '../' : './', location.href);
 export const contentURL = new URL('content/site.json', baseURL);
 export const previewMode = new URLSearchParams(location.search).get('preview') === '1' && window.parent !== window;
@@ -90,6 +94,7 @@ export function siteVariables(theme) {
   return {
     ...Object.fromEntries(entries),
     '--heading': modes[theme.heading], '--body': modes[theme.body],
+    '--work-heading': theme.heading === 'serif' ? 'var(--work-serif)' : modes[theme.heading],
     '--max-width': width && `${width}px`,
     '--image-radius': `${cssNumber(theme.imageRadius,0,40) ?? 8}px`,
   };

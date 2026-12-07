@@ -90,5 +90,6 @@ h4{font-size:14px;margin:14px 0 6px}
 .gallery-entry{border:1px solid var(--line);border-radius:5px;padding:5px;min-width:0}
 .gallery-entry-order,.gallery-entry-actions{display:flex;justify-content:space-between;align-items:center;gap:3px;flex-wrap:wrap;margin-top:4px;font-size:12px}
 .gallery-entry-actions button{font-size:11px;white-space:nowrap}
+.gallery-cover{color:var(--accent);font-weight:600}
 .publish-conflict{border:1px solid var(--accent);padding:10px;margin:8px 0;font-size:13px}
 .publish-conflict ul{margin:6px 0 8px;padding-inline-start:18px}

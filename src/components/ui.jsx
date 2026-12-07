@@ -19,10 +19,10 @@ export function ToggleGroupItem(props) {
   return <ToggleGroupPrimitive.Item data-slot="toggle-group-item" {...props} />;
 }
 
-export function DetailDialog({ title, description, closeText, children, panelRef, imageRadius, motion = true }) {
+export function DetailDialog({ title, description, closeText, children, panelRef, imageRadius, motion = true, className, lang }) {
   return <DialogPrimitive.Portal>
     <DialogPrimitive.Overlay data-slot="dialog-overlay" data-motion={motion ? undefined : 'off'} />
-    <DialogPrimitive.Content data-slot="dialog-content" data-motion={motion ? undefined : 'off'} style={{ '--project-radius': `${imageRadius ?? 8}px` }} aria-describedby={description ? undefined : null} ref={panelRef}>
+    <DialogPrimitive.Content data-slot="dialog-content" data-motion={motion ? undefined : 'off'} style={{ '--project-radius': `${imageRadius ?? 8}px` }} aria-describedby={description ? undefined : null} ref={panelRef} className={className} lang={lang}>
       <DialogPrimitive.Title data-slot="dialog-title">{title}</DialogPrimitive.Title>
       {description && <DialogPrimitive.Description>{description}</DialogPrimitive.Description>}
       {children}

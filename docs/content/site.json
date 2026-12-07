@@ -62,7 +62,9 @@
     "orcid": "https://orcid.org/0009-0001-9314-0373",
     "cvPdf": "downloads/bowen-liu-cv.pdf",
     "portfolioPdf": "downloads/bowen-liu-portfolio.pdf",
-    "contact": "nfksq@hotmail.com"
+    "contact": "nfksq@hotmail.com",
+    "phoneHK": "+852 9852 7031",
+    "phoneCN": "+86 15175697224"
   },
   "theme": {
     "paper": "#f5f5f5",
