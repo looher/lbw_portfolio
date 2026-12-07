@@ -8,6 +8,7 @@ import './fonts.js';
 import './site.css';
 
 const markPath = 'M50 2 82 57H68L50 26 23 73h54l-4-7h14l11 19H2z';
+const navLabels = { cv:'navCv', work:'navWork', credits:'navCredits' };
 const languages = {
   zhHans: { label:'简体中文', shortLabel:'简', tag:'zh-Hans' },
   zh: { label:'繁體中文', shortLabel:'繁', tag:'zh-Hant' },
@@ -223,7 +224,6 @@ function Site({ data, interactive }) {
   const t = dictionary[lang];
   const copy = (key) => localized(data.text[key], lang);
   const edit = (key) => elementProps(key, data);
-  const nav = [['work','navWork'],['cv','navCv'],['credits','navCredits']];
   const credits = publicItems(data.credits);
   const actualSections = [...new Set([...data.sections, ...sections].filter((id) => sections.includes(id)))];
   const categories = kinds.filter((kind) => credits.some((item) => item.kind === kind));
@@ -356,7 +356,7 @@ function Site({ data, interactive }) {
       <div className="site-width header-inner">
         <a className="brand" href="#top" aria-label={t.home} {...edit('brand')}><Mark /><span>{copy('name')}</span></a>
         <nav className="primary-nav" aria-label={t.navigation} {...edit('nav')}>
-          {nav.map(([id,label]) => <a key={id} href={`#${id}`} aria-current={selected === id ? 'location' : undefined}>{copy(label)}</a>)}
+          {actualSections.map((id) => <a key={id} href={`#${id}`} aria-current={selected === id ? 'location' : undefined}>{copy(navLabels[id])}</a>)}
         </nav>
         <div className="language-picker" role="group" aria-label={t.language} {...edit('language')}>
           {Object.entries(languages).map(([value,language]) => (
