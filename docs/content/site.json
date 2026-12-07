@@ -110,13 +110,13 @@
         "zh": ""
       },
       "alt": {
-        "en": "I Can Neither Turn Back the Waves nor Blur the Shore",
-        "zh": "我沒法使海浪回頭，也沒法使海浪模糊"
+        "en": "",
+        "zh": ""
       },
       "url": "https://youtu.be/babMWkH80FA?si=9qnA3BtL6YFMC-1t",
-      "image": "media/works/work-14-04.webp?src=figma",
+      "image": "media/works/work-14-01.webp?src=figma",
       "gallery": [
-        "media/works/work-14-01.webp?src=figma",
+        "media/works/work-14-04.webp?src=figma",
         "media/works/work-14-02.webp?src=figma",
         "media/works/work-14-03.webp?src=figma",
         "media/works/work-14-05.webp?src=figma"
@@ -130,6 +130,45 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-28",
+      "title": {
+        "en": "Future Tense · Exhibition Posters",
+        "zh": "未來文化遺產 · 展覽海報"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "為香港藝術中心的《未來文化遺產》展覽設計直式海報和橫幅。",
+        "en": "Visual materials designed for the exhibition “future tense” at the Hong Kong Arts Centre (HKAC), including a portrait poster and a banner poster."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Future Tense · Exhibition Posters",
+        "zh": "未來文化遺產 · 展覽海報"
+      },
+      "url": "",
+      "image": "media/works/work-28-02.webp?src=figma",
+      "gallery": [
+        "media/works/work-28-01.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 28 頁 · Figma 圖層 1:49",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "contain"
       }
     },
     {
@@ -152,13 +191,13 @@
         "zh": ""
       },
       "alt": {
-        "en": "Play It Again, For the Next Time",
-        "zh": "再戲其中，為再夢回"
+        "en": "",
+        "zh": ""
       },
       "url": "",
-      "image": "media/works/work-15-01.webp?src=figma",
+      "image": "media/works/work-15-02.webp?src=figma",
       "gallery": [
-        "media/works/work-15-02.webp?src=figma",
+        "media/works/work-15-01.webp?src=figma",
         "media/works/work-15-03.webp?src=figma",
         "media/works/work-15-04.webp?src=figma",
         "media/works/work-15-05.webp?src=figma"
@@ -214,45 +253,6 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-28",
-      "title": {
-        "en": "Future Tense · Exhibition Posters",
-        "zh": "未來文化遺產 · 展覽海報"
-      },
-      "category": {
-        "en": "Graphic Design",
-        "zh": "平面設計"
-      },
-      "year": "2025",
-      "summary": {
-        "zh": "為香港藝術中心的《未來文化遺產》展覽設計直式海報和橫幅。",
-        "en": "Visual materials designed for the exhibition “future tense” at the Hong Kong Arts Centre (HKAC), including a portrait poster and a banner poster."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Future Tense · Exhibition Posters",
-        "zh": "未來文化遺產 · 展覽海報"
-      },
-      "url": "",
-      "image": "media/works/work-28-02.webp?src=figma",
-      "gallery": [
-        "media/works/work-28-01.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 28 頁 · Figma 圖層 1:49",
-      "tagIds": [
-        "graphic"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "contain"
       }
     },
     {
