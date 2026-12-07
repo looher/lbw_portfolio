@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, ChevronDown, Globe2 } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight } from 'lucide-react';
 import { Button, DetailDialog, Dialog, DialogTrigger, Separator, ToggleGroup, ToggleGroupItem } from './components/ui.jsx';
 import { baseURL, cssNumber, elementProps, kinds, loadContent, localized, newProjectLayout, previewMode, publicItems, safeURL, sections, siteVariables, validColor } from './shared.js';
 import { useWorkGrid, useWorkLight } from './work-grid.js';
@@ -358,12 +358,12 @@ function Site({ data, interactive }) {
         <nav className="primary-nav" aria-label={t.navigation} {...edit('nav')}>
           {nav.map(([id,label]) => <a key={id} href={`#${id}`} aria-current={selected === id ? 'location' : undefined}>{copy(label)}</a>)}
         </nav>
-        <div className="language-picker" {...edit('language')}>
-          <Globe2 size={14} aria-hidden="true" />
-          <select aria-label={t.language} value={lang} onChange={(event) => changeLang(event.target.value)}>
-            {Object.entries(languages).map(([value,language]) => <option key={value} value={value} lang={language.tag}>{language.label}</option>)}
-          </select>
-          <ChevronDown size={13} aria-hidden="true" />
+        <div className="language-picker" role="group" aria-label={t.language} {...edit('language')}>
+          {Object.entries(languages).map(([value,language]) => (
+            <button key={value} type="button" lang={language.tag} aria-pressed={lang === value} onClick={() => changeLang(value)}>
+              {language.label}
+            </button>
+          ))}
         </div>
       </div>
     </header>

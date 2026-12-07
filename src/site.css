@@ -19,15 +19,12 @@ h1,h2,h3,h4,p{margin:0}
 .brand{display:inline-flex;align-items:center;justify-self:start;gap:11px;font-weight:600;white-space:nowrap;font-size:.96rem}
 .brand-mark{width:22px;height:20px;display:block;fill:var(--accent);flex:none}
 .primary-nav{display:flex;align-items:center;gap:clamp(22px,3.5vw,56px);font-size:.86rem}
-.primary-nav a{position:relative;padding-block:12px}
-.primary-nav a::after{content:"";position:absolute;inset:auto 0 6px;border-bottom:1px solid var(--accent);scale:0 1;transform-origin:left;transition:scale .2s ease}
-.primary-nav a:hover::after,.primary-nav a[aria-current]::after{scale:1 1}
-.language-picker{justify-self:end;position:relative;color:var(--muted);display:flex;align-items:center;font-size:.79rem}
-.language-picker select{appearance:none;border:0;background:none;color:inherit;min-height:42px;padding:0 19px 0 22px;cursor:pointer;font:inherit;white-space:nowrap;border-radius:var(--control-radius)}
-.language-picker svg{position:absolute;pointer-events:none}
-.language-picker svg:first-child{left:0}
-.language-picker svg:last-child{right:0}
-.language-picker:hover,.inline-link:hover,.orcid-link:hover,.icon-link:hover,.footer a:hover{color:var(--accent)}
+.primary-nav a,.language-picker button{position:relative;padding-block:12px}
+.primary-nav a::after,.language-picker button::after{content:"";position:absolute;inset:auto 0 6px;border-bottom:1px solid var(--accent);scale:0 1;transform-origin:left;transition:scale .2s ease}
+.primary-nav a:hover::after,.primary-nav a[aria-current]::after,.language-picker button:hover::after,.language-picker button[aria-pressed=true]::after{scale:1 1}
+.language-picker{justify-self:end;display:flex;align-items:center;gap:clamp(10px,1.3vw,19px);font-size:.79rem}
+.language-picker button{appearance:none;border:0;background:none;color:inherit;min-block-size:44px;padding-inline:0;white-space:nowrap}
+.inline-link:hover,.orcid-link:hover,.icon-link:hover,.footer a:hover{color:var(--accent)}
 .hero{display:grid;grid-template-columns:1.32fr 1fr;align-items:center;gap:clamp(28px,5.9vw,98px);padding-block:clamp(52px,6.1vw,98px) clamp(44px,5.6vw,86px)}
 .hero-copy{min-width:0}
 .hero-label{color:var(--accent);display:flex;align-items:center;gap:10px;text-transform:uppercase;font-size:.77rem;letter-spacing:.11em}
