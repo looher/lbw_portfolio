@@ -408,7 +408,13 @@ function Site({ data, interactive }) {
       <div className="site-width header-inner">
         <a className="brand" href="#top" aria-label={t.back} {...edit('brand')}><Mark /><span>{copy('name')}</span></a>
         <nav className="primary-nav" aria-label={t.navigation} {...edit('nav')}>
-          {actualSections.map((id) => <a key={id} href={`#${id}`} aria-current={selected === id ? 'location' : undefined}>{copy(navLabels[id])}</a>)}
+          {actualSections.map((id) => {
+            const label = copy(navLabels[id]);
+            return <a key={id} href={`#${id}`} aria-current={selected === id ? 'location' : undefined}>
+              <span>{label}</span>
+              {lang === 'en' && <span className="nav-label-active" aria-hidden="true">{label}</span>}
+            </a>;
+          })}
         </nav>
         <div className="header-actions">
           <Contact links={data.links} lang={lang} motion={motion} />
