@@ -9,9 +9,9 @@ import './site.css';
 
 const markPath = 'M50 2 82 57H68L50 26 23 73h54l-4-7h14l11 19H2z';
 const languages = {
-  en: { label:'English', tag:'en' },
-  zh: { label:'繁體中文', tag:'zh-Hant' },
-  zhHans: { label:'简体中文', tag:'zh-Hans' },
+  zhHans: { label:'简体中文', shortLabel:'简', tag:'zh-Hans' },
+  zh: { label:'繁體中文', shortLabel:'繁', tag:'zh-Hant' },
+  en: { label:'English', shortLabel:'ENG', tag:'en' },
 };
 const dictionary = {
   en: { all:'All', publication:'Publications', exhibition:'Exhibitions', talk:'Talks', workshop:'Workshops', award:'Awards', other:'Other', work:'Explore work', orcid:'ORCID profile', back:'Back to top', close:'Close project', workPdf:'Download Portfolio', cvPdf:'Download CV', sample:'Sample project', artNote:'Concept image generated as a placeholder.', experience:'Experience', education:'Education', project:'Projects', showAll:'Show all', showLess:'Show fewer', tags:'Tags', role:'Role', contact:'Contact', noCredits:'There are no records in this category.', noWork:'No published projects yet.', skip:'Skip to content', view:'Open project', cv:'View CV', links:'Sources', empty:'No entries yet', home:'Home', language:'Language', navigation:'Main navigation', pageTitle:'Portfolio & CV', skills:'Skills & languages', image:'Image', images:'Preview images', previousImage:'Previous image', nextImage:'Next image' },
@@ -360,8 +360,8 @@ function Site({ data, interactive }) {
         </nav>
         <div className="language-picker" role="group" aria-label={t.language} {...edit('language')}>
           {Object.entries(languages).map(([value,language]) => (
-            <button key={value} type="button" lang={language.tag} aria-pressed={lang === value} onClick={() => changeLang(value)}>
-              {language.label}
+            <button key={value} type="button" lang={language.tag} aria-label={language.label} aria-pressed={lang === value} onClick={() => changeLang(value)}>
+              <span>{language.shortLabel}</span>
             </button>
           ))}
         </div>
