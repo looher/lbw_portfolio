@@ -673,8 +673,9 @@
         "en": "1-minute AI-generated video.It exhibits Hong Kongers’ and foreign visitors’ expression of their connections and narratives concerning eight Cultural Heritage locations, as well as their imagination of how these sites will be transformed and adapted in the future. This multimedia sculptural, AR, robotic, and AI-generated vision of our current connection to Cultural Heritage will be remembered in the future as a document of the past through our present tense."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "AI Video Artist",
+        "zh": "AI 影像創作者",
+        "zhHans": "AI 影像创作者"
       },
       "alt": {
         "en": "The Present in the Future is the Past",
@@ -1858,8 +1859,9 @@
         "zh": "歌德學院 · 香港藝術中心"
       },
       "role": {
-        "en": "Actor",
-        "zh": "演員"
+        "en": "AI Video Artist",
+        "zh": "AI 影像創作者",
+        "zhHans": "AI 影像创作者"
       },
       "url": "https://scholars.cityu.edu.hk/en/publications/the-present-in-the-future-is-the-past/",
       "cityu": true,
