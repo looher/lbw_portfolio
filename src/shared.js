@@ -37,7 +37,7 @@ export function nameForElement(key, data) {
 }
 
 export const newProjectLayout = () => ({
-  width: 100, align: 'start', titleAlign: 'left', titleSize: '', titleColor: '', ratio: 'auto', fit: 'cover', radius: '',
+  width: 100, align: 'center', titleAlign: 'left', titleSize: '', titleColor: '', ratio: 'auto', fit: 'cover', radius: '',
   x: 50, y: 50, zoom: 100, order: 'image-first',
 });
 

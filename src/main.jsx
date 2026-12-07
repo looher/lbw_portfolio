@@ -8,6 +8,7 @@ import './fonts.js';
 import './site.css';
 
 const markPath = 'M50 2 82 57H68L50 26 23 73h54l-4-7h14l11 19H2z';
+const imageFadeDuration = 420;
 const navLabels = { cv:'navCv', work:'navWork', credits:'navCredits' };
 const languages = {
   zhHans: { label:'简体中文', shortLabel:'简', tag:'zh-Hans' },
@@ -76,7 +77,6 @@ function Project({ item, data, lang, t }) {
   const imageRequest = useRef(0);
   const pendingImage = useRef(null);
   const [naturalSizes, setNaturalSizes] = useState({});
-  const [frameWidth, setFrameWidth] = useState(0);
   const [reveal, setReveal] = useState(false);
   const frameRef = useRef(null);
   const layout = { ...newProjectLayout(), ...item.layout };
@@ -96,7 +96,8 @@ function Project({ item, data, lang, t }) {
   const storedRatio = data.mediaRatios?.[frame?.path];
   const defaultRatio = Number.isFinite(storedRatio) && storedRatio > 0 ? storedRatio : 1.5;
   const ratio = autoRatio ? naturalSizes[frame?.src] ?? defaultRatio : manualRatio;
-  const height = autoRatio && frameWidth ? frameWidth / ratio : undefined;
+  const imageWidth = Math.min(cssNumber(layout.width,30,100) ?? 100,
+    cssNumber(data.elements?.[imageProps['data-edit-key']]?.width,15,100) ?? 100);
   const radius = cssNumber(layout.radius,0,40) ?? cssNumber(data.theme.imageRadius,0,40) ?? 8;
   const alt = (index) => index === 0 && l('alt') ? l('alt') : `${title} · ${t.image} ${index + 1}`;
   const rememberRatio = ({ naturalWidth, naturalHeight, src }) => {
@@ -138,19 +139,9 @@ function Project({ item, data, lang, t }) {
 
   useEffect(() => {
     if (!outgoingImage) return;
-    const timer = setTimeout(() => setOutgoingImage(null),340);
+    const timer = setTimeout(() => setOutgoingImage(null),imageFadeDuration + 40);
     return () => clearTimeout(timer);
   }, [outgoingImage]);
-
-  useEffect(() => {
-    if (!autoRatio || !frameRef.current || !window.ResizeObserver) return;
-    const observer = new ResizeObserver(([entry]) => {
-      const width = entry.contentRect.width;
-      setFrameWidth((previous) => Math.abs(previous-width) > .1 ? width : previous);
-    });
-    observer.observe(frameRef.current);
-    return () => observer.disconnect();
-  }, [autoRatio]);
 
   useEffect(() => {
     if (data.theme.motion === false || previewMode || !frameRef.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -169,13 +160,12 @@ function Project({ item, data, lang, t }) {
         <button className="project-trigger" type="button" aria-label={`${t.view} · ${title}`} />
       </DialogTrigger>
       <div className={`project-frame ${autoRatio ? 'project-frame-adaptive' : ''}`} {...imageProps} ref={frameRef} data-revealed={reveal || undefined} style={{
-        '--image-width': `${cssNumber(layout.width,30,100) ?? 100}%`,
+        '--image-width': `${imageWidth}cqw`, '--image-fade-duration': `${imageFadeDuration}ms`,
         '--image-x': `${cssNumber(layout.x,0,100) ?? 50}%`, '--image-y': `${cssNumber(layout.y,0,100) ?? 50}%`,
         '--image-fit': autoRatio || layout.fit === 'contain' ? 'contain' : 'cover',
         '--image-zoom': (cssNumber(layout.zoom,100,180) ?? 100) / 100,
         '--image-ratio': ratio, '--project-radius': `${radius}px`,
-        height:height ? `${height}px` : undefined,
-        justifySelf: ['start','center','end'].includes(layout.align) ? layout.align : 'start', ...imageProps.style,
+        justifySelf: ['start','center','end'].includes(layout.align) ? layout.align : 'center', ...imageProps.style,
       }}>
         <div className="project-media-clip" data-switching={outgoingImage ? 'true' : undefined}>
           {frame ? [
