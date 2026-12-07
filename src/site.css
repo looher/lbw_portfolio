@@ -120,8 +120,8 @@ h1,h2,h3,h4,p{margin:0}
 [data-slot=dialog-title]{font:400 clamp(39px,6vw,82px)/.96 var(--work-serif);max-width:calc(100% - 35px);margin-bottom:12px}
 [data-slot=dialog-content] p{color:#625c57;line-height:1.55}
 [data-slot=dialog-content] .detail-meta{margin-top:13px}
-[data-slot=dialog-content] figure{margin:20px 0 0}
-[data-slot=dialog-content] figure img{width:100%;background:#eae6de;border-radius:var(--project-radius,8px)}
+[data-slot=dialog-content] figure{margin:clamp(30px,4vw,44px) 0 0}
+[data-slot=dialog-content] figure img{width:100%;height:auto;background:#eae6de;border-radius:var(--project-radius,8px)}
 [data-slot=dialog-content] figcaption{font-size:.78rem;color:#625c57;margin-top:6px}
 .dialog-close{position:absolute;border-radius:50%;top:14px;right:14px;width:43px;height:43px;border:1px solid #d5cfc5;color:#211f1e;background:#fffdf8;display:grid;place-items:center}
 [data-slot=dialog-content].contact-dialog{width:min(92vw,420px);padding:26px;background:#f5f5f5}
@@ -250,5 +250,4 @@ html:has(.site.motion-off){scroll-behavior:auto}
     --desktop-image-height:min(58svh,560px);
     --frame-width:min(var(--image-width,100cqw),calc(var(--desktop-image-height) * var(--image-ratio)));
   }
-  [data-slot=dialog-content] figure img{width:auto;height:auto;max-height:64svh;margin-inline:auto}
 }
