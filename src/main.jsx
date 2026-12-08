@@ -2,9 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Copy } from 'lucide-react';
-import { Button, DetailDialog, Dialog, DialogTrigger, Separator, ToggleGroup, ToggleGroupItem } from './components/ui.jsx';
+import { Button, DetailDialog, Dialog, DialogTrigger, ToggleGroup, ToggleGroupItem } from './components/ui.jsx';
 import { baseURL, cssNumber, elementProps, kinds, loadContent, localized, newProjectLayout, previewMode, projectImages, publicItems, safeURL, sections, siteVariables, validColor } from './shared.js';
 import { useWorkGrid, useWorkLight } from './work-grid.js';
+import { useSectionMotion } from './section-motion.js';
+import { useSectionFold } from './section-fold.js';
 import './fonts.js';
 import './site.css';
 
@@ -256,6 +258,14 @@ function Project({ item, data, lang, t }) {
   </Dialog>;
 }
 
+function PortfolioSection({ id, children, ...props }) {
+  return <section id={id} className={`section section-${id}`} {...props}>
+    <div className="section-backdrop" aria-hidden="true" />
+    <div className="section-divider" aria-hidden="true" />
+    <div className="section-content">{children}</div>
+  </section>;
+}
+
 function Site({ data, interactive }) {
   const [lang, setLang] = useState(() => {
     try {
@@ -271,6 +281,8 @@ function Site({ data, interactive }) {
   const gridRef = useRef(null);
   const creditListRef = useRef(null);
   const motion = data.theme.motion !== false;
+  useSectionMotion(motion && (!previewMode || interactive));
+  useSectionFold(motion && (!previewMode || interactive));
   const fadeWorks = useFilterFade(gridRef,motion);
   const fadeCredits = useFilterFade(creditListRef,motion);
   const t = dictionary[lang];
@@ -355,7 +367,7 @@ function Site({ data, interactive }) {
   };
 
   const content = {
-    work:<section className="section section-work" id="work" {...edit('workSection')}>
+    work:<PortfolioSection id="work" {...edit('workSection')}>
       <div className="section-heading section-heading-download"><h2 {...edit('workHeading')}>{copy('work')}</h2><DocumentLink href={data.links.portfolioPdf} title="Bowen-Liu-Portfolio.pdf" {...edit('workDownload')}>{copy('workDownloadLabel') || t.workPdf}</DocumentLink></div>
       {usedTags.length > 0 && <ToggleGroup className="credit-filters work-filters" type="single" value={activeWork} onValueChange={(value) => { if (value) void fadeWorks(() => { setWorkFilter(value); setShowWork(false); }); }} aria-label={t.tags} {...edit('workFilter')}>
         <ToggleGroupItem className="filter" value="all">{t.all}</ToggleGroupItem>
@@ -366,8 +378,8 @@ function Site({ data, interactive }) {
         {!matchingProjects.length && <p>{t.noWork}</p>}
       </div>
       {matchingProjects.length > workLimit && <Button className="line-button expand-button" onClick={() => setShowWork(!showWork)}>{showWork ? t.showLess : `${t.showAll} (${matchingProjects.length})`}</Button>}
-    </section>,
-    cv:<section className="section section-cv" id="cv" {...edit('cvSection')}>
+    </PortfolioSection>,
+    cv:<PortfolioSection id="cv" {...edit('cvSection')}>
       <div className="section-heading section-heading-download"><h2 {...edit('cvHeading')}>{copy('cv')}</h2><DocumentLink href={data.links.cvPdf} title="Bowen-Liu-CV.pdf" {...edit('cvDownload')}>{copy('cvDownloadLabel') || t.cvPdf}</DocumentLink></div>
       <div className="timeline" {...edit('cvList')}>
         {['experience','education','project','skills'].map((kind) => {
@@ -382,8 +394,8 @@ function Site({ data, interactive }) {
           </div></div>;
         })}
       </div>
-    </section>,
-    credits:<section className="section section-credits" id="credits" {...edit('creditsSection')}>
+    </PortfolioSection>,
+    credits:<PortfolioSection id="credits" {...edit('creditsSection')}>
       <div className="section-heading"><h2 {...edit('creditsHeading')}>{copy('credits')}</h2><External href={data.links.orcid} className="inline-link orcid-section">ORCID <ArrowUpRight size={16}/></External></div>
       <ToggleGroup className="credit-filters" type="single" value={categories.includes(filter) ? filter : 'all'} onValueChange={(value) => { if (value) void fadeCredits(() => { setFilter(value); setShowCredits(false); }); }} aria-label={copy('credits')} {...edit('creditsFilter')}>
         {['all', ...categories].map((key) => <ToggleGroupItem className="filter" value={key} key={key}>{t[key]}</ToggleGroupItem>)}
@@ -397,7 +409,7 @@ function Site({ data, interactive }) {
         {!filtered.length && <p>{t.noCredits}</p>}
       </div>
       {filtered.length > creditLimit && <Button className="line-button expand-button" onClick={() => setShowCredits(!showCredits)}>{showCredits ? t.showLess : `${t.showAll} (${filtered.length})`}</Button>}
-    </section>,
+    </PortfolioSection>,
 
   };
 
@@ -442,7 +454,6 @@ function Site({ data, interactive }) {
         </div>
         <HeroArt edit={edit} item={heroProject} lang={lang} />
       </section>
-      <Separator className="hero-rule" />
       {actualSections.map((id) => <React.Fragment key={id}>{content[id]}</React.Fragment>)}
     </main>
     <footer className="footer" {...edit('footer')}>
