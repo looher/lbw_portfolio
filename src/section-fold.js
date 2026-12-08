@@ -74,96 +74,119 @@ function makeFoldFilter(defs, id) {
   return { filter,image,warp,map:null };
 }
 
+function mountSectionFold() {
+  const site = document.querySelector('.site');
+  const header = site?.querySelector('.topbar');
+  if (!header) return;
+  const sections = [...site.querySelectorAll('main > .section')];
+  const svg = svgElement('svg',{ width:0,height:0,'aria-hidden':true,style:'position:absolute;pointer-events:none' });
+  const defs = svgElement('defs');
+  svg.append(defs);
+  document.body.append(svg);
+  const active = new Map();
+  let profile;
+  let nextId = 0;
+  let frame = 0;
+
+  const render = () => {
+    frame = 0;
+    const visible = new Map();
+    const bar = header.getBoundingClientRect();
+    const { bottom:crease,top:cutoff,height:cover } = bar;
+    const section = sections.find((item) => {
+      const bounds = item.getBoundingClientRect();
+      return bounds.top <= crease + .5 && bounds.bottom > crease;
+    });
+    const lip = section?.querySelector('.section-divider');
+    if (lip) {
+      const height = -parseFloat(getComputedStyle(lip,'::after').bottom);
+      const width = document.documentElement.clientWidth;
+      if (height > 0 && width > 0) {
+        if (profile?.height !== height || profile?.width !== width || profile?.cover !== cover) profile = makeFoldMap(width,height,cover);
+        if (profile) for (const item of section.querySelectorAll(foldedItems)) {
+          const bounds = item.getBoundingClientRect();
+          if (bounds.height && bounds.top < crease + height && bounds.bottom > cutoff - padding) visible.set(item,bounds);
+        }
+      }
+    }
+
+    for (const [item,state] of active) {
+      if (visible.has(item)) continue;
+      item.style.removeProperty('--section-fold-filter');
+      item.style.removeProperty('--section-fold-clip');
+      state.filter.remove();
+      active.delete(item);
+    }
+    for (const [item,bounds] of visible) {
+      let state = active.get(item);
+      if (!state) {
+        state = makeFoldFilter(defs,'portfolio-fold-' + ++nextId);
+        active.set(item,state);
+      }
+      if (state.map !== profile) {
+        state.image.setAttribute('href',profile.url);
+        state.image.setAttribute('width',profile.width);
+        state.image.setAttribute('height',profile.mapHeight);
+        state.warp.setAttribute('scale',profile.scale);
+        state.filter.setAttribute('x',-profile.inlinePadding);
+        state.filter.setAttribute('y',-profile.blockPadding);
+        state.map = profile;
+      }
+      state.filter.setAttribute('width',Math.ceil(bounds.width + profile.inlinePadding * 2));
+      state.filter.setAttribute('height',Math.ceil(bounds.height + profile.blockPadding * 2));
+      state.image.setAttribute('x',-bounds.left);
+      state.image.setAttribute('y',cutoff - bounds.top);
+      item.style.setProperty('--section-fold-clip',`inset(${Math.max(-profile.blockPadding,cutoff - bounds.top)}px -${profile.inlinePadding}px -${profile.blockPadding}px)`);
+      item.style.setProperty('--section-fold-filter',`url(#${state.filter.id})`);
+    }
+    site.toggleAttribute('data-section-fold',visible.size > 0);
+  };
+
+  const update = () => { if (!frame) frame = requestAnimationFrame(render); };
+  const observer = window.ResizeObserver ? new ResizeObserver(update) : null;
+  [header,...sections].forEach((element) => observer?.observe(element));
+  window.addEventListener('scroll',update,{ passive:true });
+  window.addEventListener('resize',update);
+  update();
+  return () => {
+    cancelAnimationFrame(frame);
+    observer?.disconnect();
+    window.removeEventListener('scroll',update);
+    window.removeEventListener('resize',update);
+    for (const item of active.keys()) {
+      item.style.removeProperty('--section-fold-filter');
+      item.style.removeProperty('--section-fold-clip');
+    }
+    site.removeAttribute('data-section-fold');
+    svg.remove();
+  };
+}
+
 export function useSectionFold(enabled) {
   useEffect(() => {
     if (!enabled) return;
-    const site = document.querySelector('.site');
-    const header = site?.querySelector('.topbar');
-    if (!header) return;
+    const mobile = /Android|iPad|iPhone|iPod|Mobile/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (mobile) return;
+
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const sections = [...site.querySelectorAll('main > .section')];
-    const svg = svgElement('svg',{ width:0,height:0,'aria-hidden':true,style:'position:absolute;pointer-events:none' });
-    const defs = svgElement('defs');
-    svg.append(defs);
-    document.body.append(svg);
-    const active = new Map();
-    let profile;
-    let nextId = 0;
-    let frame = 0;
-
-    const render = () => {
-      frame = 0;
-      const visible = new Map();
-      const bar = header.getBoundingClientRect();
-      const { bottom:crease,top:cutoff,height:cover } = bar;
-      const section = reducedMotion.matches ? null : sections.find((item) => {
-        const bounds = item.getBoundingClientRect();
-        return bounds.top <= crease + .5 && bounds.bottom > crease;
-      });
-      const lip = section?.querySelector('.section-divider');
-      if (lip) {
-        const height = -parseFloat(getComputedStyle(lip,'::after').bottom);
-        const width = document.documentElement.clientWidth;
-        if (height > 0 && width > 0) {
-          if (profile?.height !== height || profile?.width !== width || profile?.cover !== cover) profile = makeFoldMap(width,height,cover);
-          if (profile) for (const item of section.querySelectorAll(foldedItems)) {
-            const bounds = item.getBoundingClientRect();
-            if (bounds.height && bounds.top < crease + height && bounds.bottom > cutoff - padding) visible.set(item,bounds);
-          }
-        }
+    let dispose;
+    const updateMode = () => {
+      if (finePointer.matches && !reducedMotion.matches) {
+        dispose ??= mountSectionFold();
+      } else {
+        dispose?.();
+        dispose = undefined;
       }
-
-      for (const [item,state] of active) {
-        if (visible.has(item)) continue;
-        item.style.removeProperty('--section-fold-filter');
-        item.style.removeProperty('--section-fold-clip');
-        state.filter.remove();
-        active.delete(item);
-      }
-      for (const [item,bounds] of visible) {
-        let state = active.get(item);
-        if (!state) {
-          state = makeFoldFilter(defs,'portfolio-fold-' + ++nextId);
-          active.set(item,state);
-        }
-        if (state.map !== profile) {
-          state.image.setAttribute('href',profile.url);
-          state.image.setAttribute('width',profile.width);
-          state.image.setAttribute('height',profile.mapHeight);
-          state.warp.setAttribute('scale',profile.scale);
-          state.filter.setAttribute('x',-profile.inlinePadding);
-          state.filter.setAttribute('y',-profile.blockPadding);
-          state.map = profile;
-        }
-        state.filter.setAttribute('width',Math.ceil(bounds.width + profile.inlinePadding * 2));
-        state.filter.setAttribute('height',Math.ceil(bounds.height + profile.blockPadding * 2));
-        state.image.setAttribute('x',-bounds.left);
-        state.image.setAttribute('y',cutoff - bounds.top);
-        item.style.setProperty('--section-fold-clip',`inset(${Math.max(-profile.blockPadding,cutoff - bounds.top)}px -${profile.inlinePadding}px -${profile.blockPadding}px)`);
-        item.style.setProperty('--section-fold-filter',`url(#${state.filter.id})`);
-      }
-      site.toggleAttribute('data-section-fold',visible.size > 0);
     };
-
-    const update = () => { if (!frame) frame = requestAnimationFrame(render); };
-    const observer = window.ResizeObserver ? new ResizeObserver(update) : null;
-    [header,...sections].forEach((element) => observer?.observe(element));
-    window.addEventListener('scroll',update,{ passive:true });
-    window.addEventListener('resize',update);
-    reducedMotion.addEventListener('change',update);
-    update();
+    updateMode();
+    finePointer.addEventListener('change',updateMode);
+    reducedMotion.addEventListener('change',updateMode);
     return () => {
-      cancelAnimationFrame(frame);
-      observer?.disconnect();
-      window.removeEventListener('scroll',update);
-      window.removeEventListener('resize',update);
-      reducedMotion.removeEventListener('change',update);
-      for (const item of active.keys()) {
-        item.style.removeProperty('--section-fold-filter');
-        item.style.removeProperty('--section-fold-clip');
-      }
-      site.removeAttribute('data-section-fold');
-      svg.remove();
+      finePointer.removeEventListener('change',updateMode);
+      reducedMotion.removeEventListener('change',updateMode);
+      dispose?.();
     };
   }, [enabled]);
 }
