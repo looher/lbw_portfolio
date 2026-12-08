@@ -133,10 +133,9 @@ html[lang=en] .primary-nav a[aria-current] span:first-child{opacity:0}
 .credit-list>p{padding:20px 0}
 .footer{
   --footer-edge:color-mix(in srgb,var(--panel) 80%,black);
-  --footer-edge-outer:color-mix(in srgb,var(--paper) 60%,var(--footer-edge));
   --footer-edge-inner:color-mix(in srgb,var(--panel) 65%,var(--footer-edge));
-  background:linear-gradient(var(--footer-edge),var(--footer-edge-inner) 9%,var(--panel) 19% 71%,
-             var(--footer-edge-inner) 81%,var(--footer-edge) 90%,var(--footer-edge-outer) 95%,var(--paper));
+  background:linear-gradient(var(--footer-edge),var(--footer-edge-inner) 9%,var(--panel) 19% 81%,
+             var(--footer-edge-inner) 91%,var(--footer-edge));
 }
 .footer-inner{display:flex;justify-content:space-between;gap:15px;min-height:72px;align-items:center}
 .footer-inner>div,.footer a{display:flex;align-items:center;gap:12px}
