@@ -164,10 +164,14 @@ function mountSectionFold() {
 
 export function useSectionFold(enabled) {
   useEffect(() => {
-    if (!enabled) return;
     const mobile = /Android|iPad|iPhone|iPod|Mobile/i.test(navigator.userAgent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    if (mobile) return;
+    if (mobile) {
+      const site = document.querySelector('.site');
+      site?.setAttribute('data-mobile-scroll','');
+      return () => site?.removeAttribute('data-mobile-scroll');
+    }
+    if (!enabled) return;
 
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

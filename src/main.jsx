@@ -13,10 +13,10 @@ import './site.css';
 const markPath = 'M50 2 82 57H68L50 26 23 73h54l-4-7h14l11 19H2z';
 const imageFadeDuration = 420;
 const navLabels = { cv:'navCv', work:'navWork', credits:'navCredits' };
-const contactLabels = {
-  en: { title:'Contact', email:'Email', hk:'Hong Kong phone', cn:'Mainland China phone', copy:'Copy', copied:'Email copied', failed:'Select the address to copy it', close:'Close contact details' },
-  zh: { title:'聯絡方式', email:'電郵', hk:'香港電話', cn:'內地電話', copy:'複製', copied:'已複製電郵地址', failed:'請選取電郵地址並複製', close:'關閉聯絡方式' },
-  zhHans: { title:'联系方式', email:'邮箱', hk:'香港电话', cn:'内地电话', copy:'复制', copied:'邮箱已复制', failed:'请选择邮箱地址并复制', close:'关闭联系方式' },
+const aboutLabels = {
+  en: { title:'About Me', email:'Email', hk:'Hong Kong phone', cn:'Mainland China phone', copy:'Copy', copied:'Email copied', failed:'Select the address to copy it', close:'Close About Me' },
+  zh: { title:'個人簡介', email:'電郵', hk:'香港電話', cn:'內地電話', copy:'複製', copied:'已複製電郵地址', failed:'請選取電郵地址並複製', close:'關閉個人簡介' },
+  zhHans: { title:'个人简介', email:'邮箱', hk:'香港电话', cn:'内地电话', copy:'复制', copied:'邮箱已复制', failed:'请选择邮箱地址并复制', close:'关闭个人简介' },
 };
 const languages = {
   zhHans: { label:'简体中文', shortLabel:'简', tag:'zh-Hans' },
@@ -36,9 +36,13 @@ function External({ href, children, ...props }) {
   return <a href={url} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} {...props}>{children}</a>;
 }
 
-function Contact({ links, lang, motion }) {
-  const t = contactLabels[lang];
+function AboutMe({ data, lang, motion }) {
+  const { about,links,text } = data;
+  const t = aboutLabels[lang];
   const [copyStatus, setCopyStatus] = useState('');
+  const name = localized(text.name,lang);
+  const portrait = safeURL(about?.portrait,'image');
+  const biography = localized(about?.biography,lang);
   const address = typeof links.contact === 'string' ? links.contact.trim().replace(/^mailto:/i,'').split('?')[0] : '';
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address ?? '') ? address : '';
   const copyEmail = async () => {
@@ -48,10 +52,17 @@ function Contact({ links, lang, motion }) {
     } catch { setCopyStatus('failed'); }
   };
   const phones = [[t.hk,links.phoneHK],[t.cn,links.phoneCN]].filter(([,phone]) => typeof phone === 'string' && phone.trim());
-  if (!email && !phones.length) return null;
+  if (!portrait && !biography && !email && !phones.length) return null;
   return <Dialog onOpenChange={() => setCopyStatus('')}>
     <DialogTrigger asChild><button className="contact-trigger" type="button">{t.title}</button></DialogTrigger>
     <DetailDialog title={t.title} closeText={t.close} motion={motion} className="contact-dialog" lang={languages[lang].tag}>
+      {(portrait || biography) && <div className={`about-profile${portrait ? ' with-portrait' : ''}`}>
+        {portrait && <div className="about-portrait"><img src={portrait} alt={name} width="642" height="556" decoding="async" /></div>}
+        <div>
+          <h3>{name}</h3>
+          {biography && biography.split('\n\n').map((paragraph,index) => <p key={index}>{paragraph}</p>)}
+        </div>
+      </div>}
       <dl className="contact-details">
         {email && <div><dt>{t.email}</dt><dd><a href={`mailto:${email}`}>{email}</a>
           <button className="copy-email" type="button" onClick={copyEmail}><Copy size={15} aria-hidden="true" />{t.copy}</button>
@@ -373,11 +384,11 @@ function Site({ data, interactive }) {
         <ToggleGroupItem className="filter" value="all">{t.all}</ToggleGroupItem>
         {usedTags.map((tag) => <ToggleGroupItem key={tag.id} className="filter" value={tag.id}>{localized(tag.title,lang)}</ToggleGroupItem>)}
       </ToggleGroup>}
-      <div className={`projects projects-${columnMode}`} ref={gridRef} {...edit('workGrid')}>
+      <div id="works-grid" className={`projects projects-${columnMode}`} ref={gridRef} {...edit('workGrid')}>
         {visibleWorks.map((item) => <Project key={item.id} item={item} data={data} lang={lang} t={t} />)}
         {!matchingProjects.length && <p>{t.noWork}</p>}
       </div>
-      {matchingProjects.length > workLimit && <Button className="line-button expand-button" onClick={() => setShowWork(!showWork)}>{showWork ? t.showLess : `${t.showAll} (${matchingProjects.length})`}</Button>}
+      {matchingProjects.length > workLimit && <Button className="solid-button expand-button" aria-controls="works-grid" aria-expanded={showWork} onClick={() => setShowWork(!showWork)}>{showWork ? t.showLess : `${t.showAll} (${matchingProjects.length})`}</Button>}
     </PortfolioSection>,
     cv:<PortfolioSection id="cv" {...edit('cvSection')}>
       <div className="section-heading section-heading-download"><h2 {...edit('cvHeading')}>{copy('cv')}</h2><DocumentLink href={data.links.cvPdf} title="Bowen-Liu-CV.pdf" {...edit('cvDownload')}>{copy('cvDownloadLabel') || t.cvPdf}</DocumentLink></div>
@@ -429,7 +440,7 @@ function Site({ data, interactive }) {
           })}
         </nav>
         <div className="header-actions">
-          <Contact links={data.links} lang={lang} motion={motion} />
+          <AboutMe data={data} lang={lang} motion={motion} />
           <div className="language-picker" role="group" aria-label={t.language} {...edit('language')}>
             {Object.entries(languages).map(([value,language]) => (
               <button key={value} type="button" lang={language.tag} aria-label={language.label} aria-pressed={lang === value} onClick={() => changeLang(value)}>
