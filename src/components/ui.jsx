@@ -27,7 +27,7 @@ export function DetailDialog({ title, description, closeText, children, panelRef
       {description && <DialogPrimitive.Description>{description}</DialogPrimitive.Description>}
       {children}
       <DialogPrimitive.Close asChild>
-        <button type="button" className="dialog-close" aria-label={closeText}><X size={23} /></button>
+        <button type="button" className="dialog-close" aria-label={closeText}><X size={17} strokeWidth={1.25} /></button>
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>
   </DialogPrimitive.Portal>;

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const foldAngle = 62 * Math.PI / 180;
-const perspective = 150;
+const perspective = 420;
 const padding = 24;
 const foldedItems = '.section-heading,.timeline-label,.timeline-row,.credit-filters,.credit-row,.project,.expand-button,.credit-list > p,.projects > p';
 

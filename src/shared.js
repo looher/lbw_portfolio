@@ -2,7 +2,7 @@ import { Converter } from 'opencc-js/t2cn';
 
 export const sections = ['work', 'cv', 'credits'];
 export const kinds = ['publication', 'exhibition', 'talk', 'workshop', 'award', 'other'];
-export const modes = { serif: 'var(--serif)', sans: 'var(--sans)', mono: 'var(--mono)' };
+export const modes = { serif: 'var(--han-serif)', sans: 'var(--sans)', mono: 'var(--mono)' };
 let simplify;
 export function localized(value, lang) {
   if (value?.[lang]) return value[lang];

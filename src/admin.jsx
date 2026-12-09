@@ -282,7 +282,7 @@ function Records({ kind, items, tags = [], set, move, status }) {
         <OrderButtons index={index} length={items.length} move={(offset) => move(kind,index,offset)} />
       </div>
       {item.id === expanded && <div className="edit-record-body">
-        <LocalizedField label="標題" value={item.title} change={(value) => set([kind,index,'title'],value)} />
+        <LocalizedField label="標題（可按下 Enter 手動換行）" value={item.title} change={(value) => set([kind,index,'title'],value)} multiline />
         <Check label="只保留於草稿" checked={item.draft} change={(value) => set([kind,index,'draft'],value)} />
         {tags.length > 0 && <fieldset className="tag-fields"><legend>標籤</legend>{tags.map((tag) => <label key={tag.id}>
           <input type="checkbox" checked={item.tagIds?.includes(tag.id) ?? false} onChange={(event) => {
