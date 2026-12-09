@@ -321,6 +321,7 @@ function Site({ data, interactive }) {
   useEffect(() => { notifyPreview('lbw-rendered'); }, []);
   useEffect(() => {
     document.documentElement.lang = languages[lang].tag;
+    document.documentElement.dataset.locale = lang;
     document.title = pageTitle;
   }, [lang, pageTitle]);
   useEffect(() => {

@@ -9,7 +9,7 @@
 @font-face{font-family:"Heading Serif";src:url("./fonts/heading-latin-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-html[lang=zh-Hans]{--han-serif:"Heading Serif SC","Heading Serif TC","Heading Serif","Noto Serif SC","Noto Serif TC","Noto Serif","Source Han Serif SC","Source Han Serif TC",Georgia,serif;--name-serif:"Name Serif SC","Name Serif TC","Name Serif","Noto Serif SC","Noto Serif TC","Noto Serif","Source Han Serif SC","Source Han Serif TC",Georgia,serif;--serif:Georgia,"Times New Roman","Noto Serif CJK SC","Songti SC",SimSun,serif;--sans:"DM Sans","PingFang SC","Microsoft YaHei",sans-serif;--mono:"IBM Plex Mono","PingFang SC",monospace}
+html[data-locale=zhHans]{--han-serif:"Heading Serif SC","Heading Serif TC","Heading Serif","Noto Serif SC","Noto Serif TC","Noto Serif","Source Han Serif SC","Source Han Serif TC",Georgia,serif;--name-serif:"Name Serif SC","Name Serif TC","Name Serif","Noto Serif SC","Noto Serif TC","Noto Serif","Source Han Serif SC","Source Han Serif TC",Georgia,serif;--serif:Georgia,"Times New Roman","Noto Serif CJK SC","Songti SC",SimSun,serif;--sans:"DM Sans","PingFang SC","Microsoft YaHei",sans-serif;--mono:"IBM Plex Mono","PingFang SC",monospace}
 body{margin:0;color:#211f1e;background:#f5f3ee;font-family:var(--sans)}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
@@ -37,8 +37,8 @@ h1,h2,h3,h4,p{margin:0}
 .primary-nav a{display:grid;place-items:center}
 .primary-nav a span{grid-area:1/1;transition:opacity .14s ease}
 .primary-nav .nav-label-active{opacity:0;color:var(--accent);font-weight:600}
-html[lang=en]{--han-serif:"Heading Serif","Heading Serif SC","Heading Serif TC","Noto Serif","Noto Serif SC","Noto Serif TC",Georgia,serif;--name-serif:"Name Serif","Name Serif SC","Name Serif TC","Noto Serif","Noto Serif SC","Noto Serif TC",Georgia,serif}
-html[lang=en] .primary-nav a[aria-current] span:first-child{opacity:0}
+html[data-locale=en]{--han-serif:"Heading Serif","Heading Serif SC","Heading Serif TC","Noto Serif","Noto Serif SC","Noto Serif TC",Georgia,serif;--name-serif:"Name Serif","Name Serif SC","Name Serif TC","Noto Serif","Noto Serif SC","Noto Serif TC",Georgia,serif}
+html[data-locale=en] .primary-nav a[aria-current] span:first-child{opacity:0}
 .primary-nav a[aria-current] .nav-label-active{opacity:1}
 .primary-nav a,.language-picker button{padding-block:12px}
 .primary-nav a,.language-picker button span{position:relative}
@@ -228,9 +228,9 @@ html[lang=en] .primary-nav a[aria-current] span:first-child{opacity:0}
 .site [data-hidden-element=true]{display:none}
 .site.editing [data-edit-key]:hover{outline:1px dashed var(--accent);outline-offset:1px;cursor:crosshair}
 .site.editing [data-edit-key]:focus-within{outline-offset:2px}
-html[lang|=zh] .hero h1{font-size:clamp(45px,5.8vw,91px);letter-spacing:.02em;line-height:1.1}
-html[lang|=zh] .section h2{font-size:clamp(31px,4.15vw,61px);line-height:1.13;letter-spacing:0}
-html[lang|=zh] .project-caption h3{font-size:var(--project-title-size,clamp(26px,3vw,46px));line-height:1.18}
+:is(html[data-locale=zhHans],html[data-locale=zh]) .hero h1{font-size:clamp(45px,5.8vw,91px);letter-spacing:.02em;line-height:1.1}
+:is(html[data-locale=zhHans],html[data-locale=zh]) .section h2{font-size:clamp(31px,4.15vw,61px);line-height:1.13;letter-spacing:0}
+:is(html[data-locale=zhHans],html[data-locale=zh]) .project-caption h3{font-size:var(--project-title-size,clamp(26px,3vw,46px));line-height:1.18}
 .site [data-edit-key][style*="--el-size:"]{font-size:var(--el-size)}
 .site [data-edit-key][style*="--el-font:"]{font-family:var(--el-font)}
 .site [data-edit-key][style*="--el-color:"]{color:var(--el-color)}
@@ -275,7 +275,7 @@ html[lang|=zh] .project-caption h3{font-size:var(--project-title-size,clamp(26px
   .site [data-edit-key][style*="--el-size-mobile:"]{font-size:var(--el-size-mobile)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important}}
-@media(max-width:610px){html[lang|=zh] .hero h1{font-size:clamp(44px,11.5vw,65px)}}
+@media(max-width:610px){:is(html[data-locale=zhHans],html[data-locale=zh]) .hero h1{font-size:clamp(44px,11.5vw,65px)}}
 .record-tags{display:flex;flex-wrap:wrap;gap:5px;list-style:none;padding:0;margin:8px 0 0}
 .record-tags li{font-size:.7rem;line-height:1.25;border:1px solid var(--line);color:var(--muted);padding:3px 6px}
 .expand-button{margin-top:20px}
@@ -324,7 +324,7 @@ html:has(.site.motion-off){scroll-behavior:auto}
 .site:not(.editing) .project-without-photo .project-caption{border-block-start:1px solid var(--line);padding-block:12px}
 
 @media(max-width:420px){.section-heading-download h2{font-size:clamp(31px,9.6vw,38px)}}
-@media(max-width:360px){html[lang=en] .section-heading-download{flex-direction:column;align-items:flex-start;gap:12px}}
+@media(max-width:360px){html[data-locale=en] .section-heading-download{flex-direction:column;align-items:flex-start;gap:12px}}
 
 @media (min-width:611px){
   .hero{align-items:start}
@@ -340,11 +340,11 @@ html:has(.site.motion-off){scroll-behavior:auto}
 }
 
 /* 英文标题：思源宋体（Noto Serif）比原 Georgia 宽约 13%，按实测比例缩小字号让行宽回到原来的长度。 */
-html[lang=en] .hero h1{font-size:calc(clamp(52px,6.5vw,104px) * .888)}
-html[lang=en] .section h2{font-size:calc(clamp(43px,5.4vw,83px) * .871)}
-@media(max-width:850px){html[lang=en] .hero h1{font-size:calc(clamp(50px,8.4vw,80px) * .888)}}
+html[data-locale=en] .hero h1{font-size:calc(clamp(52px,6.5vw,104px) * .888)}
+html[data-locale=en] .section h2{font-size:calc(clamp(43px,5.4vw,83px) * .871)}
+@media(max-width:850px){html[data-locale=en] .hero h1{font-size:calc(clamp(50px,8.4vw,80px) * .888)}}
 @media(max-width:610px){
-  html[lang=en] .hero h1{font-size:calc(clamp(48px,11.6vw,70px) * .888)}
-  html[lang=en] .section h2{font-size:calc(clamp(38px,9.8vw,54px) * .871)}
+  html[data-locale=en] .hero h1{font-size:calc(clamp(48px,11.6vw,70px) * .888)}
+  html[data-locale=en] .section h2{font-size:calc(clamp(38px,9.8vw,54px) * .871)}
 }
-@media(max-width:420px){html[lang=en] .section-heading-download h2{font-size:calc(clamp(31px,9.6vw,38px) * .871)}}
+@media(max-width:420px){html[data-locale=en] .section-heading-download h2{font-size:calc(clamp(31px,9.6vw,38px) * .871)}}
