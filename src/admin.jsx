@@ -614,7 +614,7 @@ function Editor() {
               <ul>{conflict.fields.map((path) => <li key={path.join('.')}>{conflictLabel(path,data)}</li>)}</ul>
               <Button className="outline" disabled={busy} onClick={() => perform('publish',conflict.head)}>以草稿處理這些衝突並發佈</Button>
             </div>}
-            <p className="help">此編輯器使用瀏覽器草稿。發佈時會在 looher/lbw_portfolio 建立一次提交，僅包含公開條目與使用中的上傳檔案。</p>
+            <p className="help">此編輯器使用瀏覽器草稿。發佈時會在 looher/portfolio 建立一次提交，僅包含公開條目與使用中的上傳檔案。</p>
             <p className="help">使用僅授權此儲存庫且具 Contents 讀寫權限的 fine-grained token。</p>
             <a className="text-button settings-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">前往 GitHub 建立權杖 <ArrowUpRight size={15} /></a>
             <Field label="GitHub 權杖" value={token} type="password" change={setToken} placeholder={authorized ? '已儲存本機權杖，可在此更換' : undefined} />

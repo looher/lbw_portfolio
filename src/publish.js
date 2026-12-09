@@ -1,7 +1,7 @@
 import { checkContent, publicItems } from './shared.js';
 import { equalContent, mergeContent } from './merge-content.js';
 
-const repo = 'looher/lbw_portfolio';
+const repo = 'looher/portfolio';
 const database = () => new Promise((resolve, reject) => {
   const request = indexedDB.open('lbw-portfolio-editor', 2);
   request.onupgradeneeded = () => {
@@ -85,7 +85,7 @@ function github(token) {
     const result = await res.json().catch(() => null);
     if (res.status === 401) throw new Error('GitHub 401 · 權杖無效或已過期，請更換。');
     if (res.status === 404 || (res.status === 403 && result?.message?.includes('Resource not accessible'))) {
-      throw new Error(`GitHub ${res.status} · 請確認權杖選取 looher/lbw_portfolio，且 Contents 為讀寫。`);
+      throw new Error(`GitHub ${res.status} · 請確認權杖選取 looher/portfolio，且 Contents 為讀寫。`);
     }
     if (!res.ok || !result) {
       const error = new Error(`GitHub ${res.status} · ${result?.message ?? '請求失敗'}`);
