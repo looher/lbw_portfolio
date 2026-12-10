@@ -456,7 +456,7 @@ function Site({ data, interactive }) {
             const label = copy(navLabels[id]);
             return <a key={id} href={`#${id}`} aria-current={selected === id ? 'location' : undefined}>
               <span>{label}</span>
-              {lang === 'en' && <span className="nav-label-active" aria-hidden="true">{label}</span>}
+              <span className="nav-label-active" aria-hidden="true">{label}</span>
             </a>;
           })}
         </nav>
@@ -466,6 +466,7 @@ function Site({ data, interactive }) {
             {Object.entries(languages).map(([value,language]) => (
               <button key={value} type="button" lang={language.tag} aria-label={language.label} aria-pressed={lang === value} onClick={() => changeLang(value)}>
                 <span>{language.shortLabel}</span>
+                <span className="lang-label-active" aria-hidden="true">{language.shortLabel}</span>
               </button>
             ))}
           </div>

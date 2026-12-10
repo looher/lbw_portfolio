@@ -162,13 +162,36 @@ function mountSectionFold() {
   };
 }
 
+// 卷曲是滚动联动效果，必然在主线程逐帧重绘；只要一帧预算被撑破，
+// Chromium 就进入高延迟模式，主线程比合成器慢一帧，折痕处就会撕裂。
+// 帧预算 = 1000 / 刷新率：60Hz 16.7ms、90Hz 11.1ms、120Hz 8.3ms、144Hz 6.9ms。
+// 实测折痕每帧主线程 ≈ 1ms（1x），Retina 2x 下位移滤镜的栅格量再翻 4 倍，
+// 因此 90Hz 以上不再启用：卷曲停用，分割线退回手机版的非吸附样式。
+const highRefreshThreshold = 11.1;
+
+function detectRefreshRate() {
+  return new Promise((resolve) => {
+    const gaps = [];
+    let last = performance.now();
+    const probe = (time) => {
+      gaps.push(time - last);
+      last = time;
+      if (gaps.length < 16) { requestAnimationFrame(probe); return; }
+      const sorted = [...gaps].sort((a,b) => a - b);
+      resolve(sorted[sorted.length >> 1]);
+    };
+    requestAnimationFrame((time) => { last = time; requestAnimationFrame(probe); });
+  });
+}
+
 export function useSectionFold(enabled) {
   useEffect(() => {
+    const site = document.querySelector('.site');
     const mobile = /Android|iPad|iPhone|iPod|Mobile/i.test(navigator.userAgent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const staticScroll = () => site?.setAttribute('data-mobile-scroll','');
     if (mobile) {
-      const site = document.querySelector('.site');
-      site?.setAttribute('data-mobile-scroll','');
+      staticScroll();
       return () => site?.removeAttribute('data-mobile-scroll');
     }
     if (!enabled) return;
@@ -176,21 +199,37 @@ export function useSectionFold(enabled) {
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let dispose;
+    let cancelled = false;
+    let highRefresh = false;
+
     const updateMode = () => {
-      if (finePointer.matches && !reducedMotion.matches) {
+      if (cancelled) return;
+      if (finePointer.matches && !reducedMotion.matches && !highRefresh) {
         dispose ??= mountSectionFold();
       } else {
         dispose?.();
         dispose = undefined;
       }
     };
+    const applyStatic = () => { if (highRefresh) staticScroll(); };
+
+    const probe = () => detectRefreshRate().then((gap) => {
+      if (cancelled) return;
+      highRefresh = gap < highRefreshThreshold;
+      updateMode();
+      applyStatic();
+    });
+
     updateMode();
+    probe();
     finePointer.addEventListener('change',updateMode);
     reducedMotion.addEventListener('change',updateMode);
     return () => {
+      cancelled = true;
       finePointer.removeEventListener('change',updateMode);
       reducedMotion.removeEventListener('change',updateMode);
       dispose?.();
+      site?.removeAttribute('data-mobile-scroll');
     };
   }, [enabled]);
 }

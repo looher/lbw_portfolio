@@ -3,8 +3,8 @@ import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 
 const brakeRadius = 100;
-const brakeStrength = .52;
-const scrollLerp = .12;
+const brakeStrength = .25;
+const scrollLerp = .18;
 const dialogSelector = '[data-slot="dialog-content"]';
 
 function brakeDistance(offset) {
