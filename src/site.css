@@ -242,7 +242,7 @@ html[data-locale=en]{--han-serif:"Heading Serif","Heading Serif SC","Heading Ser
 .site.editing [data-edit-key]:hover{outline:1px dashed var(--accent);outline-offset:1px;cursor:crosshair}
 .site.editing [data-edit-key]:focus-within{outline-offset:2px}
 :is(html[data-locale=zhHans],html[data-locale=zh]) .hero h1{font-size:clamp(45px,5.8vw,91px);letter-spacing:.02em;line-height:1.1}
-:is(html[data-locale=zhHans],html[data-locale=zh]) .section h2{font-size:clamp(31px,4.15vw,61px);line-height:1.13;letter-spacing:0}
+:is(html[data-locale=zhHans],html[data-locale=zh]) .section h2{font-size:clamp(38px,4.15vw,61px);line-height:1.13;letter-spacing:0}
 :is(html[data-locale=zhHans],html[data-locale=zh]) .project-caption h3{font-size:var(--project-title-size,clamp(26px,3vw,46px));line-height:1.18}
 .site [data-edit-key][style*="--el-size:"]{font-size:var(--el-size)}
 .site [data-edit-key][style*="--el-font:"]{font-family:var(--el-font)}
@@ -336,6 +336,7 @@ html:has(.site.motion-off){scroll-behavior:auto}
 .site:not(.editing) .project-without-photo .project-frame{display:none}
 .site:not(.editing) .project-without-photo .project-caption{border-block-start:1px solid var(--line);padding-block:12px}
 
+@media(max-width:520px){:is(html[data-locale=zhHans],html[data-locale=zh]) .section-heading-download h2{font-size:40px;line-height:1.16}}
 @media(max-width:420px){.section-heading-download h2{font-size:clamp(31px,9.6vw,38px)}}
 @media(max-width:360px){html[data-locale=en] .section-heading-download{flex-direction:column;align-items:flex-start;gap:12px}}
 
