@@ -1,4 +1,4 @@
-:root{--serif:Georgia,"Times New Roman","Noto Serif CJK TC","Songti TC",PMingLiU,serif;--han-serif:"Heading Serif TC","Heading Serif SC","Heading Serif","Noto Serif TC","Noto Serif SC","Noto Serif","Source Han Serif TC","Source Han Serif SC",Georgia,serif;--name-serif:"Name Serif TC","Name Serif SC","Name Serif","Noto Serif TC","Noto Serif SC","Noto Serif","Source Han Serif TC","Source Han Serif SC",Georgia,serif;--work-serif:"Instrument Serif",var(--serif);--sans:"DM Sans","PingFang TC","Microsoft JhengHei",sans-serif;--mono:"IBM Plex Mono","PingFang TC",monospace;color-scheme:light;--control-radius:8px;--edge-gray:#e4e4e4}
+:root{--serif:Georgia,"Times New Roman","Serif CJK TC","Noto Serif CJK TC","Songti TC",PMingLiU,serif;--han-serif:"Heading Serif TC","Heading Serif SC","Heading Serif","Noto Serif TC","Noto Serif SC","Noto Serif","Source Han Serif TC","Source Han Serif SC",Georgia,serif;--name-serif:"Name Serif TC","Name Serif SC","Name Serif","Noto Serif TC","Noto Serif SC","Noto Serif","Source Han Serif TC","Source Han Serif SC",Georgia,serif;--work-serif:"Instrument Serif",var(--serif);--sans:"DM Sans","PingFang TC","Microsoft JhengHei",sans-serif;--mono:"IBM Plex Mono","PingFang TC",monospace;color-scheme:light;--control-radius:8px;--edge-gray:#e4e4e4}
 /* 姓名专用子集（Regular 400）：只含站内姓名用字，避免为三个字加载整份思源宋体 */
 @font-face{font-family:"Name Serif SC";src:url("./fonts/name-sc-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Name Serif TC";src:url("./fonts/name-tc-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -7,9 +7,11 @@
 @font-face{font-family:"Heading Serif SC";src:url("./fonts/heading-sc-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Heading Serif TC";src:url("./fonts/heading-tc-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Heading Serif";src:url("./fonts/heading-latin-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Serif CJK SC";src:url("./fonts/serif-sc-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Serif CJK TC";src:url("./fonts/serif-tc-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-html[data-locale=zhHans]{--han-serif:"Heading Serif SC","Heading Serif TC","Heading Serif","Noto Serif SC","Noto Serif TC","Noto Serif","Source Han Serif SC","Source Han Serif TC",Georgia,serif;--name-serif:"Name Serif SC","Name Serif TC","Name Serif","Noto Serif SC","Noto Serif TC","Noto Serif","Source Han Serif SC","Source Han Serif TC",Georgia,serif;--serif:Georgia,"Times New Roman","Noto Serif CJK SC","Songti SC",SimSun,serif;--sans:"DM Sans","PingFang SC","Microsoft YaHei",sans-serif;--mono:"IBM Plex Mono","PingFang SC",monospace}
+html[data-locale=zhHans]{--han-serif:"Heading Serif SC","Heading Serif TC","Heading Serif","Noto Serif SC","Noto Serif TC","Noto Serif","Source Han Serif SC","Source Han Serif TC",Georgia,serif;--name-serif:"Name Serif SC","Name Serif TC","Name Serif","Noto Serif SC","Noto Serif TC","Noto Serif","Source Han Serif SC","Source Han Serif TC",Georgia,serif;--serif:Georgia,"Times New Roman","Serif CJK SC","Noto Serif CJK SC","Songti SC",SimSun,serif;--sans:"DM Sans","PingFang SC","Microsoft YaHei",sans-serif;--mono:"IBM Plex Mono","PingFang SC",monospace}
 body{margin:0;color:#211f1e;background:#f5f3ee;font-family:var(--sans)}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
@@ -37,7 +39,7 @@ h1,h2,h3,h4,p{margin:0}
 .primary-nav a{display:grid;place-items:center}
 .primary-nav a span{grid-area:1/1;transition:opacity .14s ease}
 .primary-nav .nav-label-active{opacity:0;color:var(--accent);font-weight:600}
-html[data-locale=en]{--han-serif:"Heading Serif","Heading Serif SC","Heading Serif TC","Noto Serif","Noto Serif SC","Noto Serif TC",Georgia,serif;--name-serif:"Name Serif","Name Serif SC","Name Serif TC","Noto Serif","Noto Serif SC","Noto Serif TC",Georgia,serif}
+html[data-locale=en]{--han-serif:"Heading Serif","Heading Serif SC","Heading Serif TC","Noto Serif","Noto Serif SC","Noto Serif TC",Georgia,serif;--name-serif:"Name Serif","Name Serif SC","Name Serif TC","Noto Serif","Noto Serif SC","Noto Serif TC",Georgia,serif;--serif:Georgia,"Times New Roman","Serif CJK TC","Serif CJK SC","Noto Serif CJK TC","Noto Serif CJK SC","Songti TC","Songti SC",PMingLiU,serif}
 .primary-nav a[aria-current] span:first-child{opacity:0}
 .primary-nav a[aria-current] .nav-label-active{opacity:1}
 .primary-nav a,.language-picker button{padding-block:12px}
